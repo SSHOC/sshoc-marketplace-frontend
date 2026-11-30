@@ -1,0 +1,149 @@
+name: Build and deploy
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}-build-deploy-${{ inputs.environment }}"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+# All environments (production, stage, development) are deployed from the `main` branch, each
+# with its own github environment providing variables and secrets.
+on:
+  workflow_call:
+    inputs:
+      environment:
+        description: "GitHub environment to build and deploy"
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "GitHub environment to build and deploy"
+        required: true
+        type: choice
+        options:
+          - production
+          - stage
+          - development
+
+jobs:
+  env:
+    name: Generate environment variables
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Derive app name from environment
+        id: environment
+        run: |
+          case "${{ inputs.environment }}" in
+            production) APP_NAME_SUFFIX="" ;;
+            stage) APP_NAME_SUFFIX="-stage" ;;
+            development) APP_NAME_SUFFIX="-dev" ;;
+            *) echo "Unknown environment: ${{ inputs.environment }}"; exit 1 ;;
+          esac
+
+          echo "APP_NAME_SUFFIX=$APP_NAME_SUFFIX" >> $GITHUB_OUTPUT
+    outputs:
+      environment: "${{ inputs.environment }}"
+      # helm release names are truncated to 24 characters, so keep app names short and unique.
+      app_name: "sshoc-mp-frontend${{ steps.environment.outputs.APP_NAME_SUFFIX }}"
+      registry: "ghcr.io"
+      image: "${{ github.repository }}"
+      # all environments build from the same commit, so tags need an environment prefix.
+      tags_prefix: "${{ inputs.environment }}-"
+
+  vars:
+    name: Generate public url
+    needs: [env]
+    runs-on: ubuntu-26.04
+    environment:
+      name: "${{ needs.env.outputs.environment }}"
+    steps:
+      - name: Generate public URL
+        id: public_url
+        run: |
+          if [ -z "${{ vars.PUBLIC_URL }}" ]; then
+            PUBLIC_URL="https://${{ needs.env.outputs.app_name }}.${{ vars.KUBE_INGRESS_BASE_DOMAIN }}"
+          else
+            PUBLIC_URL="${{ vars.PUBLIC_URL }}"
+          fi
+
+          echo "PUBLIC_URL=$PUBLIC_URL" >> $GITHUB_OUTPUT
+    outputs:
+      public_url: "${{ steps.public_url.outputs.PUBLIC_URL }}"
+
+  build:
+    name: Build and push docker image
+    needs: [env, vars]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+    environment:
+      name: "${{ needs.env.outputs.environment }}"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v4
+        with:
+          registry: "${{ needs.env.outputs.registry }}"
+          username: "${{ github.actor }}"
+          password: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Extract metadata (tags, labels) for Docker
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: "${{ needs.env.outputs.registry }}/${{ needs.env.outputs.image }}"
+          flavor: |
+            prefix=${{ needs.env.outputs.tags_prefix }}
+          tags: |
+            type=raw,value={{sha}}
+            type=raw,value=latest
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: "${{ steps.meta.outputs.tags }}"
+          labels: "${{ steps.meta.outputs.labels }}"
+          build-args: |
+            "NEXT_PUBLIC_API_BASE_URL=${{ vars.NEXT_PUBLIC_API_BASE_URL }}"
+            "NEXT_PUBLIC_APP_BASE_URL=${{ needs.vars.outputs.public_url }}"
+            "NEXT_PUBLIC_BOTS=${{ vars.NEXT_PUBLIC_BOTS }}"
+            "NEXT_PUBLIC_GITHUB_REPOSITORY=sshoc/sshoc-marketplace-frontend"
+            "NEXT_PUBLIC_GITHUB_REPOSITORY_BRANCH=main"
+            "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}"
+            "NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG=sshoc-marketplace-cms"
+            "NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO_NAME=sshoc-marketplace-frontend"
+            "NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO_OWNER=sshoc"
+            "NEXT_PUBLIC_KEYSTATIC_MODE=github"
+            "NEXT_PUBLIC_MATOMO_BASE_URL=${{ vars.NEXT_PUBLIC_MATOMO_BASE_URL }}"
+            "NEXT_PUBLIC_MATOMO_ID=${{ vars.NEXT_PUBLIC_MATOMO_ID }}"
+          secrets: |
+            "GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}"
+            "KEYSTATIC_GITHUB_CLIENT_ID=${{ secrets.KEYSTATIC_GITHUB_CLIENT_ID }}"
+            "KEYSTATIC_GITHUB_CLIENT_SECRET=${{ secrets.KEYSTATIC_GITHUB_CLIENT_SECRET }}"
+            "KEYSTATIC_SECRET=${{ secrets.KEYSTATIC_SECRET }}"
+          cache-from: "type=gha,scope=${{ needs.env.outputs.environment }}"
+          cache-to: "type=gha,mode=max,scope=${{ needs.env.outputs.environment }}"
+
+  deploy:
+    name: Deploy docker image
+    needs: [env, vars, build]
+    uses: acdh-oeaw/gl-autodevops-minimal-port/.github/workflows/deploy.yml@main
+    secrets: inherit
+    with:
+      environment: "${{ needs.env.outputs.environment }}"
+      DOCKER_TAG: "${{ needs.env.outputs.registry }}/${{ needs.env.outputs.image }}"
+      container_tags_prefix: "${{ needs.env.outputs.tags_prefix }}"
+      APP_NAME: "${{ needs.env.outputs.app_name }}"
+      APP_ROOT: "/"
+      PUBLIC_URL: "${{ needs.vars.outputs.public_url }}"
+      default_port: "3000"
+      # public urls are set explicitly per environment, no need for generated branch host names.
+      do_not_generate_additional_host_names: "true"
