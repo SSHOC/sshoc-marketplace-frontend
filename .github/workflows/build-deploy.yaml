@@ -33,7 +33,7 @@ jobs:
         id: environment
         run: |
           case "${{ inputs.environment }}" in
-            production) APP_NAME_SUFFIX="" ;;
+            production) APP_NAME_SUFFIX="-prod" ;;
             stage) APP_NAME_SUFFIX="-stage" ;;
             development) APP_NAME_SUFFIX="-dev" ;;
             *) echo "Unknown environment: ${{ inputs.environment }}"; exit 1 ;;
@@ -43,6 +43,7 @@ jobs:
     outputs:
       environment: "${{ inputs.environment }}"
       # helm release names are truncated to 24 characters, so keep app names short and unique.
+      # the deployment is named after the release, so names must differ from existing workloads.
       app_name: "sshoc-mp-frontend${{ steps.environment.outputs.APP_NAME_SUFFIX }}"
       registry: "ghcr.io"
       image: "${{ github.repository }}"
