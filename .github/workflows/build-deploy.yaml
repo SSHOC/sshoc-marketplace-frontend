@@ -135,10 +135,7 @@ jobs:
   deploy:
     name: Deploy docker image
     needs: [env, vars, build]
-    # the workflow must be in the same github organisation, for `secrets: inherit` to pass org and
-    # environment secrets. it also checks out `<repository_owner>/gl-autodevops-minimal-port`.
-    # cluster 2 deploys with the `C2_KUBE_CONFIG` org secret, like `sshoc-marketplace-backend`.
-    uses: SSHOC/gl-autodevops-minimal-port/.github/workflows/deploy-cluster-2.yml@main
+    uses: SSHOC/gl-autodevops-minimal-port/.github/workflows/deploy.yml@main
     secrets: inherit
     with:
       environment: "${{ needs.env.outputs.environment }}"
