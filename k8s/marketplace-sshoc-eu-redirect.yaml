@@ -54,4 +54,6 @@ spec:
           requestRedirect:
             scheme: https
             hostname: marketplace.sshopencloud.eu
-            statusCode: 301
+            # temporary: marketplace.sshoc.eu will become the primary domain, so browsers and search
+            # engines should not cache or index this redirect as permanent.
+            statusCode: 302
