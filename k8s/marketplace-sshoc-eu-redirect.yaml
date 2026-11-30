@@ -1,4 +1,7 @@
-# Redirects the legacy domain marketplace.sshoc.eu to marketplace.sshopencloud.eu.
+# Redirects marketplace.sshoc.eu to marketplace.sshopencloud.eu, for now.
+#
+# marketplace.sshoc.eu will become the primary domain in the future. Then this redirect goes away,
+# and the production `PUBLIC_URL` changes instead.
 #
 # Not deployed by ci. Apply manually:
 #   kubectl apply -n sshoc-marketplace-frontend -f k8s/marketplace-sshoc-eu-redirect.yaml
