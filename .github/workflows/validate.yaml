@@ -1,0 +1,92 @@
+name: Validate
+
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}-validate"
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  changes:
+    name: Check changed files
+    runs-on: ubuntu-26.04
+
+    outputs:
+      src: ${{ steps.filter.outputs.src }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            src:
+              - '!(content|public)/**'
+
+  validate:
+    name: Validate
+    needs: [changes]
+    if: ${{ needs.changes.outputs.src == 'true' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+
+    strategy:
+      fail-fast: true
+      matrix:
+        os: [ubuntu-26.04]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # installs pnpm (from `packageManager`) and node.js (from `devEngines`) in `package.json`.
+      - name: Install pnpm and node.js
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format
+        run: pnpm run format:check
+
+      - name: Lint
+        run: pnpm run lint:check
+
+      - name: Typecheck
+        run: pnpm run types:check
+
+      - name: Test
+        run: pnpm run test
+
+  # e2e tests (`pnpm run test:e2e`) need a local marketplace api, and are not run in ci.
+
+  build-deploy:
+    name: Build and deploy
+    needs: [validate]
+    # content-only changes skip validation, but still need to be deployed.
+    # @see https://github.com/orgs/community/discussions/45058
+    if: ${{ github.event_name == 'push' && !failure() && !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [production, stage, development]
+    uses: ./.github/workflows/build-deploy.yaml
+    with:
+      environment: "${{ matrix.environment }}"
+    secrets: inherit
+    # https://docs.github.com/en/actions/using-workflows/reusing-workflows#access-and-permissions
+    permissions:
+      contents: read
+      packages: write
