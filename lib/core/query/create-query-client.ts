@@ -171,7 +171,14 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 		},
 	});
 
-	broadcastQueryClient({ queryClient });
+	/**
+	 * Only sync query caches across browser tabs. On the server, `broadcast-channel` falls back to
+	 * its node.js implementation, and the channel (which is never closed) keeps every server-side
+	 * `QueryClient` and its data alive, so memory grows with every rendered page.
+	 */
+	if (typeof window !== "undefined") {
+		broadcastQueryClient({ queryClient });
+	}
 
 	return queryClient;
 }
