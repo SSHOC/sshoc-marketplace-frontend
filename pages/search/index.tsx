@@ -57,7 +57,8 @@ export default function SearchPage(_props: SearchPage.Props): ReactNode {
 
 	return (
 		<Fragment>
-			<PageMetadata title={title} />
+			{/* Indexing signals depend on the query string, and are set in `proxy.ts`. */}
+			<PageMetadata canonical={false} title={title} />
 			<PageMainContent>
 				<SearchScreenLayout>
 					<BackgroundImage />

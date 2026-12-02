@@ -21,6 +21,7 @@ import { PageLayout } from "@/lib/core/layouts/PageLayout";
 import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 import * as fonts from "@/lib/fonts";
+import { createSiteUrl } from "@/lib/utils/create-site-url";
 
 export default function App(props: AppProps): ReactNode {
 	const { Component, pageProps } = props;
@@ -40,14 +41,17 @@ export default function App(props: AppProps): ReactNode {
 				<link rel="apple-touch-icon" href="/apple-icon.png" type="image/png" sizes="180x180" />
 
 				<title>{metadata.title}</title>
-				<meta name="description" content={metadata.description} />
+				<meta key="description" name="description" content={metadata.description} />
 
-				<meta property="og:title" content={metadata.title} />
-				<meta property="og:description" content={metadata.description} />
+				<meta key="og:title" property="og:title" content={metadata.title} />
+				<meta key="og:description" property="og:description" content={metadata.description} />
 				<meta property="og:site_name" content={metadata.title} />
 				<meta property="og:locale" content={locale} />
 				<meta property="og:image:type" content="image/png" />
-				<meta property="og:image" content="/opengraph-image.png" />
+				<meta
+					property="og:image"
+					content={String(createSiteUrl({ pathname: "/opengraph-image.png" }))}
+				/>
 				<meta property="og:type" content="website" />
 
 				<meta name="twitter:card" content="summary_large_image" />
