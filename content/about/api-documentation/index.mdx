@@ -96,7 +96,7 @@ Note that it is also possible to mix the `d` and `f` parameters in one query, su
 
 #### Vocabulary & concepts search
 
-As a researcher in Palaeography, you are interested in digital resources and methods associated with your discipline. A standard item search via [https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography](https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography) would give you some results, but you want to understand if some items are specifically tagged as Palaegraphic resources. Thanks to the concept search API call allowing the exploration of all the concept used in the [13 controlled vocabularies](https://marketplace.sshopencloud.eu/contribute/metadata-guidelines#vocabularies) of the SSH Open Marketplace, you can first understand that "Palaeography" is an existing concept in the discipline vocabulary of the Marketplace: [https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography](https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography)
+As a researcher in Palaeography, you are interested in digital resources and methods associated with your discipline. A standard item search via [https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography](https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography) would give you some results, but you want to understand if some items are specifically tagged as Palaegraphic resources. Thanks to the concept search API call allowing the exploration of all the concept used in the [13 controlled vocabularies](/contribute/metadata-guidelines#vocabularies) of the SSH Open Marketplace, you can first understand that "Palaeography" is an existing concept in the discipline vocabulary of the Marketplace: [https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography](https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography)
 
 <ApiEndpoint title="Concept search among the SSH Open marketplace vocabularies" pathname="/api/concept-search">
   <ApiParamTextField label="Search" id="q" placeholder="Search concept" />
@@ -104,7 +104,7 @@ As a researcher in Palaeography, you are interested in digital resources and met
   <ApiParamSelect label="Page" id="page" placeholder="Page" options={[{"id":"1","label":"Page 1"},{"id":"2","label":"Page 2"},{"id":"3","label":"Page 3"}]} />
 </ApiEndpoint>
 
-Using then the advanced item search query [https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography](https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography) you understand that no items is tagged yet with the Palaeography discipline concept and you decide to tag your favorite resources - IIIF Universal Viewer; Kraken and Transkribus - with your discipline, following the ["enrich an item" guidelines](https://marketplace.sshopencloud.eu/contribute/enrich-an-individual-item) or via the API, see Managing items section below.
+Using then the advanced item search query [https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography](https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography) you understand that no items is tagged yet with the Palaeography discipline concept and you decide to tag your favorite resources - IIIF Universal Viewer; Kraken and Transkribus - with your discipline, following the ["enrich an item" guidelines](/contribute/enrich-an-individual-item) or via the API, see Managing items section below.
 
 ### Advanced API calls - editing the SSH Open Marketplace data
 

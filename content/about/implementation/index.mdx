@@ -31,7 +31,7 @@ The system is deployed in three instances:
 
 * development - used by developers for testing new functionality
 * staging - instance based on the latest version of the code and data model
-* production - stable instance publicly available at [marketplace.sshopencloud.eu](https://marketplace.sshopencloud.eu/)
+* production - stable instance publicly available at [marketplace.sshoc.eu](https://marketplace.sshoc.eu/)
 
 A *continuous integration and deployment setup* is in place, where pushing changes to corresponding branches in the git repository trigger a set of tests to be run and upon successful completion a new version of the application is automatically deployed.
 
@@ -44,6 +44,6 @@ There are a number of dynamic parts of the data model, which require configurati
 * Sources, e.g. TAPoR, Programming Historian
 * Actor sources, e.g. ORCID, DBLP, Wikidata
 
-[Vocabularies](https://marketplace.sshopencloud.eu/contribute/metadata-guidelines#vocabularies), though also part of the system data, are not loaded automatically on application startup and need to be ingested separately. Similarly, if changes to the system data are needed for an existing system with a populated database, corresponding API calls can be applied by the Administrator.
+[Vocabularies](/contribute/metadata-guidelines#vocabularies), though also part of the system data, are not loaded automatically on application startup and need to be ingested separately. Similarly, if changes to the system data are needed for an existing system with a populated database, corresponding API calls can be applied by the Administrator.
 
 To ensure data consistency and prevent data loss due to evolution of the data model, the [Liquibase](https://www.liquibase.org/) tool is used to manage the database schema migrations. Corresponding configuration files for the schema migration are also maintained as YAML files and are executed only once during application startup, before loading of the system data.
