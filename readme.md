@@ -2,7 +2,7 @@
 
 frontend application for the sshoc open marketplace.
 
-- `production`: [https://marketplace.sshopencloud.eu](https://marketplace.sshopencloud.eu), api:
+- `production`: [https://marketplace.sshoc.eu](https://marketplace.sshoc.eu), api:
   [https://marketplace-api.sshopencloud.eu](https://marketplace-api.sshopencloud.eu)
 - `stage`:
   [https://sshoc-marketplace-stage.acdh-dev.oeaw.ac.at](https://sshoc-marketplace-stage.acdh-dev.oeaw.ac.at),
