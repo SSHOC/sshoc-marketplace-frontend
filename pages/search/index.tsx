@@ -57,7 +57,7 @@ export default function SearchPage(_props: SearchPage.Props): ReactNode {
 
 	return (
 		<Fragment>
-			{/* Indexing signals depend on the query string, and are set in `proxy.ts`. */}
+			{/* Indexing signals depend on the query string, and are sent as headers, see `next.config.ts`. */}
 			<PageMetadata canonical={false} title={title} />
 			<PageMainContent>
 				<SearchScreenLayout>

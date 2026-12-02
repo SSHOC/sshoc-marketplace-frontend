@@ -4,13 +4,79 @@ import type { NextConfig as Config } from "next";
 
 import { env } from "@/config/env.config";
 import { defaultLocale, locales } from "@/config/i18n.config";
+import type { ItemCategory } from "@/data/sshoc/api/item";
 
 type NextConfig = Config;
+
+type Headers = Awaited<ReturnType<NonNullable<Config["headers"]>>>;
+
+/**
+ * Not imported from `@/data/sshoc/api/item`, which cannot be loaded on its own (circular
+ * imports via `@/config/sshoc.config`).
+ */
+const itemCategories = [
+	"dataset",
+	"publication",
+	"tool-or-service",
+	"training-material",
+	"workflow",
+] satisfies Array<ItemCategory>;
+
+/**
+ * The search page doubles as the listing of all items in one category, which the main
+ * navigation and item breadcrumbs link to. Only those listings should be indexed: their
+ * canonical url keeps the category and page, and drops the sort order. Any other search
+ * (free text, facets, no or an unknown category) is not indexed.
+ *
+ * The page is statically generated, so its html is the same for every query string: these
+ * signals are sent as response headers. Query matching uses the last value of a repeated
+ * parameter, and treats an empty value as missing.
+ */
+function createSearchPageHeaders(): Headers {
+	const source = "/search";
+	const category = `(?<category>${itemCategories.join("|")})`;
+	const page = "(?<page>[2-9]|[1-9]\\d+)";
+	const filters = ["q", "f.activity", "f.keyword", "f.language", "f.source"].map((key) => {
+		return { type: "query" as const, key };
+	});
+	const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+
+	function canonical(url: string) {
+		return [{ key: "Link", value: `<${env.NEXT_PUBLIC_APP_BASE_URL}${url}>; rel="canonical"` }];
+	}
+
+	return [
+		...filters.map((filter) => {
+			return { source, has: [filter], headers: noindex };
+		}),
+		{
+			source,
+			missing: [{ type: "query", key: "categories", value: category }],
+			headers: noindex,
+		},
+		{
+			source,
+			has: [{ type: "query", key: "categories", value: category }],
+			missing: [...filters, { type: "query", key: "page", value: page }],
+			headers: canonical("/search?categories=:category"),
+		},
+		{
+			source,
+			has: [
+				{ type: "query", key: "categories", value: category },
+				{ type: "query", key: "page", value: page },
+			],
+			missing: filters,
+			headers: canonical("/search?categories=:category&page=:page"),
+		},
+	];
+}
 
 const config: NextConfig = {
 	allowedDevOrigins: ["127.0.0.1"],
 	async headers() {
-		const headers = [
+		const headers: Headers = [
+			...createSearchPageHeaders(),
 			{
 				source: "/:path*",
 				headers: [
