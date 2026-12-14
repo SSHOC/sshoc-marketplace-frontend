@@ -34,6 +34,7 @@ export interface NavigationLink {
 	type: "link";
 	label: string;
 	href: string;
+	rel?: string;
 }
 
 export interface NavigationAction {
@@ -267,6 +268,8 @@ export function MobileNavigationMenu(): ReactNode {
 		{
 			type: "link",
 			label: t("common.report-issue"),
+			/** Links to a `noindex` page with a different query string on every page. */
+			rel: "nofollow",
 			href: `/contact?${createUrlSearchParams({
 				email: currentUser.data?.email,
 				subject: t("common.report-issue"),
@@ -319,6 +322,7 @@ export function MobileNavigationMenu(): ReactNode {
 																		<Link
 																			className="flex border-l-4 border-neutral-200 px-8 py-6 leading-5.5 text-primary-700 outline-offset-0 transition hover:border-primary-600 hover:bg-neutral-50 hover:text-primary-600 focus-visible:border-primary-600 focus-visible:bg-neutral-50 focus-visible:text-primary-600"
 																			href={item.href}
+																			rel={item.rel}
 																			onClick={close}
 																		>
 																			{item.label}
