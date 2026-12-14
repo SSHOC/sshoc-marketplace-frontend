@@ -31,6 +31,8 @@ export function PageHeader(): ReactNode {
 						<div className="flex gap-x-8">
 							<Link
 								className="flex items-center rounded-b-sm px-2 text-sm text-neutral-600 transition hover:text-neutral-700 focus-visible:text-neutral-700"
+								/** Links to a `noindex` page with a different query string on every page. */
+								rel="nofollow"
 								href={`/contact?${createUrlSearchParams({
 									email: currentUser.data?.email,
 									subject: t("common.report-issue"),
