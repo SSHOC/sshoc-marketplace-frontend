@@ -1,4 +1,4 @@
-import type { RequestOptions } from "@/data/sshoc/lib/client";
+import type { RequestOptions } from "@acdh-oeaw/api-client-sshoc";
 
 export type BooleanString = "false" | "true";
 

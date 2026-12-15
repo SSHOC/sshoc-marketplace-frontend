@@ -1,6 +1,7 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, IsoDateString, UrlString } from "@/data/sshoc/lib/types";
 import { sourceInputSchema } from "@/data/sshoc/validation-schemas/source";
 
@@ -50,15 +51,14 @@ export namespace GetSources {
 	}>;
 }
 
-export function getSources(
+export async function getSources(
 	params?: GetSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetSources.Response> {
-	const url = createUrl({ pathname: "/api/sources", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetSource {
@@ -69,15 +69,14 @@ export namespace GetSource {
 	export type Response = Source;
 }
 
-export function getSource(
+export async function getSource(
 	params: GetSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetSource.Response> {
-	const url = createUrl({ pathname: `/api/sources/${params.id}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getSource(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateSource {
@@ -85,16 +84,15 @@ export namespace CreateSource {
 	export type Response = Source;
 }
 
-export function createSource(
+export async function createSource(
 	data: CreateSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateSource.Response> {
-	const url = createUrl({ pathname: "/api/sources" });
-	const json = sourceInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = sourceInputSchema.parse(data);
+	const response = await api.createSource(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateSource {
@@ -106,17 +104,16 @@ export namespace UpdateSource {
 	export type Response = Source;
 }
 
-export function updateSource(
+export async function updateSource(
 	params: UpdateSource.Params,
 	data: UpdateSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateSource.Response> {
-	const url = createUrl({ pathname: `/api/sources/${params.id}` });
-	const json = sourceInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = sourceInputSchema.parse(data);
+	const response = await api.updateSource(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteSource {
@@ -127,13 +124,10 @@ export namespace DeleteSource {
 	export type Response = void;
 }
 
-export function deleteSource(
+export async function deleteSource(
 	params: DeleteSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteSource.Response> {
-	const url = createUrl({ pathname: `/api/sources/${params.id}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteSource(createConfig(auth), params, requestOptions);
 }

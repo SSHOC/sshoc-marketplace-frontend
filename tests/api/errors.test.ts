@@ -1,12 +1,11 @@
 import { getSource } from "@acdh-oeaw/api-client-sshoc";
 import { describe, expect, it, vi } from "vitest";
 
+import { baseUrl } from "@/config/sshoc.config";
 import { createUrl, request } from "@/data/sshoc/lib/client";
 import { getApiErrorMessage } from "@/data/sshoc/utils/get-api-error-message";
 import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { createQueryClient } from "@/lib/core/query/create-query-client";
-
-const baseUrl = "http://localhost:8080";
 
 function getRejection(promise: Promise<unknown>): Promise<unknown> {
 	return promise.then(
