@@ -1,10 +1,4 @@
-import {
-	AbortError,
-	getSource,
-	HttpError,
-	NetworkError,
-	TimeoutError,
-} from "@acdh-oeaw/api-client-sshoc";
+import { getSource } from "@acdh-oeaw/api-client-sshoc";
 import { describe, expect, it, vi } from "vitest";
 
 import { createUrl, request } from "@/data/sshoc/lib/client";
