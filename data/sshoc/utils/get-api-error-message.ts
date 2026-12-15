@@ -32,5 +32,5 @@ export async function getApiErrorMessage(error: unknown): Promise<string> {
 		}
 	}
 
-	return getErrorMessage(error) || "Unknown error";
+	return getErrorMessage(error) ?? "Unknown error";
 }

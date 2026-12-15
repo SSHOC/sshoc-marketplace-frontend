@@ -53,7 +53,7 @@ export function RootErrorFallback(): ReactNode {
 		<FullPage>
 			<ErrorMessage
 				statusCode={HttpError.is(error) ? error.response.status : undefined}
-				message={getErrorMessage(error) || undefined}
+				message={getErrorMessage(error) ?? undefined}
 				onRetry={onReset}
 			/>
 		</FullPage>

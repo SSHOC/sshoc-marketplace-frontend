@@ -87,7 +87,7 @@ function ErrorFallback() {
 		<FullPage>
 			<Centered>
 				<div role="alert">
-					<p>{getErrorMessage(error) || "Something went wrong."}</p>
+					<p>{getErrorMessage(error) ?? "Something went wrong."}</p>
 				</div>
 			</Centered>
 		</FullPage>

@@ -1,4 +1,10 @@
-import { getSource, HttpError, NetworkError } from "@acdh-oeaw/api-client-sshoc";
+import {
+	AbortError,
+	getSource,
+	HttpError,
+	NetworkError,
+	TimeoutError,
+} from "@acdh-oeaw/api-client-sshoc";
 import { describe, expect, it, vi } from "vitest";
 
 import { createUrl, request } from "@/data/sshoc/lib/client";
@@ -62,7 +68,7 @@ describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) 
 
 	it("do not expose the request url in messages", async () => {
 		expect(getErrorMessage(await getError(respondWith(400, "Bad Request")))).toBe("Bad Request");
-		expect(getErrorMessage(await getError(respondWith(400, "")))).toBe("");
+		expect(getErrorMessage(await getError(respondWith(400, "")))).toBeNull();
 	});
 
 	it("provide the message from the response body", async () => {
@@ -72,12 +78,13 @@ describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) 
 	});
 });
 
-it("does not expose the request url for network errors", async () => {
-	const error = await clients["api client"](
-		vi.fn(async () => {
-			throw new TypeError("Failed to fetch");
-		}),
-	);
-	expect(NetworkError.is(error)).toBe(true);
-	expect(getErrorMessage(error)).toBe("");
+/** `DOMException` is not an instance of the global `Error` in `jsdom`, unlike in browsers and node. */
+it.each([
+	["abort", AbortError, Object.assign(new Error("Aborted"), { name: "AbortError" })],
+	["network", NetworkError, new TypeError("Failed to fetch")],
+	["timeout", TimeoutError, Object.assign(new Error("Timed out"), { name: "TimeoutError" })],
+])("does not expose the request url for %s errors", async (_name, ErrorClass, cause) => {
+	const error = await clients["api client"](vi.fn(() => Promise.reject(cause)));
+	expect(ErrorClass.is(error)).toBe(true);
+	expect(getErrorMessage(error)).toBeNull();
 });

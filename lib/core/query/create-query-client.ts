@@ -39,13 +39,9 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 						? meta.messages.error(error, query)
 						: undefined;
 				const message =
-					customMessage != null
-						? customMessage
-						: isNonEmptyString(getErrorMessage(error))
-							? getErrorMessage(error)
-							: isNonEmptyString(error)
-								? error
-								: defaultErrorMessages.query.error;
+					customMessage ??
+					getErrorMessage(error) ??
+					(isNonEmptyString(error) ? error : defaultErrorMessages.query.error);
 
 				/** Global error toast can be prevented when `meta.messages.error` returns `false`. */
 				if (message !== false) {
@@ -104,13 +100,9 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 						? meta.messages.error(error, variables, context, mutation)
 						: undefined;
 				const message =
-					customMessage != null
-						? customMessage
-						: isNonEmptyString(getErrorMessage(error))
-							? getErrorMessage(error)
-							: isNonEmptyString(error)
-								? error
-								: defaultErrorMessages.mutation.error;
+					customMessage ??
+					getErrorMessage(error) ??
+					(isNonEmptyString(error) ? error : defaultErrorMessages.mutation.error);
 
 				/** Global error toast can be prevented when `meta.messages.error` returns `false`. */
 				if (message !== false) {
