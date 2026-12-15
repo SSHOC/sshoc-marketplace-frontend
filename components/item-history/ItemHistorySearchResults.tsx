@@ -1,6 +1,6 @@
 import css from "@/components/item-history/ItemHistorySearchResults.module.css";
 
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import type { ReactNode } from "react";
 import type { UseQueryResult } from "react-query";
 
@@ -17,7 +17,7 @@ export interface ItemHistorySearchResultsProps {
 export function ItemHistorySearchResults(props: ItemHistorySearchResultsProps): ReactNode {
 	const { items } = props;
 
-	if (items.isError && items.error instanceof HttpError && items.error.response.status === 404) {
+	if (items.isError && HttpError.is(items.error) && items.error.response.status === 404) {
 		return (
 			<section className={css["container"]} data-state="empty">
 				<NoSearchResultsFound />

@@ -1,4 +1,4 @@
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { jwtDecode } from "jwt-decode";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/router";
@@ -188,7 +188,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 		},
 		meta: signInWithBasicAuthMeta,
 		useErrorBoundary(error) {
-			if (!(error instanceof HttpError)) {
+			if (!HttpError.is(error)) {
 				return true;
 			}
 			return error.response.status >= 500;
@@ -239,7 +239,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			},
 			meta: validateIdTokenMeta,
 			useErrorBoundary(error) {
-				if (!(error instanceof HttpError)) {
+				if (!HttpError.is(error)) {
 					return true;
 				}
 				return error.response.status >= 500;
@@ -280,7 +280,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 				},
 			},
 			useErrorBoundary(error) {
-				if (!(error instanceof HttpError)) {
+				if (!HttpError.is(error)) {
 					return true;
 				}
 				return error.response.status >= 500;
@@ -326,7 +326,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			},
 			meta: validateRegistrationDataMeta,
 			useErrorBoundary(error) {
-				if (!(error instanceof HttpError)) {
+				if (!HttpError.is(error)) {
 					return true;
 				}
 				return error.response.status >= 500;

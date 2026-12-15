@@ -1,11 +1,13 @@
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+
+import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 
 export async function getApiErrorMessage(error: unknown): Promise<string> {
 	if (!(error instanceof Error)) {
 		return "Unknown error";
 	}
 
-	if (error instanceof HttpError) {
+	if (HttpError.is(error)) {
 		if (error.response.headers.get("content-type") === "application/json") {
 			const message = await error.response.json();
 			if (typeof message === "string") {
@@ -30,5 +32,5 @@ export async function getApiErrorMessage(error: unknown): Promise<string> {
 		}
 	}
 
-	return error.message || "Unknown error";
+	return getErrorMessage(error) || "Unknown error";
 }

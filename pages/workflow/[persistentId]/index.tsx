@@ -1,4 +1,5 @@
-import { createUrlSearchParams, HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+import { createUrlSearchParams } from "@stefanprobst/request";
 import type {
 	GetStaticPathsContext,
 	GetStaticPathsResult,
@@ -130,11 +131,7 @@ export default function WorkflowPage(props: WorkflowPage.Props): ReactNode {
 	const category = workflow?.category ?? "workflow";
 	const label = workflow?.label ?? t(`common.item-categories.${category}.one`);
 
-	if (
-		_workflow.error != null &&
-		_workflow.error instanceof HttpError &&
-		_workflow.error.response.status === 404
-	) {
+	if (HttpError.is(_workflow.error) && _workflow.error.response.status === 404) {
 		router.push("/404");
 	}
 

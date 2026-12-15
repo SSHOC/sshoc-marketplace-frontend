@@ -1,4 +1,5 @@
-import { createUrlSearchParams, HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+import { createUrlSearchParams } from "@stefanprobst/request";
 import type {
 	GetStaticPathsContext,
 	GetStaticPathsResult,
@@ -127,11 +128,7 @@ export default function TrainingMaterialPage(props: TrainingMaterialPage.Props):
 	const category = trainingMaterial?.category ?? "training-material";
 	const label = trainingMaterial?.label ?? t(`common.item-categories.${category}.one`);
 
-	if (
-		_trainingMaterial.error != null &&
-		_trainingMaterial.error instanceof HttpError &&
-		_trainingMaterial.error.response.status === 404
-	) {
+	if (HttpError.is(_trainingMaterial.error) && _trainingMaterial.error.response.status === 404) {
 		router.push("/404");
 	}
 

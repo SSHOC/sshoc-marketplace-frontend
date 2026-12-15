@@ -1,11 +1,12 @@
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { useError } from "@stefanprobst/next-error-boundary";
-import { HttpError } from "@stefanprobst/request";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import { type ReactNode, useEffect } from "react";
 
 import { SignInForm } from "@/components/auth/SignInForm";
 import { ErrorMessage } from "@/components/common/ErrorMessage";
+import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { AuthorizationError } from "@/lib/core/error/AuthorizationError";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 
@@ -30,18 +31,18 @@ export function RootErrorFallback(): ReactNode {
 		};
 	}, [router.events, onReset]);
 
-	if (error instanceof HttpError && error.response.status === 401) {
+	if (HttpError.is(error) && error.response.status === 401) {
 		return <SignInForm />;
 	}
 
 	if (
 		error instanceof AuthorizationError ||
-		(error instanceof HttpError && error.response.status === 403)
+		(HttpError.is(error) && error.response.status === 403)
 	) {
 		return (
 			<FullPage>
 				<ErrorMessage
-					statusCode={error instanceof HttpError ? error.response.status : undefined}
+					statusCode={HttpError.is(error) ? error.response.status : undefined}
 					message={t("common.default-authorization-error-message")}
 				/>
 			</FullPage>
@@ -51,8 +52,8 @@ export function RootErrorFallback(): ReactNode {
 	return (
 		<FullPage>
 			<ErrorMessage
-				statusCode={error instanceof HttpError ? error.response.status : undefined}
-				message={error.message}
+				statusCode={HttpError.is(error) ? error.response.status : undefined}
+				message={getErrorMessage(error) || undefined}
 				onRetry={onReset}
 			/>
 		</FullPage>

@@ -1,5 +1,5 @@
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 
 export function isNotFoundError(error: unknown): boolean {
-	return error instanceof HttpError && error.response.status === 404;
+	return HttpError.is(error) && error.response.status === 404;
 }

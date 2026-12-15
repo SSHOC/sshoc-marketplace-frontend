@@ -1,4 +1,4 @@
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import type { UseQueryOptions } from "react-query";
 import { useQuery } from "react-query";
 
@@ -41,7 +41,7 @@ export function useCurrentUser<TData = GetCurrentUser.Response>(
 				 * We might have a non-expired token in local storage (that's why we are signed in),
 				 * but the server may have been restarted. In this case, sign out to clear the stored token.
 				 */
-				if (error instanceof HttpError && error.response.status === 403) {
+				if (HttpError.is(error) && error.response.status === 403) {
 					signOut();
 				}
 				options?.onError?.(error);
