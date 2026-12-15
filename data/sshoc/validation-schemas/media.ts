@@ -14,7 +14,10 @@ export const mediaLocationInputSchema = z.object({
 
 export const mediaSourceInputSchema = z.object({
 	serviceUrl: z.string().url(),
-	mediaCategory: z.enum(mediaCategories),
+	/** Lazy because of the circular import. */
+	mediaCategory: z.lazy(() => {
+		return z.enum(mediaCategories);
+	}),
 	ord: z.number().optional(),
 });
 
