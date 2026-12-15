@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as api from "@acdh-oeaw/api-client-sshoc";
 
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type {
@@ -7,10 +7,12 @@ import type {
 	Vocabulary,
 	VocabularyBase,
 } from "@/data/sshoc/api/vocabulary";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
-import { propertyTypeInputSchema } from "@/data/sshoc/validation-schemas/property";
+import {
+	propertyTypeCreateInputSchema,
+	propertyTypeInputSchema,
+} from "@/data/sshoc/validation-schemas/property";
 
 export const propertyTypeType = [
 	"concept",
@@ -90,7 +92,8 @@ export interface PropertyTypeConcept extends PropertyTypeBase {
 
 export interface PropertyTypeScalar extends PropertyTypeBase {
 	type: Exclude<PropertyTypeType, "concept">;
-	allowedVocabularies: [];
+	/** Only meaningful for concept-based property types, otherwise usually empty. */
+	allowedVocabularies: Array<VocabularyBase>;
 }
 
 /** PropertyTypeDto */
@@ -104,8 +107,11 @@ export interface PropertyTypeInput {
 	groupName?: string;
 	hidden?: boolean;
 	ord?: number;
-	/** Currently not required when creating a concept-based property, but should be populated later. */
-	allowedVocabularies: Array<Vocabulary["code"]>;
+	/**
+	 * Only for concept-based property types. Currently not required when creating one, but should be
+	 * populated later.
+	 */
+	allowedVocabularies?: Array<Vocabulary["code"]>;
 }
 
 /** PropertyTypeId */
@@ -134,15 +140,14 @@ export namespace GetPropertyTypes {
 	}>;
 }
 
-export function getPropertyTypes(
+export async function getPropertyTypes(
 	params: GetPropertyTypes.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPropertyTypes.Response> {
-	const url = createUrl({ pathname: "/api/property-types", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPropertyTypes(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPropertyType {
@@ -153,15 +158,14 @@ export namespace GetPropertyType {
 	export type Response = PropertyType;
 }
 
-export function getPropertyType(
+export async function getPropertyType(
 	params: GetPropertyType.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPropertyType.Response> {
-	const url = createUrl({ pathname: `/api/property-types/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPropertyType(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreatePropertyType {
@@ -169,16 +173,15 @@ export namespace CreatePropertyType {
 	export type Response = PropertyType;
 }
 
-export function createPropertyType(
+export async function createPropertyType(
 	data: CreatePropertyType.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreatePropertyType.Response> {
-	const url = createUrl({ pathname: "/api/property-types" });
-	const json = propertyTypeInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = propertyTypeCreateInputSchema.parse(data);
+	const response = await api.createPropertyType(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdatePropertyType {
@@ -190,17 +193,20 @@ export namespace UpdatePropertyType {
 	export type Response = PropertyType;
 }
 
-export function updatePropertyType(
+export async function updatePropertyType(
 	params: UpdatePropertyType.Params,
 	data: UpdatePropertyType.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdatePropertyType.Response> {
-	const url = createUrl({ pathname: `/api/property-types/${params.code}` });
-	const json = propertyTypeInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = propertyTypeInputSchema.parse(data);
+	const response = await api.updatePropertyType(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeletePropertyType {
@@ -215,15 +221,12 @@ export namespace DeletePropertyType {
 	export type Response = void;
 }
 
-export function deletePropertyType(
+export async function deletePropertyType(
 	params: DeletePropertyType.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeletePropertyType.Response> {
-	const url = createUrl({ pathname: `/api/property-types/${params.code}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deletePropertyType(createConfig(auth), params, requestOptions);
 }
 
 export namespace ReorderPropertyTypes {
@@ -231,18 +234,10 @@ export namespace ReorderPropertyTypes {
 	export type Response = void;
 }
 
-export function reorderPropertyTypes(
+export async function reorderPropertyTypes(
 	data: ReorderPropertyTypes.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<ReorderPropertyTypes.Response> {
-	const url = createUrl({ pathname: "/api/property-types/reorder" });
-	const options: RequestOptions = {
-		...requestOptions,
-		method: "post",
-		json: data,
-		responseType: "void",
-	};
-
-	return request(url, options, auth);
+	await api.reorderPropertyTypes(createConfig(auth), { body: data }, requestOptions);
 }

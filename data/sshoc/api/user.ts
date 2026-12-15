@@ -1,6 +1,7 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, IsoDateString } from "@/data/sshoc/lib/types";
 import {
 	userDisplayNameInputSchema,
@@ -38,7 +39,8 @@ export interface User {
 	status: UserStatus;
 	registrationDate: IsoDateString;
 	role: UserRole;
-	email: string;
+	/** Depends on the endpoint and the role of the current user. */
+	email?: string;
 	config: boolean;
 }
 
@@ -54,7 +56,7 @@ export interface UserInput {
 
 /** UserDisplayNameCore */
 export interface UserDisplayNameInput {
-	displayName?: string;
+	displayName: string;
 }
 
 /** NewPasswordData */
@@ -75,15 +77,14 @@ export namespace GetUsers {
 	}>;
 }
 
-export function getUsers(
+export async function getUsers(
 	params: GetUsers.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetUsers.Response> {
-	const url = createUrl({ pathname: "/api/users", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getUsers(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetUser {
@@ -94,15 +95,14 @@ export namespace GetUser {
 	export type Response = User;
 }
 
-export function getUser(
+export async function getUser(
 	params: GetUser.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetUser.Response> {
-	const url = createUrl({ pathname: `/api/users/${params.id}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getUser(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateUser {
@@ -110,16 +110,15 @@ export namespace CreateUser {
 	export type Response = User;
 }
 
-export function createUser(
+export async function createUser(
 	data: CreateUser.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateUser.Response> {
-	const url = createUrl({ pathname: "/api/users" });
-	const json = userInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = userInputSchema.parse(data);
+	const response = await api.createUser(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateUserDisplayName {
@@ -131,17 +130,20 @@ export namespace UpdateUserDisplayName {
 	export type Response = User;
 }
 
-export function updateUserDisplayName(
+export async function updateUserDisplayName(
 	params: UpdateUserDisplayName.Params,
 	data: UpdateUserDisplayName.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateUserDisplayName.Response> {
-	const url = createUrl({ pathname: `/api/users/${params.id}/display-name` });
-	const json = userDisplayNameInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = userDisplayNameInputSchema.parse(data);
+	const response = await api.updateUserDisplayName(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateUserPassword {
@@ -153,17 +155,20 @@ export namespace UpdateUserPassword {
 	export type Response = User;
 }
 
-export function updateUserPassword(
+export async function updateUserPassword(
 	params: UpdateUserPassword.Params,
 	data: UpdateUserPassword.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateUserPassword.Response> {
-	const url = createUrl({ pathname: `/api/users/${params.id}/password` });
-	const json = userNewPasswordInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = userNewPasswordInputSchema.parse(data);
+	const response = await api.updateUserPassword(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateUserRole {
@@ -175,15 +180,14 @@ export namespace UpdateUserRole {
 	export type Response = User;
 }
 
-export function updateUserRole(
+export async function updateUserRole(
 	params: UpdateUserRole.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateUserRole.Response> {
-	const url = createUrl({ pathname: `/api/users/${params.id}/role/${params.role}` });
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.updateUserRole(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateUserStatus {
@@ -195,13 +199,12 @@ export namespace UpdateUserStatus {
 	export type Response = User;
 }
 
-export function updateUserStatus(
+export async function updateUserStatus(
 	params: UpdateUserStatus.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateUserStatus.Response> {
-	const url = createUrl({ pathname: `/api/users/${params.id}/status/${params.status}` });
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.updateUserStatus(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }

@@ -77,3 +77,18 @@ export const propertyTypeInputSchema = z.object({
 	ord: z.number().optional(),
 	allowedVocabularies: z.array(z.string()).optional(),
 });
+
+/**
+ * The API rejects `allowedVocabularies` for property types which are not concept-based, even when
+ * empty, so they are removed.
+ */
+export const propertyTypeCreateInputSchema = z.discriminatedUnion("type", [
+	propertyTypeInputSchema.extend({
+		code: z.string(),
+		type: z.literal("concept"),
+	}),
+	propertyTypeInputSchema.omit({ allowedVocabularies: true }).extend({
+		code: z.string(),
+		type: z.enum(["string", "url", "int", "float", "date", "boolean"]),
+	}),
+]);

@@ -21,7 +21,7 @@ export const userInputSchema = z.object({
 });
 
 export const userDisplayNameInputSchema = z.object({
-	displayName: z.string().optional(),
+	displayName: z.string(),
 });
 
 export const userNewPasswordInputSchema = z.object({
