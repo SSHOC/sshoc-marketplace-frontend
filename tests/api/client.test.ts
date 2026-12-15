@@ -1,6 +1,7 @@
 import { getSource } from "@acdh-oeaw/api-client-sshoc";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { baseUrl } from "@/config/sshoc.config";
 import { createConfig, createUrl, request } from "@/data/sshoc/lib/client";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -65,7 +66,7 @@ describe("api client config", () => {
 		vi.stubGlobal("fetch", fetch);
 		await getSource(createConfig({ token }), { id: 1 });
 		const sent = fetch.mock.calls[0]![0];
-		expect(sent.url).toBe("http://localhost:8080/api/sources/1");
+		expect(sent.url).toBe(String(new URL("/api/sources/1", baseUrl)));
 		expect(sent.headers.get("authorization")).toBe(token);
 	});
 });
