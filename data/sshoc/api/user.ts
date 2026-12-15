@@ -39,8 +39,7 @@ export interface User {
 	status: UserStatus;
 	registrationDate: IsoDateString;
 	role: UserRole;
-	/** Depends on the endpoint and the role of the current user. */
-	email?: string;
+	email: string;
 	config: boolean;
 }
 
