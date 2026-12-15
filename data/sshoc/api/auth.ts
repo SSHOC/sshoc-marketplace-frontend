@@ -20,8 +20,8 @@ export interface ImplicitGrantTokenInput {
 /** OAuthRegistrationDto */
 export interface OAuthRegistration {
 	id: number;
-	displayName?: string;
-	email?: string;
+	displayName: string;
+	email: string;
 }
 
 /** OAuthRegistrationData */
