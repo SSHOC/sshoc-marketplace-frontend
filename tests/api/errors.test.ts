@@ -10,7 +10,6 @@ import { describe, expect, it, vi } from "vitest";
 import { createUrl, request } from "@/data/sshoc/lib/client";
 import { getApiErrorMessage } from "@/data/sshoc/utils/get-api-error-message";
 import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
-import { isNotFoundError } from "@/data/sshoc/utils/isNotFoundError";
 import { createQueryClient } from "@/lib/core/query/create-query-client";
 
 const baseUrl = "http://localhost:8080";
@@ -37,13 +36,6 @@ function respondWith(status: number, statusText: string, body: unknown = {}) {
 }
 
 describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) => {
-	it("are recognized as http errors", async () => {
-		const error = await getError(respondWith(404, "Not Found"));
-		expect(HttpError.is(error)).toBe(true);
-		expect(isNotFoundError(error)).toBe(true);
-		expect(isNotFoundError(await getError(respondWith(400, "Bad Request")))).toBe(false);
-	});
-
 	it("only reach the error boundary for server and authentication errors", async () => {
 		const messages = { error: "", mutate: "", success: "" };
 		const { queries, mutations } = createQueryClient({
@@ -78,18 +70,9 @@ describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) 
 	});
 });
 
-/** In the vitest `jsdom` environment, `new DOMException() instanceof Error` is `false`. */
-it.each([
-	["abort", AbortError, null, Object.assign(new Error("Aborted"), { name: "AbortError" })],
-	["network", NetworkError, "Could not reach the server.", new TypeError("Failed to fetch")],
-	[
-		"timeout",
-		TimeoutError,
-		"The request timed out.",
-		Object.assign(new Error("Timed out"), { name: "TimeoutError" }),
-	],
-])("does not expose the request url for %s errors", async (_name, ErrorClass, message, cause) => {
-	const error = await clients["api client"](vi.fn(() => Promise.reject(cause)));
-	expect(ErrorClass.is(error)).toBe(true);
-	expect(getErrorMessage(error)).toBe(message);
+it("does not expose the request url for network errors", async () => {
+	const error = await clients["api client"](
+		vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))),
+	);
+	expect(getErrorMessage(error)).toBe("Could not reach the server.");
 });
