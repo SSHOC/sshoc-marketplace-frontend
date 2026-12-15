@@ -1,4 +1,5 @@
-import { createUrlSearchParams, HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+import { createUrlSearchParams } from "@stefanprobst/request";
 import type {
 	GetStaticPathsContext,
 	GetStaticPathsResult,
@@ -127,11 +128,7 @@ export default function PublicationPage(props: PublicationPage.Props): ReactNode
 	const category = publication?.category ?? "publication";
 	const label = publication?.label ?? t(`common.item-categories.${category}.one`);
 
-	if (
-		_publication.error != null &&
-		_publication.error instanceof HttpError &&
-		_publication.error.response.status === 404
-	) {
+	if (HttpError.is(_publication.error) && _publication.error.response.status === 404) {
 		router.push("/404");
 	}
 

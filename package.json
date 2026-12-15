@@ -28,6 +28,7 @@
 		"types:check": "tsc --noEmit"
 	},
 	"dependencies": {
+		"@acdh-oeaw/api-client-sshoc": "^0.4.0",
 		"@acdh-oeaw/keystatic-lib": "^0.8.2",
 		"@acdh-oeaw/lib": "^0.3.7",
 		"@acdh-oeaw/mdx-lib": "^0.2.0",

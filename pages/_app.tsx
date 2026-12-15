@@ -12,6 +12,7 @@ import { ReactQueryDevtools } from "react-query/devtools";
 import { defaultLocale } from "@/config/i18n.config";
 import { googleSiteId } from "@/config/site.config";
 import metadata from "@/content/metadata/index.json";
+import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { reportPageView } from "@/lib/core/analytics/analytics-service";
 import { AnalyticsScript } from "@/lib/core/analytics/AnalyticsScript";
 import { ContextProviders } from "@/lib/core/app/Providers";
@@ -86,7 +87,7 @@ function ErrorFallback() {
 		<FullPage>
 			<Centered>
 				<div role="alert">
-					<p>{error.message || "Something went wrong."}</p>
+					<p>{getErrorMessage(error) ?? "Something went wrong."}</p>
 				</div>
 			</Centered>
 		</FullPage>

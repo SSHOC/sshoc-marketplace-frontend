@@ -194,6 +194,9 @@ importers:
 
   .:
     dependencies:
+      '@acdh-oeaw/api-client-sshoc':
+        specifier: ^0.4.0
+        version: 0.4.0
       '@acdh-oeaw/keystatic-lib':
         specifier: ^0.8.2
         version: 0.8.2(9762e3917025c017f9c6f54090bcf696)
@@ -494,6 +497,10 @@ packages:
       graphql:
         optional: true
 
+  '@acdh-oeaw/api-client-sshoc@0.4.0':
+    resolution: {integrity: sha512-hAvCzuLnZeyeRdn9LVeJFy1WjFA9lsHGQCkkw7i8bOZgg0SVvM29XCSfIJUBrCaMpn5ZLFyrG0GL36WSzph5Dw==}
+    engines: {node: '>=24'}
+
   '@acdh-oeaw/keystatic-lib@0.8.2':
     resolution: {integrity: sha512-HX5iBUTDBUY+SuCLCDD6dwmPVDEe1CFS8KlQGkDwh/AUv+t/tYrpiZkIeaiU4bzxxakpN6cw1xSkCZcV5ugSJg==}
     engines: {node: 22.x || 24.x || 26.x}
@@ -505,6 +512,10 @@ packages:
   '@acdh-oeaw/lib@0.3.7':
     resolution: {integrity: sha512-ayIAgoslwm60grK0H2g5D2rust5PS3+35gMqNILmQN3AT4Vr4MGepSTxu9nko8It8E8wcN+OG8DTkfiKz9vrPg==}
     engines: {node: '>=22'}
+
+  '@acdh-oeaw/lib@1.0.7':
+    resolution: {integrity: sha512-/+b85c6PDPRBk8hi4cHhOU4s41xHzCjlLBKXMWNCjXLIAGQstWZeF3WcinXeJptWipWaFa7OvPBwJnPdE9JaDQ==}
+    engines: {node: '>=24'}
 
   '@acdh-oeaw/mdx-lib@0.2.0':
     resolution: {integrity: sha512-fg45dZsghDsFLNdHMT/gNGakYHi56v4Kk6Uj+xLuEut55Mzuk0LayJy6xZa+EHvR4FhayFBMCOqos3mcjWNfPw==}
@@ -3084,6 +3095,10 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
+  is-network-error@1.3.2:
+    resolution: {integrity: sha512-PhBY86zaxNZUuWP6h13Vu5oFe0XY6/UlKzQnYFELzGVHygP3MxmvTfYSG7GN3aIab/iWudSMgjSnG9Dq+nHrgA==}
+    engines: {node: '>=16'}
+
   is-number@7.0.0:
     resolution: {integrity: sha512-41Cifkg6e8TylSpdtTpeLVMqvSBEVzTttHvERD741+pnZ8ANv0004MRL43QKPDlK9cGvNp6NZWZUBlbGXYxxng==}
     engines: {node: '>=0.12.0'}
@@ -4647,6 +4662,10 @@ snapshots:
     optionalDependencies:
       graphql: 16.11.0
 
+  '@acdh-oeaw/api-client-sshoc@0.4.0':
+    dependencies:
+      '@acdh-oeaw/lib': 1.0.7
+
   '@acdh-oeaw/keystatic-lib@0.8.2(9762e3917025c017f9c6f54090bcf696)':
     dependencies:
       '@keystar/ui': 0.10.1(next@16.4.6(patch_hash=de17907a43a1b46b5534a9628cc7b229f5c0cce5a5f7b19baa0dde85ba1b7624)(@babel/core@7.27.1(supports-color@7.2.0))(@playwright/test@1.65.1)(@types/node@26.6.6)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-aria@3.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react-stately@3.48.0(react@19.3.1))(react@19.3.1)
@@ -4656,6 +4675,10 @@ snapshots:
       react: 19.3.1
 
   '@acdh-oeaw/lib@0.3.7': {}
+
+  '@acdh-oeaw/lib@1.0.7':
+    dependencies:
+      is-network-error: 1.3.2
 
   '@acdh-oeaw/mdx-lib@0.2.0(supports-color@7.2.0)':
     dependencies:
@@ -6998,6 +7021,8 @@ snapshots:
   is-hotkey@0.2.0: {}
 
   is-in-ci@2.0.0: {}
+
+  is-network-error@1.3.2: {}
 
   is-number@7.0.0: {}
 

@@ -1,8 +1,9 @@
-import { HttpError } from "@stefanprobst/request";
+import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { MutationCache, QueryCache, QueryClient } from "react-query";
 import { broadcastQueryClient } from "react-query/broadcastQueryClient-experimental";
 
 import { toastAutoCloseDelay } from "@/config/site.config";
+import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { isNotFoundError } from "@/data/sshoc/utils/isNotFoundError";
 import type {
 	DefaultErrorMessageMap,
@@ -28,7 +29,7 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 				 */
 				// if (query.state.data == null) return
 
-				if (error instanceof HttpError && error.response.status === 404) {
+				if (HttpError.is(error) && error.response.status === 404) {
 					return;
 				}
 
@@ -38,20 +39,16 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 						? meta.messages.error(error, query)
 						: undefined;
 				const message =
-					customMessage != null
-						? customMessage
-						: error instanceof Error && isNonEmptyString(error.message)
-							? error.message
-							: isNonEmptyString(error)
-								? error
-								: defaultErrorMessages.query.error;
+					customMessage ??
+					getErrorMessage(error) ??
+					(isNonEmptyString(error) ? error : defaultErrorMessages.query.error);
 
 				/** Global error toast can be prevented when `meta.messages.error` returns `false`. */
 				if (message !== false) {
 					toast.error(message, { toastId: String(query.queryKey) });
 				}
 
-				if (error instanceof HttpError && includes([401, 403], error.response.status)) {
+				if (HttpError.is(error) && includes([401, 403], error.response.status)) {
 					// TODO: Handle authentication errors here in global `onError` callback, or in root error boundary?
 				}
 			},
@@ -103,13 +100,9 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 						? meta.messages.error(error, variables, context, mutation)
 						: undefined;
 				const message =
-					customMessage != null
-						? customMessage
-						: error instanceof Error && isNonEmptyString(error.message)
-							? error.message
-							: isNonEmptyString(error)
-								? error
-								: defaultErrorMessages.mutation.error;
+					customMessage ??
+					getErrorMessage(error) ??
+					(isNonEmptyString(error) ? error : defaultErrorMessages.mutation.error);
 
 				/** Global error toast can be prevented when `meta.messages.error` returns `false`. */
 				if (message !== false) {
@@ -126,7 +119,7 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 					});
 				}
 
-				if (error instanceof HttpError && includes([401, 403], error.response.status)) {
+				if (HttpError.is(error) && includes([401, 403], error.response.status)) {
 					// TODO: Handle authentication errors here in global `onError` callback, or in root error boundary?
 				}
 			},
@@ -146,7 +139,7 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 				/** Currently, `@react-aria` is not compatible with React 18 Suspense. */
 				// suspense: true,
 				useErrorBoundary(error) {
-					if (!(error instanceof HttpError)) {
+					if (!HttpError.is(error)) {
 						return true;
 					}
 
@@ -158,7 +151,7 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 			},
 			mutations: {
 				useErrorBoundary(error) {
-					if (!(error instanceof HttpError)) {
+					if (!HttpError.is(error)) {
 						return true;
 					}
 

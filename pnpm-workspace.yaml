@@ -24,3 +24,5 @@ patchedDependencies:
   react-final-form@7.0.1: patches/react-final-form@7.0.1.patch
   urql@4.2.2: patches/urql@4.2.2.patch
   use-composed-ref@1.4.0: patches/use-composed-ref@1.4.0.patch
+minimumReleaseAgeExclude:
+  - '@acdh-oeaw/api-client-sshoc@0.4.0'
