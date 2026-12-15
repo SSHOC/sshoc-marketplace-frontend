@@ -1,3 +1,4 @@
+import type { Config } from "@acdh-oeaw/api-client-sshoc";
 import type {
 	AfterResponseHook,
 	BeforeRequestHook,
@@ -52,6 +53,16 @@ export const request = (
 
 	return _request(input, options);
 };
+
+/** Creates the config for requests sent with `@acdh-oeaw/api-client-sshoc`. */
+export function createConfig(auth?: AuthData): Config {
+	return {
+		baseUrl,
+		headers: auth?.token != null ? { authorization: auth.token } : {},
+		/** Same as `request`. The api client aborts requests after 10 seconds by default. */
+		timeout: false,
+	};
+}
 
 export type { AfterResponseHook, BeforeRequestHook, RequestOptions };
 

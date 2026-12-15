@@ -1,6 +1,7 @@
+import { getSource } from "@acdh-oeaw/api-client-sshoc";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig, createUrl, request } from "@/data/sshoc/lib/client";
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -52,5 +53,19 @@ describe("SSHOC request boundary", () => {
 		vi.stubGlobal("fetch", fetch);
 		await request(createUrl({ pathname: "/api/auth/me" }), {}, { token: "Bearer test-only-token" });
 		expect(fetch.mock.calls[0]![0].headers.get("authorization")).toBe("Bearer test-only-token");
+	});
+});
+
+describe("api client config", () => {
+	it.each([
+		["sends the authorization header when signed in", "Bearer test-only-token"],
+		["does not send an authorization header when signed out", null],
+	])("%s", async (_name, token) => {
+		const fetch = vi.fn(async (_request: Request) => Response.json({}));
+		vi.stubGlobal("fetch", fetch);
+		await getSource(createConfig({ token }), { id: 1 });
+		const sent = fetch.mock.calls[0]![0];
+		expect(sent.url).toBe("http://localhost:8080/api/sources/1");
+		expect(sent.headers.get("authorization")).toBe(token);
 	});
 });
