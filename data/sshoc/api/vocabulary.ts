@@ -1,4 +1,4 @@
-import { z } from "zod";
+import * as api from "@acdh-oeaw/api-client-sshoc";
 
 import type {
 	AuthData,
@@ -7,10 +7,12 @@ import type {
 	PaginatedResponse,
 } from "@/data/sshoc/api/common";
 import type { PropertyTypeRef } from "@/data/sshoc/api/property";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, BooleanString, UrlString } from "@/data/sshoc/lib/types";
-import { conceptInputSchema } from "@/data/sshoc/validation-schemas/vocabulary";
+import {
+	conceptCreateInputSchema,
+	conceptInputSchema,
+} from "@/data/sshoc/validation-schemas/vocabulary";
 
 export const conceptSortOrders = ["score", "label"] as const;
 
@@ -25,9 +27,8 @@ export interface VocabularyBase {
 	code: string;
 	label: string;
 	accessibleAt?: UrlString;
-	/** Should always be included in `VocabularyBase`, except it is omitted in `GetVocabularies.Response`. */
-	scheme?: string;
-	namespace?: string;
+	scheme: string;
+	namespace: string;
 	closed: boolean;
 }
 
@@ -133,15 +134,14 @@ export namespace GetVocabularies {
 	}>;
 }
 
-export function getVocabularies(
+export async function getVocabularies(
 	params: GetVocabularies.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetVocabularies.Response> {
-	const url = createUrl({ pathname: "/api/vocabularies", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getVocabularies(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetVocabulary {
@@ -153,38 +153,43 @@ export namespace GetVocabulary {
 	export type Response = Vocabulary;
 }
 
-export function getVocabulary(
+export async function getVocabulary(
 	params: GetVocabulary.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetVocabulary.Response> {
-	const url = createUrl({ pathname: `/api/vocabularies/${params.code}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getVocabulary(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateVocabulary {
+	export interface PathParams {
+		code: string;
+	}
 	export interface SearchParams {
 		/** @default false */
-		query?: boolean;
+		closed?: boolean;
 	}
-	export type Params = SearchParams;
-	/** FormData<{ ttl: File }> */
-	export type Body = FormData;
+	export type Params = PathParams & SearchParams;
+	/** Skos vocabulary in turtle format. */
+	export type Body = Blob;
 	export type Response = VocabularyBase;
 }
 
-export function createVocabulary(
+export async function createVocabulary(
 	params: CreateVocabulary.Params,
 	data: CreateVocabulary.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateVocabulary.Response> {
-	const url = createUrl({ pathname: "/api/vocabularies", searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "post", body: data };
+	const response = await api.createVocabulary(
+		createConfig(auth),
+		{ ...params, file: data },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateVocabulary {
@@ -198,21 +203,24 @@ export namespace UpdateVocabulary {
 		closed?: boolean;
 	}
 	export type Params = PathParams & SearchParams;
-	/** FormData<{ ttl: File }> */
-	export type Body = FormData;
+	/** Skos vocabulary in turtle format. */
+	export type Body = Blob;
 	export type Response = VocabularyBase;
 }
 
-export function updateVocabulary(
+export async function updateVocabulary(
 	params: UpdateVocabulary.Params,
 	data: UpdateVocabulary.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateVocabulary.Response> {
-	const url = createUrl({ pathname: `/api/vocabularies/${params.code}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "put", body: data };
+	const response = await api.updateVocabulary(
+		createConfig(auth),
+		{ ...params, file: data },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteVocabulary {
@@ -227,15 +235,12 @@ export namespace DeleteVocabulary {
 	export type Response = void;
 }
 
-export function deleteVocabulary(
+export async function deleteVocabulary(
 	params: DeleteVocabulary.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteVocabulary.Response> {
-	const url = createUrl({ pathname: `/api/vocabularies/${params.code}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteVocabulary(createConfig(auth), params, requestOptions);
 }
 
 export namespace SetVocabularyOpen {
@@ -246,15 +251,14 @@ export namespace SetVocabularyOpen {
 	export type Response = VocabularyBase;
 }
 
-export function setVocabularyOpen(
+export async function setVocabularyOpen(
 	params: SetVocabularyOpen.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SetVocabularyOpen.Response> {
-	const url = createUrl({ pathname: `/api/vocabularies/${params.code}/open` });
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.openVocabulary(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace SetVocabularyClosed {
@@ -265,15 +269,14 @@ export namespace SetVocabularyClosed {
 	export type Response = VocabularyBase;
 }
 
-export function setVocabularyClosed(
+export async function setVocabularyClosed(
 	params: SetVocabularyClosed.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SetVocabularyClosed.Response> {
-	const url = createUrl({ pathname: `/api/vocabularies/${params.code}/close` });
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.closeVocabulary(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetConcept {
@@ -285,17 +288,14 @@ export namespace GetConcept {
 	export type Response = Concept;
 }
 
-export function getConcept(
+export async function getConcept(
 	params: GetConcept.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetConcept.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts/${params.code}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getConcept(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateConcept {
@@ -311,20 +311,16 @@ export namespace CreateConcept {
 	export type Response = Concept;
 }
 
-export function createConcept(
+export async function createConcept(
 	params: CreateConcept.Params,
 	data: CreateConcept.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateConcept.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts`,
-		searchParams: params,
-	});
-	const json = conceptInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = conceptCreateInputSchema.parse(data);
+	const response = await api.createConcept(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateConcept {
@@ -337,19 +333,20 @@ export namespace UpdateConcept {
 	export type Response = Concept;
 }
 
-export function updateConcept(
+export async function updateConcept(
 	params: UpdateConcept.Params,
 	data: UpdateConcept.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateConcept.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts/${params.code}`,
-	});
-	const json = conceptInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = conceptInputSchema.parse(data);
+	const response = await api.updateConcept(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteConcept {
@@ -365,18 +362,12 @@ export namespace DeleteConcept {
 	export type Response = void;
 }
 
-export function deleteConcept(
+export async function deleteConcept(
 	params: DeleteConcept.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteConcept.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts/${params.code}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteConcept(createConfig(auth), params, requestOptions);
 }
 
 export const rejectSuggestedConcept = deleteConcept;
@@ -390,17 +381,14 @@ export namespace CommitSuggestedConcept {
 	export type Response = Concept;
 }
 
-export function commitSuggestedConcept(
+export async function commitSuggestedConcept(
 	params: CommitSuggestedConcept.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitSuggestedConcept.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts/${params.code}/commit`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.commitConcept(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveSuggestedConcept = commitSuggestedConcept;
@@ -417,31 +405,27 @@ export namespace MergeConcepts {
 	export type Response = Concept;
 }
 
-export function mergeConcepts(
+export async function mergeConcepts(
 	params: MergeConcepts.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeConcepts.Response> {
-	const url = createUrl({
-		pathname: `/api/vocabularies/${params.vocabularyCode}/concepts/${params.code}/merge`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.mergeConcepts(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetConceptRelations {
 	export type Response = Array<ConceptRelation>;
 }
 
-export function getConceptRelations(
+export async function getConceptRelations(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetConceptRelations.Response> {
-	const url = createUrl({ pathname: "/api/concept-relations" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getConceptRelations(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace SearchConcepts {
@@ -458,17 +442,16 @@ export namespace SearchConcepts {
 		q?: string;
 		concepts: Array<ConceptSearchResult>;
 		types: Record<string, FacetValue<{ code: string; label: string }>>;
-		facets: Record<string, Record<string, FacetValue<unknown>>>;
+		facets: { candidate: Partial<Record<BooleanString, FacetValue<unknown>>> };
 	}>;
 }
 
-export function searchConcepts(
+export async function searchConcepts(
 	params: SearchConcepts.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SearchConcepts.Response> {
-	const url = createUrl({ pathname: "/api/concept-search", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.searchConcepts(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }

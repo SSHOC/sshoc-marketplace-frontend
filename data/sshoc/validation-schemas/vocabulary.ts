@@ -29,3 +29,7 @@ export const conceptInputSchema = z.object({
 	uri: z.string().url().optional(),
 	relatedConcepts: z.array(relatedConceptInputSchema).optional(),
 });
+
+export const conceptCreateInputSchema = conceptInputSchema.extend({
+	code: z.string(),
+});
