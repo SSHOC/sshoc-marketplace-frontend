@@ -61,12 +61,13 @@ describe("actor requests", () => {
 	});
 
 	it.each([
-		["roles", updateActorRole],
-		["sources", updateActorSource],
-	])("includes the code when updating actor %s", async (_name, update) => {
+		["roles", "/api/actor-roles/a", updateActorRole],
+		["sources", "/api/actor-sources/a", updateActorSource],
+	])("updates actor %s", async (_name, pathname, update) => {
 		await update({ code: "a" }, { label: "A" });
-		const { request } = getSentRequest();
+		const { request, url } = getSentRequest();
 		expect(request.method).toBe("PUT");
-		expect(await request.json()).toEqual({ code: "a", label: "A" });
+		expect(url.pathname).toBe(pathname);
+		expect(await request.json()).toEqual({ label: "A" });
 	});
 });

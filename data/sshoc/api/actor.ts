@@ -347,7 +347,7 @@ export async function updateActorSource(
 	const body = actorSourceInputSchema.parse(data);
 	const response = await api.updateActorSource(
 		createConfig(auth),
-		{ ...params, body: { ...body, code: params.code } },
+		{ ...params, body },
 		requestOptions,
 	);
 
@@ -435,7 +435,7 @@ export async function updateActorRole(
 	const body = actorRoleInputSchema.parse(data);
 	const response = await api.updateActorRole(
 		createConfig(auth),
-		{ ...params, body: { ...body, code: params.code } },
+		{ ...params, body },
 		requestOptions,
 	);
 
