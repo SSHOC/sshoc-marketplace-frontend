@@ -1,7 +1,8 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData } from "@/data/sshoc/api/common";
 import type { User } from "@/data/sshoc/api/user";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
 
 /** LoginData */
@@ -19,8 +20,8 @@ export interface ImplicitGrantTokenInput {
 /** OAuthRegistrationDto */
 export interface OAuthRegistration {
 	id: number;
-	displayName: string;
-	email: string;
+	displayName?: string;
+	email?: string;
 }
 
 /** OAuthRegistrationData */
@@ -32,11 +33,11 @@ export interface OAuthRegistrationInput {
 }
 
 export interface AccessToken {
-	token: string | null;
+	token: string;
 }
 
 export interface RegistrationToken {
-	token: string | null;
+	token: string;
 }
 
 export namespace SignInUser {
@@ -48,32 +49,22 @@ export async function signInUser(
 	data: SignInUser.Body,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SignInUser.Response> {
-	const url = createUrl({ pathname: "/api/auth/sign-in" });
-	const options: RequestOptions = {
-		...requestOptions,
-		method: "post",
-		json: data,
-		responseType: undefined,
-	};
+	const response = await api.signIn(createConfig(), { body: data }, requestOptions);
 
-	const response = await request(url, options);
-	const token = response.headers.get("authorization");
-
-	return { token };
+	return { token: api.getAuthToken(response) };
 }
 
 export namespace GetCurrentUser {
 	export type Response = User;
 }
 
-export function getCurrentUser(
+export async function getCurrentUser(
 	auth: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetCurrentUser.Response> {
-	const url = createUrl({ pathname: "/api/auth/me" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getCurrentUser(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace AuthorizeWithEosc {
@@ -86,13 +77,10 @@ export namespace AuthorizeWithEosc {
 }
 
 export function authorizeWithEosc(params: AuthorizeWithEosc.Params): void {
-	const url = createUrl({
-		pathname: "/oauth2/authorize/eosc",
-		searchParams: {
-			"success-redirect-url": String(params.successUrl),
-			"registration-redirect-url": String(params.registrationUrl),
-			"failure-redirect-url": String(params.errorUrl),
-		},
+	const url = api.getEoscAuthorizationUrl(createConfig(), {
+		successRedirectUrl: String(params.successUrl),
+		registrationRedirectUrl: String(params.registrationUrl),
+		failureRedirectUrl: String(params.errorUrl),
 	});
 
 	/** Kick off redirect. */
@@ -111,26 +99,29 @@ export async function validateOAuthToken(
 	data: ValidateOAuthToken.Body,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<ValidateOAuthToken.Response> {
-	const url = createUrl({ pathname: "/api/oauth/token" });
-	const options: RequestOptions = {
-		...requestOptions,
-		method: "put",
-		json: data,
-		responseType: undefined,
-	};
+	const { registration, token } = data;
 
-	const response = await request(url, options);
-	const token = response.headers.get("authorization");
-	if (data.registration) {
-		const registrationData = await response.json();
-		return { ...registrationData, token, registration: true };
-	} else {
-		return { token, registration: false };
+	if (registration) {
+		const response = await api.exchangeOAuthRegistrationToken(
+			createConfig(),
+			{ body: { token } },
+			requestOptions,
+		);
+
+		return { ...response.data, token: api.getAuthToken(response), registration: true };
 	}
+
+	const response = await api.exchangeOAuthToken(
+		createConfig(),
+		{ body: { token } },
+		requestOptions,
+	);
+
+	return { token: api.getAuthToken(response), registration: false };
 }
 
 export namespace SignUpUser {
-	export type Body = DeepNonNullable<RegistrationToken> & OAuthRegistrationInput;
+	export type Body = RegistrationToken & OAuthRegistrationInput;
 	export type Response = AccessToken & User;
 }
 
@@ -138,18 +129,9 @@ export async function signUpUser(
 	data: SignUpUser.Body,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SignUpUser.Response> {
-	const url = createUrl({ pathname: "/api/oauth/sign-up" });
-	const options: RequestOptions = {
-		...requestOptions,
-		method: "put",
-		json: data,
-		responseType: undefined,
-		headers: { authorization: data.token },
-	};
+	const { acceptedRegulations, displayName, email, id, token } = data;
+	const body = { acceptedRegulations, displayName, email, id };
+	const response = await api.signUpOAuth(createConfig({ token }), { body }, requestOptions);
 
-	const response = await request(url, options);
-	const token = data.token;
-	const userData = await response.json();
-
-	return { ...userData, token };
+	return { ...response.data, token };
 }
