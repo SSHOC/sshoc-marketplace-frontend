@@ -7,10 +7,9 @@ import { isNonEmptyString } from "@/lib/utils";
  * case callers should display a generic message.
  *
  * The messages of request errors thrown by `@acdh-oeaw/api-client-sshoc` include request method
- * and url, so only the response status text is used.
+ * and url, so they are not used.
  *
- * TODO: Return more useful (translated) messages for known errors, e.g. when the server cannot be
- * reached (`NetworkError`), or a request timed out (`TimeoutError`).
+ * TODO: Translate messages, and return more useful messages for other known errors.
  */
 export function getErrorMessage(error: unknown): string | null {
 	if (HttpError.is(error)) {
@@ -18,7 +17,15 @@ export function getErrorMessage(error: unknown): string | null {
 		return isNonEmptyString(error.response.statusText) ? error.response.statusText : null;
 	}
 
-	if (AbortError.is(error) || NetworkError.is(error) || TimeoutError.is(error)) {
+	if (NetworkError.is(error)) {
+		return "Could not reach the server.";
+	}
+
+	if (TimeoutError.is(error)) {
+		return "The request timed out.";
+	}
+
+	if (AbortError.is(error)) {
 		return null;
 	}
 

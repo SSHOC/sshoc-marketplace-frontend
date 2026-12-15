@@ -78,13 +78,18 @@ describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) 
 	});
 });
 
-/** `DOMException` is not an instance of the global `Error` in `jsdom`, unlike in browsers and node. */
+/** In the vitest `jsdom` environment, `new DOMException() instanceof Error` is `false`. */
 it.each([
-	["abort", AbortError, Object.assign(new Error("Aborted"), { name: "AbortError" })],
-	["network", NetworkError, new TypeError("Failed to fetch")],
-	["timeout", TimeoutError, Object.assign(new Error("Timed out"), { name: "TimeoutError" })],
-])("does not expose the request url for %s errors", async (_name, ErrorClass, cause) => {
+	["abort", AbortError, null, Object.assign(new Error("Aborted"), { name: "AbortError" })],
+	["network", NetworkError, "Could not reach the server.", new TypeError("Failed to fetch")],
+	[
+		"timeout",
+		TimeoutError,
+		"The request timed out.",
+		Object.assign(new Error("Timed out"), { name: "TimeoutError" }),
+	],
+])("does not expose the request url for %s errors", async (_name, ErrorClass, message, cause) => {
 	const error = await clients["api client"](vi.fn(() => Promise.reject(cause)));
 	expect(ErrorClass.is(error)).toBe(true);
-	expect(getErrorMessage(error)).toBeNull();
+	expect(getErrorMessage(error)).toBe(message);
 });
