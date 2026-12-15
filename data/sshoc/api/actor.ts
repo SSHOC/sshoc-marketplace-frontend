@@ -1,8 +1,8 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
 import { z } from "zod";
 
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type {
 	AllowedRequestOptions,
 	EmailString,
@@ -127,15 +127,14 @@ export namespace GetActors {
 	}>;
 }
 
-export function getActors(
+export async function getActors(
 	params: GetActors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActors.Response> {
-	const url = createUrl({ pathname: "/api/actors", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActors(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetActor {
@@ -150,15 +149,14 @@ export namespace GetActor {
 	export type Response = Actor;
 }
 
-export function getActor(
+export async function getActor(
 	params: GetActor.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActor.Response> {
-	const url = createUrl({ pathname: `/api/actors/${params.id}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActor(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateActor {
@@ -166,16 +164,15 @@ export namespace CreateActor {
 	export type Response = Actor;
 }
 
-export function createActor(
+export async function createActor(
 	data: CreateActor.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateActor.Response> {
-	const url = createUrl({ pathname: "/api/actors" });
-	const json = actorInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = actorInputSchema.parse(data);
+	const response = await api.createActor(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateActor {
@@ -187,17 +184,16 @@ export namespace UpdateActor {
 	export type Response = Actor;
 }
 
-export function updateActor(
+export async function updateActor(
 	params: UpdateActor.Params,
 	data: UpdateActor.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateActor.Response> {
-	const url = createUrl({ pathname: `/api/actors/${params.id}` });
-	const json = actorInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = actorInputSchema.parse(data);
+	const response = await api.updateActor(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteActor {
@@ -208,15 +204,12 @@ export namespace DeleteActor {
 	export type Response = void;
 }
 
-export function deleteActor(
+export async function deleteActor(
 	params: DeleteActor.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteActor.Response> {
-	const url = createUrl({ pathname: `/api/actors/${params.id}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteActor(createConfig(auth), params, requestOptions);
 }
 
 export namespace MergeActors {
@@ -230,15 +223,14 @@ export namespace MergeActors {
 	export type Response = Actor;
 }
 
-export function mergeActors(
+export async function mergeActors(
 	params: MergeActors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeActors.Response> {
-	const url = createUrl({ pathname: `/api/actors/${params.id}/merge`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.mergeActors(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetActorHistory {
@@ -252,15 +244,14 @@ export namespace GetActorHistory {
 /**
  * Note: This only records the history of actor *merges*, not edits.
  */
-export function getActorHistory(
+export async function getActorHistory(
 	params: GetActorHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActorHistory.Response> {
-	const url = createUrl({ pathname: `/api/actors/${params.id}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActorHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace SearchActors {
@@ -281,29 +272,27 @@ export namespace SearchActors {
 	}>;
 }
 
-export function searchActors(
+export async function searchActors(
 	params: SearchActors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<SearchActors.Response> {
-	const url = createUrl({ pathname: "/api/actor-search", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.searchActors(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetActorSources {
 	export type Response = Array<ActorSource>;
 }
 
-export function getActorSources(
+export async function getActorSources(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActorSources.Response> {
-	const url = createUrl({ pathname: "/api/actor-sources" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActorSources(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetActorSource {
@@ -314,15 +303,14 @@ export namespace GetActorSource {
 	export type Response = ActorSource;
 }
 
-export function getActorSource(
+export async function getActorSource(
 	params: GetActorSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActorSource.Response> {
-	const url = createUrl({ pathname: `/api/actor-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActorSource(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateActorSource {
@@ -330,16 +318,15 @@ export namespace CreateActorSource {
 	export type Response = ActorSource;
 }
 
-export function createActorSource(
+export async function createActorSource(
 	data: CreateActorSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateActorSource.Response> {
-	const url = createUrl({ pathname: "/api/actor-sources" });
-	const json = actorSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = actorSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
+	const response = await api.createActorSource(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateActorSource {
@@ -351,17 +338,20 @@ export namespace UpdateActorSource {
 	export type Response = ActorSource;
 }
 
-export function updateActorSource(
+export async function updateActorSource(
 	params: UpdateActorSource.Params,
 	data: UpdateActorSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateActorSource.Response> {
-	const url = createUrl({ pathname: `/api/actor-sources/${params.code}` });
-	const json = actorSourceInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = actorSourceInputSchema.parse(data);
+	const response = await api.updateActorSource(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteActorSource {
@@ -372,29 +362,25 @@ export namespace DeleteActorSource {
 	export type Response = void;
 }
 
-export function deleteActorSource(
+export async function deleteActorSource(
 	params: DeleteActorSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteActorSource.Response> {
-	const url = createUrl({ pathname: `/api/actor-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteActorSource(createConfig(auth), params, requestOptions);
 }
 
 export namespace GetActorRoles {
 	export type Response = Array<ActorRole>;
 }
 
-export function getActorRoles(
+export async function getActorRoles(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActorRoles.Response> {
-	const url = createUrl({ pathname: "/api/actor-roles" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActorRoles(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetActorRole {
@@ -405,15 +391,14 @@ export namespace GetActorRole {
 	export type Response = ActorRole;
 }
 
-export function getActorRole(
+export async function getActorRole(
 	params: GetActorRole.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetActorRole.Response> {
-	const url = createUrl({ pathname: `/api/actor-roles/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getActorRole(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateActorRole {
@@ -421,16 +406,15 @@ export namespace CreateActorRole {
 	export type Response = ActorRole;
 }
 
-export function createActorRole(
+export async function createActorRole(
 	data: CreateActorRole.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateActorRole.Response> {
-	const url = createUrl({ pathname: "/api/actor-roles" });
-	const json = actorRoleInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = actorRoleInputSchema.and(z.object({ code: z.string() })).parse(data);
+	const response = await api.createActorRole(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateActorRole {
@@ -442,17 +426,20 @@ export namespace UpdateActorRole {
 	export type Response = ActorRole;
 }
 
-export function updateActorRole(
+export async function updateActorRole(
 	params: UpdateActorRole.Params,
 	data: UpdateActorRole.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateActorRole.Response> {
-	const url = createUrl({ pathname: `/api/actor-roles/${params.code}` });
-	const json = actorRoleInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = actorRoleInputSchema.parse(data);
+	const response = await api.updateActorRole(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteActorRole {
@@ -463,13 +450,10 @@ export namespace DeleteActorRole {
 	export type Response = void;
 }
 
-export function deleteActorRole(
+export async function deleteActorRole(
 	params: DeleteActorRole.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteActorRole.Response> {
-	const url = createUrl({ pathname: `/api/actor-roles/${params.code}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteActorRole(createConfig(auth), params, requestOptions);
 }
