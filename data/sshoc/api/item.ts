@@ -209,6 +209,12 @@ export interface ItemSearchSuggestion {
 	}>;
 }
 
+/** User who created an item version, in item details. */
+export interface ItemInformationContributor extends Omit<User, "email"> {
+	/** Only included for moderators. */
+	email?: string;
+}
+
 export interface ItemBase {
 	persistentId: string;
 	id: number;
@@ -217,7 +223,7 @@ export interface ItemBase {
 	version?: string;
 	lastInfoUpdate: IsoDateString;
 	status: ItemStatus;
-	informationContributor: User;
+	informationContributor: ItemInformationContributor;
 	description: string;
 	contributors: Array<ItemContributor>;
 	properties: Array<Property>;
@@ -311,15 +317,10 @@ export type ItemCore = Pick<
 /** ItemExtBasicDto */
 export type ItemHistoryEntry = Pick<
 	ItemBase,
-	| "category"
-	| "id"
-	| "informationContributor"
-	| "label"
-	| "lastInfoUpdate"
-	| "persistentId"
-	| "status"
-	| "version"
->;
+	"category" | "id" | "label" | "lastInfoUpdate" | "persistentId" | "status" | "version"
+> & {
+	informationContributor: User;
+};
 
 export type ContributedItem = Pick<
 	ItemBase,
@@ -359,10 +360,9 @@ export interface ItemsDiff {
 			| "version"
 		>
 	> &
-		Pick<
-			ItemBase,
-			"category" | "id" | "informationContributor" | "lastInfoUpdate" | "persistentId" | "status"
-		>;
+		Pick<ItemBase, "category" | "id" | "lastInfoUpdate" | "persistentId" | "status"> & {
+			informationContributor: User;
+		};
 }
 
 export namespace ItemSearch {

@@ -69,11 +69,36 @@ export const propertyInputSchema = propertyInputConceptSchema.or(propertyInputSc
 // TODO: `zod` as of v3.12 does not support nested fields as discriminator.
 // z.discriminatedUnion('type.type', [propertyInputConceptSchema, propertyInputScalarSchema])
 
-export const propertyTypeInputSchema = z.object({
+const propertyTypeInputBaseSchema = z.object({
 	label: z.string().min(1),
-	type: z.enum(["concept", "string", "url", "int", "float", "date", "boolean"]),
 	groupName: z.string().optional(),
 	hidden: z.boolean().optional(),
 	ord: z.number().optional(),
+});
+
+const propertyTypeConceptInputSchema = propertyTypeInputBaseSchema.extend({
+	type: z.literal("concept"),
 	allowedVocabularies: z.array(z.string()).optional(),
 });
+
+const propertyTypeScalarInputSchema = propertyTypeInputBaseSchema.extend({
+	type: z.enum(["string", "url", "int", "float", "date", "boolean"]),
+});
+
+/**
+ * Only concept-based property types have `allowedVocabularies`, so they are removed for other types.
+ * The API does not reject them when updating a property type.
+ */
+export const propertyTypeInputSchema = z.discriminatedUnion("type", [
+	propertyTypeConceptInputSchema,
+	propertyTypeScalarInputSchema,
+]);
+
+/**
+ * The API rejects `allowedVocabularies` for property types which are not concept-based, even when
+ * empty, so they are removed.
+ */
+export const propertyTypeCreateInputSchema = z.discriminatedUnion("type", [
+	propertyTypeConceptInputSchema.extend({ code: z.string() }),
+	propertyTypeScalarInputSchema.extend({ code: z.string() }),
+]);
