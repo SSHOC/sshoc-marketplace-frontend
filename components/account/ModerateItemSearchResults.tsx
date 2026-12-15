@@ -33,10 +33,6 @@ export function ModerateItemSearchResults(): ReactNode {
 		<section className={css["container"]}>
 			<ul role="list" className={css["search-results"]}>
 				{moderateItemSearch.data.items.map((item) => {
-					if (item.category === "step") {
-						return null;
-					}
-
 					return (
 						<li key={[item.persistentId, item.id].join("+")}>
 							<ModerateItemSearchResult item={item} />

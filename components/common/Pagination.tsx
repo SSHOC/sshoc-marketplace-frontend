@@ -23,7 +23,7 @@ export interface PaginationProps<TResults, TFilters> {
 }
 
 export function Pagination<
-	TResults extends UseQueryResult<{ pages: number; page: number }>,
+	TResults extends UseQueryResult<{ pages: number; page: number } | null>,
 	TFilters extends { page: number },
 >(props: PaginationProps<TResults, TFilters>): ReactNode {
 	const { searchResults, searchFilters, searchItems, getSearchItemsLink } = props;

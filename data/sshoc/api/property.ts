@@ -27,7 +27,7 @@ export const propertyTypeType = [
 export type PropertyTypeType = (typeof propertyTypeType)[number];
 
 export interface PropertyBase {
-	type: PropertyType;
+	type: ItemPropertyTypeScalar | PropertyTypeConcept;
 }
 
 export interface PropertyConcept extends PropertyBase {
@@ -36,7 +36,7 @@ export interface PropertyConcept extends PropertyBase {
 }
 
 export interface PropertyScalar extends PropertyBase {
-	type: PropertyTypeScalar;
+	type: ItemPropertyTypeScalar;
 	value: string;
 }
 
@@ -94,6 +94,12 @@ export interface PropertyTypeScalar extends PropertyTypeBase {
 	type: Exclude<PropertyTypeType, "concept">;
 	/** Only meaningful for concept-based property types, otherwise usually empty. */
 	allowedVocabularies: Array<VocabularyBase>;
+}
+
+/** Property type of a `PropertyScalar`. */
+export interface ItemPropertyTypeScalar extends Omit<PropertyTypeScalar, "allowedVocabularies"> {
+	/** Missing in item details, empty in search results. */
+	allowedVocabularies?: Array<VocabularyBase>;
 }
 
 /** PropertyTypeDto */
