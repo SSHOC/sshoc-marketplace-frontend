@@ -33,7 +33,11 @@ export function useSubmitMediaUploadForm(
 		},
 	};
 	const uploadMedia = useUploadMedia(undefined, { meta });
-	const importMedia = useImportMedia(undefined, { meta });
+	/**
+	 * The API responds with server errors when it cannot resolve the url. Only show an error toast,
+	 * because the error boundary would discard the item form.
+	 */
+	const importMedia = useImportMedia(undefined, { meta, useErrorBoundary: false });
 
 	function onSubmit(values: MediaUploadFormValues) {
 		args.onClose();
@@ -50,9 +54,7 @@ export function useSubmitMediaUploadForm(
 			importMedia.mutate({ data: { sourceUrl } }, { onSuccess });
 		} else if (fileList != null && fileList.length > 0) {
 			const file = fileList[0]!;
-			const formData = new FormData();
-			formData.set("file", file);
-			uploadMedia.mutate({ data: formData }, { onSuccess });
+			uploadMedia.mutate({ data: file }, { onSuccess });
 		}
 	}
 

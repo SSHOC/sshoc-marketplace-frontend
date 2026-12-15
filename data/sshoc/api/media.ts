@@ -1,8 +1,8 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
 import { z } from "zod";
 
 import type { AuthData } from "@/data/sshoc/api/common";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig, createUrl } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, UrlString } from "@/data/sshoc/lib/types";
 import {
 	mediaLocationInputSchema,
@@ -16,7 +16,8 @@ export type MediaCategory = (typeof mediaCategories)[number];
 export interface MediaDetailsBase {
 	mediaId: string;
 	category: MediaCategory;
-	mimeType: string;
+	/** Missing when the API cannot determine it. */
+	mimeType?: string;
 	hasThumbnail: boolean;
 }
 
@@ -56,8 +57,10 @@ export interface MediaLocationInput {
 /** MediaUploadInfo */
 export interface MediaUploadInfo {
 	mediaId: string;
-	filename: string;
-	mimeType: string;
+	/** Missing when the first chunk had none. */
+	filename?: string;
+	/** Missing when the first chunk had none. */
+	mimeType?: string;
 	nextChunkNo: number;
 }
 
@@ -77,28 +80,39 @@ export interface MediaSourceInput {
 }
 
 export namespace UploadMediaChunk {
-	export interface SearchParams {
-		/** Required on every but the first chunk. */
-		mediaId?: string;
+	export type SearchParams = {
 		/** Starts at 0. */
 		no: number;
-	}
+	} & (
+		| {
+				/** Name of the media file. */
+				filename?: string;
+				mediaId?: undefined;
+		  }
+		| {
+				filename?: never;
+				/** Required on every but the first chunk. */
+				mediaId: string;
+		  }
+	);
 	export type Params = SearchParams;
-	/** FormData<{ chunk: File }> */
-	export type Body = FormData;
+	export type Body = Blob;
 	export type Response = MediaUploadInfo;
 }
 
-export function uploadMediaChunk(
+export async function uploadMediaChunk(
 	params: UploadMediaChunk.Params,
 	data: UploadMediaChunk.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UploadMediaChunk.Response> {
-	const url = createUrl({ pathname: "/api/media/upload/chunk", searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "post", body: data };
+	const response = await api.uploadMediaChunk(
+		createConfig(auth),
+		{ ...params, chunk: data },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UploadMediaChunksComplete {
@@ -113,35 +127,29 @@ export namespace UploadMediaChunksComplete {
 	export type Response = MediaDetails;
 }
 
-export function uploadMediaChunksComplete(
+export async function uploadMediaChunksComplete(
 	params: UploadMediaChunksComplete.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UploadMediaChunksComplete.Response> {
-	const url = createUrl({
-		pathname: `/api/media/upload/complete/${params.mediaId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.completeMediaUpload(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UploadMedia {
-	/** FormData<{ file: File }> */
-	export type Body = FormData;
+	export type Body = File;
 	export type Response = MediaDetails;
 }
 
-export function uploadMedia(
+export async function uploadMedia(
 	data: UploadMedia.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UploadMedia.Response> {
-	const url = createUrl({ pathname: "/api/media/upload/full" });
-	const options: RequestOptions = { ...requestOptions, method: "post", body: data };
+	const response = await api.uploadMedia(createConfig(auth), { file: data }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace ImportMedia {
@@ -149,16 +157,21 @@ export namespace ImportMedia {
 	export type Response = MediaDetails;
 }
 
-export function importMedia(
+export async function importMedia(
 	data: ImportMedia.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<ImportMedia.Response> {
-	const url = createUrl({ pathname: "/api/media/upload/import" });
-	const json = mediaLocationInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = mediaLocationInputSchema.parse(data);
+	const response = await api.importMedia(createConfig(auth), { body }, requestOptions);
+	/** The API responds with 204 when it cannot connect to the url. */
+	const media = response.data as ImportMedia.Response | null;
 
-	return request(url, options, auth);
+	if (media == null) {
+		throw new Error("Could not import media from url.");
+	}
+
+	return media;
 }
 
 export namespace GetMediaDetails {
@@ -169,15 +182,14 @@ export namespace GetMediaDetails {
 	export type Response = MediaDetails;
 }
 
-export function getMediaDetails(
+export async function getMediaDetails(
 	params: GetMediaDetails.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMediaDetails.Response> {
-	const url = createUrl({ pathname: `/api/media/info/${params.mediaId}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getMediaInfo(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DownloadMedia {
@@ -189,15 +201,14 @@ export namespace DownloadMedia {
 	export type Response = Blob;
 }
 
-export function downloadMedia(
+export async function downloadMedia(
 	params: DownloadMedia.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DownloadMedia.Response> {
-	const url = createUrl({ pathname: `/api/media/download/${params.mediaId}` });
-	const options: RequestOptions = { ...requestOptions, responseType: "blob" };
+	const response = await api.getMediaFile(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DownloadMediaThumbnail {
@@ -209,15 +220,14 @@ export namespace DownloadMediaThumbnail {
 	export type Response = Blob;
 }
 
-export function downloadMediaThumbnail(
+export async function downloadMediaThumbnail(
 	params: DownloadMediaThumbnail.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DownloadMediaThumbnail.Response> {
-	const url = createUrl({ pathname: `/api/media/thumbnail/${params.mediaId}` });
-	const options: RequestOptions = { ...requestOptions, responseType: "blob" };
+	const response = await api.getMediaThumbnail(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetMediaUrl {
@@ -250,14 +260,13 @@ export namespace GetMediaSources {
 	export type Response = Array<MediaSource>;
 }
 
-export function getMediaSources(
+export async function getMediaSources(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMediaSources.Response> {
-	const url = createUrl({ pathname: "/api/media-sources" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getMediaSources(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetMediaSource {
@@ -268,15 +277,14 @@ export namespace GetMediaSource {
 	export type Response = MediaSource;
 }
 
-export function getMediaSource(
+export async function getMediaSource(
 	params: GetMediaSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMediaSource.Response> {
-	const url = createUrl({ pathname: `/api/media-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getMediaSource(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateMediaSource {
@@ -284,16 +292,15 @@ export namespace CreateMediaSource {
 	export type Response = MediaSource;
 }
 
-export function createMediaSource(
+export async function createMediaSource(
 	data: CreateMediaSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateMediaSource.Response> {
-	const url = createUrl({ pathname: "/api/media-sources" });
-	const json = mediaSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = mediaSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
+	const response = await api.createMediaSource(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateMediaSource {
@@ -305,17 +312,20 @@ export namespace UpdateMediaSource {
 	export type Response = MediaSource;
 }
 
-export function updateMediaSource(
+export async function updateMediaSource(
 	params: UpdateMediaSource.Params,
 	data: UpdateMediaSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateMediaSource.Response> {
-	const url = createUrl({ pathname: `/api/media-sources/${params.code}` });
-	const json = mediaSourceInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = mediaSourceInputSchema.parse(data);
+	const response = await api.updateMediaSource(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteMediaSource {
@@ -326,13 +336,10 @@ export namespace DeleteMediaSource {
 	export type Response = void;
 }
 
-export function deleteMediaSource(
+export async function deleteMediaSource(
 	params: DeleteMediaSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteMediaSource.Response> {
-	const url = createUrl({ pathname: `/api/media-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions, method: "put", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteMediaSource(createConfig(auth), params, requestOptions);
 }
