@@ -47,9 +47,7 @@ export function useItemDiffFormFieldsMetadata(diff?: ItemsDiff): void {
 		requiredScalarField("label", diff, setFieldData);
 		requiredScalarField("description", diff, setFieldData);
 		optionalScalarField("version", diff, setFieldData);
-		/* @ts-expect-error Only on dataset, publication, training-material. */
 		optionalDateField("dateCreated", diff, setFieldData);
-		/* @ts-expect-error Only on dataset, publication, training-material. */
 		optionalDateField("dateLastUpdated", diff, setFieldData);
 		arrayField("accessibleAt", diff, setFieldData);
 		arrayField("externalIds", diff, setFieldData);

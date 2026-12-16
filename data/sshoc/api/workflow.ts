@@ -1,3 +1,5 @@
+import type { WorkflowFlag } from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
@@ -11,6 +13,7 @@ import { workflowInputSchema } from "@/data/sshoc/validation-schemas/workflow";
 export interface Workflow extends ItemBase {
 	category: "workflow";
 	composedOf: Array<WorkflowStep>;
+	flags: Array<WorkflowFlag>;
 }
 
 export type WorkflowInput = ItemBaseInput;

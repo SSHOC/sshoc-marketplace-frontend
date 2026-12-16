@@ -166,7 +166,8 @@ export interface RelatedItemBase {
 	category: ItemCategoryWithWorkflowStep;
 	label: string;
 	description: string;
-	relation: ItemRelation;
+	/** Missing when the item is the object of a relation whose type has no inverse. */
+	relation?: ItemRelation;
 }
 
 export interface RelatedItemMain extends RelatedItemBase {
@@ -184,7 +185,11 @@ export type RelatedItem = RelatedItemMain | RelatedItemWorkflowStep;
 /** RelatedItemCore */
 export interface RelatedItemInput {
 	persistentId: string;
-	relation: ItemRelationRef;
+	/**
+	 * Can be missing in form values, which are initialized with `RelatedItem`s. Required by the API, and
+	 * therefore by `relatedItemInputSchema`.
+	 */
+	relation?: ItemRelationRef;
 }
 
 /** ItemCommentDto */
@@ -335,30 +340,41 @@ type ItemDiffData<T extends object> = {
 		? Array<V | null>
 		: never;
 } & {
-	[K in keyof T as T[K] extends Array<unknown> ? never : K]?: T[K] | "unaltered";
+	/** Unchanged fields are omitted, except `version` and `sourceItemId`. */
+	[K in keyof T as T[K] extends Array<unknown> ? never : K]?:
+		| T[K]
+		| (K extends "sourceItemId" | "version" ? "unaltered" : never);
 };
+
+/** Only on datasets, publications and training materials. */
+interface ItemDates {
+	dateCreated?: IsoDateString;
+	dateLastUpdated?: IsoDateString;
+}
 
 /** ItemsDifferencesDto */
 export interface ItemsDiff {
 	equal: boolean;
-	item: ItemBase;
-	other: ItemDiffData<
-		Pick<
-			ItemBase,
-			| "accessibleAt"
-			| "contributors"
-			| "description"
-			| "externalIds"
-			| "label"
-			| "media"
-			| "properties"
-			| "relatedItems"
-			| "source"
-			| "sourceItemId"
-			| "thumbnail"
-			| "version"
-		>
-	> &
+	item: ItemBase & ItemDates;
+	/** Unchanged dates are "0001-01-01T00:00:00+0000". */
+	other: ItemDates &
+		ItemDiffData<
+			Pick<
+				ItemBase,
+				| "accessibleAt"
+				| "contributors"
+				| "description"
+				| "externalIds"
+				| "label"
+				| "media"
+				| "properties"
+				| "relatedItems"
+				| "source"
+				| "sourceItemId"
+				| "thumbnail"
+				| "version"
+			>
+		> &
 		Pick<ItemBase, "category" | "id" | "lastInfoUpdate" | "persistentId" | "status"> & {
 			informationContributor: User;
 		};
