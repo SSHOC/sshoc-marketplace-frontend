@@ -40,17 +40,15 @@ export function SearchResults(): ReactNode {
 							<div className={css["search-result"]}>
 								<ItemPreview
 									controls={
-										item.category !== "step" ? (
-											<span className={css["controls"]}>
-												<CopyLinkToClipboardButton
-													href={{
-														pathname: routes.ItemPage(item.category)({
-															persistentId: item.persistentId,
-														}),
-													}}
-												/>
-											</span>
-										) : null
+										<span className={css["controls"]}>
+											<CopyLinkToClipboardButton
+												href={{
+													pathname: routes.ItemPage(item.category)({
+														persistentId: item.persistentId,
+													}),
+												}}
+											/>
+										</span>
 									}
 									item={item}
 								/>

@@ -1,3 +1,4 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
 import { z } from "zod";
 
 import type { Actor, ActorRef, ActorRole, ActorRoleRef } from "@/data/sshoc/api/actor";
@@ -18,8 +19,7 @@ import type { User } from "@/data/sshoc/api/user";
 import type { ConceptBase, ConceptRef } from "@/data/sshoc/api/vocabulary";
 import type { Workflow } from "@/data/sshoc/api/workflow";
 import type { WorkflowStep, WorkflowStepInput } from "@/data/sshoc/api/workflow-step";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type {
 	AllowedRequestOptions,
 	BooleanString,
@@ -136,7 +136,8 @@ export interface ItemMediaInput {
 /** ItemRelatedItemDto */
 export interface ItemRelatedItem {
 	subject: ItemCore;
-	object: ItemCore;
+	/** Missing when the related item is a draft. */
+	object?: ItemCore;
 	relation: ItemRelation;
 }
 
@@ -304,9 +305,7 @@ type PickSearchResultKeys<T extends ItemWithWorkflowStep> = Pick<
 };
 
 /** SearchItem */
-export type ItemSearchResult =
-	| PickSearchResultKeys<Item>
-	| (PickSearchResultKeys<WorkflowStep> & { workflowId: string });
+export type ItemSearchResult = PickSearchResultKeys<Item>;
 
 /** ItemBasicDto */
 export type ItemCore = Pick<
@@ -369,8 +368,6 @@ export namespace ItemSearch {
 	export type SearchParams = PaginatedRequest<{
 		q?: string;
 		categories?: Array<ItemCategoryWithWorkflowStep>;
-		/** @default false */
-		includeSteps?: boolean;
 		/**
 		 * All fields indexed in SOLR can be queried.
 		 * Dashes in field names need to be replaced with underscores.
@@ -416,15 +413,14 @@ export namespace ItemSearch {
 	}>;
 }
 
-export function searchItems(
+export async function searchItems(
 	params: ItemSearch.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<ItemSearch.Response> {
-	const url = createUrl({ pathname: "/api/item-search", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.searchItems(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace ItemAutocomplete {
@@ -436,43 +432,35 @@ export namespace ItemAutocomplete {
 	export type Response = ItemSearchSuggestion;
 }
 
-export function autocompleteItems(
+export async function autocompleteItems(
 	params: ItemAutocomplete.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<ItemAutocomplete.Response> {
-	const url = createUrl({ pathname: "/api/item-search/autocomplete", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.autocompleteItems(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetItemsBySource {
 	export interface PathParams {
 		sourceId: number;
 	}
-	export type SearchParams = PaginatedRequest<{
-		/** @default true */
-		approved?: boolean;
-	}>;
+	export type SearchParams = PaginatedRequest<unknown>;
 	export type Params = PathParams & SearchParams;
 	export type Response = PaginatedResponse<{
 		items: Array<ItemCore>;
 	}>;
 }
 
-export function getItemsBySource(
+export async function getItemsBySource(
 	params: GetItemsBySource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemsBySource.Response> {
-	const url = createUrl({
-		pathname: `/api/sources/${params.sourceId}/items`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getSourceItems(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetItemsBySourceItem {
@@ -480,27 +468,24 @@ export namespace GetItemsBySourceItem {
 		sourceId: number;
 		sourceItemId: string;
 	}
-	export type SearchParams = PaginatedRequest<{
-		/** @default true */
-		approved?: boolean;
-	}>;
+	export type SearchParams = PaginatedRequest<unknown>;
 	export type Params = PathParams & SearchParams;
 	export type Response = PaginatedResponse<{
 		items: Array<ItemCore>;
 	}>;
 }
-export function getItemsBySourceItem(
+export async function getItemsBySourceItem(
 	params: GetItemsBySourceItem.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemsBySourceItem.Response> {
-	const url = createUrl({
-		pathname: `/api/sources/${params.sourceId}/items/${params.sourceItemId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getSourceItemsBySourceItemId(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDraftItems {
@@ -513,15 +498,14 @@ export namespace GetDraftItems {
 	}>;
 }
 
-export function getDraftItems(
+export async function getDraftItems(
 	params: GetDraftItems.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDraftItems.Response> {
-	const url = createUrl({ pathname: "/api/draft-items", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDraftItems(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetItemRelations {
@@ -530,15 +514,14 @@ export namespace GetItemRelations {
 	export type Response = PaginatedResponse<{ itemRelations: Array<ItemRelation> }>;
 }
 
-export function getItemRelations(
+export async function getItemRelations(
 	params: GetItemRelations.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemRelations.Response> {
-	const url = createUrl({ pathname: "/api/items-relations", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemRelations(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateItemRelation {
@@ -555,20 +538,20 @@ export namespace CreateItemRelation {
 	export type Response = ItemRelatedItem;
 }
 
-export function createItemRelation(
+export async function createItemRelation(
 	params: CreateItemRelation.Params,
 	data: CreateItemRelation.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateItemRelation.Response> {
-	const url = createUrl({
-		pathname: `/api/items-relations/${params.subjectId}/${params.objectId}`,
-		searchParams: params,
-	});
-	const json = itemRelationInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = itemRelationInputSchema.parse(data);
+	const response = await api.createItemRelatedItem(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteItemRelation {
@@ -584,18 +567,12 @@ export namespace DeleteItemRelation {
 	export type Response = void;
 }
 
-export function deleteItemRelation(
+export async function deleteItemRelation(
 	params: DeleteItemRelation.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteItemRelation.Response> {
-	const url = createUrl({
-		pathname: `/api/items-relations/${params.subjectId}/${params.objectId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteItemRelatedItem(createConfig(auth), params, requestOptions);
 }
 
 export namespace GetItemRelationKind {
@@ -606,15 +583,14 @@ export namespace GetItemRelationKind {
 	export type Response = ItemRelation;
 }
 
-export function getItemRelationKind(
+export async function getItemRelationKind(
 	params: GetItemRelationKind.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemRelationKind.Response> {
-	const url = createUrl({ pathname: `/api/items-relations/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemRelation(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateItemRelationKind {
@@ -622,18 +598,15 @@ export namespace CreateItemRelationKind {
 	export type Response = ItemRelation;
 }
 
-export function createItemRelationKind(
+export async function createItemRelationKind(
 	data: CreateItemRelationKind.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateItemRelationKind.Response> {
-	const url = createUrl({
-		pathname: `/api/items-relations`,
-	});
-	const json = itemRelationKindInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = itemRelationKindInputSchema.and(z.object({ code: z.string() })).parse(data);
+	const response = await api.createItemRelation(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateItemRelationKind {
@@ -645,17 +618,20 @@ export namespace UpdateItemRelationKind {
 	export type Response = ItemRelation;
 }
 
-export function updateItemRelationKind(
+export async function updateItemRelationKind(
 	params: UpdateItemRelationKind.Params,
 	data: UpdateItemRelationKind.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateItemRelationKind.Response> {
-	const url = createUrl({ pathname: `/api/items-relations/${params.code}` });
-	const json = itemRelationKindInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = itemRelationKindInputSchema.parse(data);
+	const response = await api.updateItemRelation(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteItemRelationKind {
@@ -670,18 +646,12 @@ export namespace DeleteItemRelationKind {
 	export type Response = void;
 }
 
-export function deleteItemRelationKind(
+export async function deleteItemRelationKind(
 	params: DeleteItemRelationKind.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteItemRelationKind.Response> {
-	const url = createUrl({
-		pathname: `/api/items-relations/${params.code}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteItemRelation(createConfig(auth), params, requestOptions);
 }
 
 export namespace GetItemComments {
@@ -692,15 +662,18 @@ export namespace GetItemComments {
 	export type Response = Array<ItemComment>;
 }
 
-export function getItemComments(
+export async function getItemComments(
 	params: GetItemComments.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemComments.Response> {
-	const url = createUrl({ pathname: `/api/items/${params.itemId}/comments` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemComments(
+		createConfig(auth),
+		{ persistentId: params.itemId },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateItemComment {
@@ -712,17 +685,20 @@ export namespace CreateItemComment {
 	export type Response = ItemComment;
 }
 
-export function createItemComment(
+export async function createItemComment(
 	params: CreateItemComment.Params,
 	data: CreateItemComment.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateItemComment.Response> {
-	const url = createUrl({ pathname: `/api/items/${params.itemId}/comments` });
-	const json = itemCommentInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = itemCommentInputSchema.parse(data);
+	const response = await api.createItemComment(
+		createConfig(auth),
+		{ persistentId: params.itemId, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateItemComment {
@@ -735,17 +711,20 @@ export namespace UpdateItemComment {
 	export type Response = ItemComment;
 }
 
-export function updateItemComment(
+export async function updateItemComment(
 	params: UpdateItemComment.Params,
 	data: UpdateItemComment.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateItemComment.Response> {
-	const url = createUrl({ pathname: `/api/items/${params.itemId}/comments/${params.id}` });
-	const json = itemCommentInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = itemCommentInputSchema.parse(data);
+	const response = await api.updateItemComment(
+		createConfig(auth),
+		{ persistentId: params.itemId, id: params.id, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteItemComment {
@@ -757,15 +736,16 @@ export namespace DeleteItemComment {
 	export type Response = void;
 }
 
-export function deleteItemComment(
+export async function deleteItemComment(
 	params: DeleteItemComment.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteItemComment.Response> {
-	const url = createUrl({ pathname: `/api/items/${params.itemId}/comments/${params.id}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteItemComment(
+		createConfig(auth),
+		{ persistentId: params.itemId, id: params.id },
+		requestOptions,
+	);
 }
 
 export namespace GetLastItemComments {
@@ -776,29 +756,31 @@ export namespace GetLastItemComments {
 	export type Response = Array<ItemComment>;
 }
 
-export function getLastItemComments(
+export async function getLastItemComments(
 	params: GetLastItemComments.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetLastItemComments.Response> {
-	const url = createUrl({ pathname: `/api/items/${params.itemId}/last-comments` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getLatestItemComments(
+		createConfig(auth),
+		{ persistentId: params.itemId },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetItemSources {
 	export type Response = Array<ItemSource>;
 }
 
-export function getItemSources(
+export async function getItemSources(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemSources.Response> {
-	const url = createUrl({ pathname: "/api/item-sources" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemSources(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetItemSource {
@@ -809,15 +791,14 @@ export namespace GetItemSource {
 	export type Response = ItemSource;
 }
 
-export function getItemSource(
+export async function getItemSource(
 	params: GetItemSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemSource.Response> {
-	const url = createUrl({ pathname: `/api/item-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemSource(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateItemSource {
@@ -825,16 +806,15 @@ export namespace CreateItemSource {
 	export type Response = ItemSource;
 }
 
-export function createItemSource(
+export async function createItemSource(
 	data: CreateItemSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateItemSource.Response> {
-	const url = createUrl({ pathname: "/api/item-sources" });
-	const json = itemSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = itemSourceInputSchema.and(z.object({ code: z.string() })).parse(data);
+	const response = await api.createItemSource(createConfig(auth), { body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateItemSource {
@@ -846,17 +826,20 @@ export namespace UpdateItemSource {
 	export type Response = ItemSource;
 }
 
-export function updateItemSource(
+export async function updateItemSource(
 	params: UpdateItemSource.Params,
 	data: UpdateItemSource.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateItemSource.Response> {
-	const url = createUrl({ pathname: `/api/item-sources/${params.code}` });
-	const json = itemSourceInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = itemSourceInputSchema.parse(data);
+	const response = await api.updateItemSource(
+		createConfig(auth),
+		{ ...params, body: { ...body, code: params.code } },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteItemSource {
@@ -867,29 +850,25 @@ export namespace DeleteItemSource {
 	export type Response = void;
 }
 
-export function deleteItemSource(
+export async function deleteItemSource(
 	params: DeleteItemSource.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteItemSource.Response> {
-	const url = createUrl({ pathname: `/api/item-sources/${params.code}` });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteItemSource(createConfig(auth), params, requestOptions);
 }
 
 export namespace GetItemCategories {
 	export type Response = Record<ItemCategoryWithWorkflowStep, string>;
 }
 
-export function getItemCategories(
+export async function getItemCategories(
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetItemCategories.Response> {
-	const url = createUrl({ pathname: "/api/items-categories" });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getItemCategories(createConfig(auth), undefined, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetContributedItems {
@@ -897,16 +876,16 @@ export namespace GetContributedItems {
 		order?: "label" | "modified-on";
 	}>;
 	export type Params = SearchParams;
-	export type Response = PaginatedResponse<{ items: Array<ContributedItem> }>;
+	/** The API responds with `null` without authentication. */
+	export type Response = PaginatedResponse<{ items: Array<ContributedItem> }> | null;
 }
 
-export function getContributedItems(
+export async function getContributedItems(
 	params: GetContributedItems.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetContributedItems.Response> {
-	const url = createUrl({ pathname: "/api/contributed-items", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getContributedItems(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
