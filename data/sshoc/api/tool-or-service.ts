@@ -336,7 +336,7 @@ export async function getToolDiff(
 	const response = await api.getToolDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetToolDiff.Response;
+	return response.data;
 }
 
 export namespace GetToolVersionDiff {
@@ -362,7 +362,7 @@ export async function getToolVersionDiff(
 	const response = await api.getToolVersionDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetToolVersionDiff.Response;
+	return response.data;
 }
 
 export namespace GetToolSources {

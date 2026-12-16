@@ -362,7 +362,7 @@ export async function getTrainingMaterialDiff(
 	const response = await api.getTrainingMaterialDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetTrainingMaterialDiff.Response;
+	return response.data;
 }
 
 export namespace GetTrainingMaterialVersionDiff {
@@ -392,7 +392,7 @@ export async function getTrainingMaterialVersionDiff(
 	);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetTrainingMaterialVersionDiff.Response;
+	return response.data;
 }
 
 export namespace GetTrainingMaterialSources {

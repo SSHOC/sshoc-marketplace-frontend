@@ -354,7 +354,7 @@ export async function getPublicationDiff(
 	const response = await api.getPublicationDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetPublicationDiff.Response;
+	return response.data;
 }
 
 export namespace GetPublicationVersionDiff {
@@ -380,7 +380,7 @@ export async function getPublicationVersionDiff(
 	const response = await api.getPublicationVersionDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetPublicationVersionDiff.Response;
+	return response.data;
 }
 
 export namespace GetPublicationSources {
