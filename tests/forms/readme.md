@@ -13,6 +13,7 @@ Coverage:
 - Successful save followed by reinitialization establishes a pristine baseline.
 - Background reinitialization updates untouched fields while retaining dirty edits.
 - Approve/reject review metadata and set touched state through the configured mutators.
+- Added list entries are empty, and cleared ones stay empty, when a list is remounted.
 - Review metadata is attached to list entries on first render, and kept when entries are removed.
 - Conditional field unmount/remount, explicit null values, and submitted values.
 - Date review controls register against their date fields rather than the item label.
@@ -24,7 +25,8 @@ Coverage:
 - `final-form@5.0.1`: retains our defensive missing-field notification guard and corrects the
   `pauseValidation(preventNotification)` declaration. The upstream release still needs both.
 - `react-final-form@7.0.1`: preserves a stored edited value when a conditional field remounts,
-  instead of resetting it to the original initial value. Also sets the initial `length` of arrays, so
+  instead of resetting it to the original initial value. Empty values are kept as well, so cleared or
+  newly added list entries don't get a previous value back. Also sets the initial `length` of arrays, so
   entries are registered before review metadata is attached to them.
 - `react-final-form-arrays@5.0.0`: restores generic declarations and the omitted `fields.update`
   signature. Array runtime code is unchanged.
