@@ -27,7 +27,7 @@ export function ReviewRelatedItemsFormFieldArray(
 	const { field } = props;
 
 	const t = useTranslations();
-	const fieldArray = useFieldArray<RelatedItemInput | UndefinedLeaves<RelatedItemInput>>(
+	const fieldArray = useFieldArray<RelatedItemInput | UndefinedLeaves<Required<RelatedItemInput>>>(
 		field.name,
 		{ subscription: {} },
 	);
@@ -71,7 +71,7 @@ export function ReviewRelatedItemsFormFieldArray(
 												color={`review ${status}`}
 												isReadOnly
 												label={createLabel(fieldGroup.relation.label)}
-												value={value?.relation.label}
+												value={value?.relation?.label}
 											/>
 											<TextField
 												color={`review ${status}`}

@@ -23,7 +23,7 @@ export function RelatedItemsFormFieldArray(props: RelatedItemsFormFieldArrayProp
 	const { field } = props;
 
 	const t = useTranslations();
-	const fieldArray = useFieldArray<RelatedItemInput | UndefinedLeaves<RelatedItemInput>>(
+	const fieldArray = useFieldArray<RelatedItemInput | UndefinedLeaves<Required<RelatedItemInput>>>(
 		field.name,
 		{ subscription: {} },
 	);
