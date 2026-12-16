@@ -195,8 +195,8 @@ importers:
   .:
     dependencies:
       '@acdh-oeaw/api-client-sshoc':
-        specifier: ^0.6.0
-        version: 0.6.0
+        specifier: ^0.7.0
+        version: 0.7.0
       '@acdh-oeaw/keystatic-lib':
         specifier: ^0.8.2
         version: 0.8.2(9762e3917025c017f9c6f54090bcf696)
@@ -497,8 +497,8 @@ packages:
       graphql:
         optional: true
 
-  '@acdh-oeaw/api-client-sshoc@0.6.0':
-    resolution: {integrity: sha512-tn6F0azBJDvNZelQXhrOjLLOwM4MtYNopHgbz5Gm/Yl/7cXhOQtV/Rwonpkor4iZOmEeBcHWtXKeKd2ecBHrEw==}
+  '@acdh-oeaw/api-client-sshoc@0.7.0':
+    resolution: {integrity: sha512-Z4CSFzStkbtAkntgceZ3O9JkrKOzzkiNK2qfScuGP1k53kMOlx+kujTy5ePDbbBlAu2f6LNBkKKvIOL9dWUhYg==}
     engines: {node: '>=24'}
 
   '@acdh-oeaw/keystatic-lib@0.8.2':
@@ -4662,7 +4662,7 @@ snapshots:
     optionalDependencies:
       graphql: 16.11.0
 
-  '@acdh-oeaw/api-client-sshoc@0.6.0':
+  '@acdh-oeaw/api-client-sshoc@0.7.0':
     dependencies:
       '@acdh-oeaw/lib': 1.0.7
 

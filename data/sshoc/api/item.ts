@@ -356,7 +356,7 @@ interface ItemDates {
 export interface ItemsDiff {
 	equal: boolean;
 	item: ItemBase & ItemDates;
-	/** Unchanged dates are "0001-01-01T00:00:00+0000". */
+	/** Unchanged dates are "0001-01-01T00:00:00Z". */
 	other: ItemDates &
 		ItemDiffData<
 			Pick<

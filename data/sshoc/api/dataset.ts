@@ -343,7 +343,7 @@ export async function getDatasetDiff(
 	const response = await api.getDatasetDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetDatasetDiff.Response;
+	return response.data;
 }
 
 export namespace GetDatasetVersionDiff {
@@ -369,7 +369,7 @@ export async function getDatasetVersionDiff(
 	const response = await api.getDatasetVersionDiff(createConfig(auth), params, requestOptions);
 
 	/** Unchanged fields are omitted, and never `null`. */
-	return response.data as GetDatasetVersionDiff.Response;
+	return response.data;
 }
 
 export namespace GetDatasetSources {

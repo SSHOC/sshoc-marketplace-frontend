@@ -25,7 +25,7 @@ export interface DiffFieldMetadata<T = unknown> {
  * `null` to differentiate "unchanged" from "deleted" - hence the string constants.
  */
 const UNCHANGED = "unaltered";
-const UNCHANGED_DATE = "0001-01-01T00:00:00+0000";
+const UNCHANGED_DATE = "0001-01-01T00:00:00Z";
 
 /**
  * @see https://gitlab.gwdg.de/sshoc/sshoc-marketplace-backend/-/issues/127#note_502140
