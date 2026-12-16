@@ -13,6 +13,7 @@ Coverage:
 - Successful save followed by reinitialization establishes a pristine baseline.
 - Background reinitialization updates untouched fields while retaining dirty edits.
 - Approve/reject review metadata and set touched state through the configured mutators.
+- Review metadata is attached to list entries on first render, and kept when entries are removed.
 - Conditional field unmount/remount, explicit null values, and submitted values.
 - Date review controls register against their date fields rather than the item label.
 - Query serialization preserves arrays, zero, and false; signed-out requests omit authorization.
@@ -23,7 +24,8 @@ Coverage:
 - `final-form@5.0.1`: retains our defensive missing-field notification guard and corrects the
   `pauseValidation(preventNotification)` declaration. The upstream release still needs both.
 - `react-final-form@7.0.1`: preserves a stored edited value when a conditional field remounts,
-  instead of resetting it to the original initial value.
+  instead of resetting it to the original initial value. Also sets the initial `length` of arrays, so
+  entries are registered before review metadata is attached to them.
 - `react-final-form-arrays@5.0.0`: restores generic declarations and the omitted `fields.update`
   signature. Array runtime code is unchanged.
 - `final-form-focus@2.0.0`: points ESM imports to the ESM distribution and restores focusing only

@@ -12,6 +12,7 @@ import { FormRecordAddButton } from "@/components/common/FormRecordAddButton";
 import { FormRecordRemoveButton } from "@/components/common/FormRecordRemoveButton";
 import { MediaUploadForm } from "@/components/item-form/MediaUploadForm";
 import { ReviewFieldListItem } from "@/components/item-form/ReviewFieldListItem";
+import { ReviewFieldListState } from "@/components/item-form/ReviewFieldListState";
 import type { ItemFormFields } from "@/components/item-form/useItemFormFields";
 import { useSubmitMediaUploadForm } from "@/components/item-form/useSubmitMediaUploadForm";
 import type { ItemMediaInput, ItemsDiff } from "@/data/sshoc/api/item";
@@ -51,6 +52,7 @@ export function ReviewMediaFormFieldArray(props: ReviewMediaFormFieldArrayProps)
 
 	return (
 		<FormFieldArray>
+			<ReviewFieldListState name={field.name} length={fieldArray.fields.length} />
 			<FormFieldList variant="thumbnails" key={fieldArray.fields.length}>
 				{fieldArray.fields.map((name, index) => {
 					function onRemove() {
