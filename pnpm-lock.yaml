@@ -186,7 +186,7 @@ patchedDependencies:
   final-form@5.0.1: 841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58
   next: de17907a43a1b46b5534a9628cc7b229f5c0cce5a5f7b19baa0dde85ba1b7624
   react-final-form-arrays@5.0.0: 78de226917a84383af4c2aa19263e927c92238624c9efc1cce4337f37a00b9ca
-  react-final-form@7.0.1: b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f
+  react-final-form@7.0.1: d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb
   urql@4.2.2: 02a58aa9a22d69a97a41a73a1847bc0f719f886ee8f63df842c7d95d1152f31e
   use-composed-ref@1.4.0: 0a0a3fa3cb21b63b67d3ef05d93d537a8e781fb524efae39f59a910380ac4971
 
@@ -304,10 +304,10 @@ importers:
         version: 19.3.1(react@19.3.1)
       react-final-form:
         specifier: ^7.0.1
-        version: 7.0.1(patch_hash=b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1)
+        version: 7.0.1(patch_hash=d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1)
       react-final-form-arrays:
         specifier: ^5.0.0
-        version: 5.0.0(patch_hash=78de226917a84383af4c2aa19263e927c92238624c9efc1cce4337f37a00b9ca)(final-form-arrays@4.0.1(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)))(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react-final-form@7.0.1(patch_hash=b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1))(react@19.3.1)
+        version: 5.0.0(patch_hash=78de226917a84383af4c2aa19263e927c92238624c9efc1cce4337f37a00b9ca)(final-form-arrays@4.0.1(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)))(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react-final-form@7.0.1(patch_hash=d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1))(react@19.3.1)
       react-query:
         specifier: ^3.39.3
         version: 3.39.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -8070,15 +8070,15 @@ snapshots:
       react: 19.3.1
       scheduler: 0.28.0
 
-  react-final-form-arrays@5.0.0(patch_hash=78de226917a84383af4c2aa19263e927c92238624c9efc1cce4337f37a00b9ca)(final-form-arrays@4.0.1(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)))(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react-final-form@7.0.1(patch_hash=b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1))(react@19.3.1):
+  react-final-form-arrays@5.0.0(patch_hash=78de226917a84383af4c2aa19263e927c92238624c9efc1cce4337f37a00b9ca)(final-form-arrays@4.0.1(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)))(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react-final-form@7.0.1(patch_hash=d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1))(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.27.1
       final-form: 5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)
       final-form-arrays: 4.0.1(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))
       react: 19.3.1
-      react-final-form: 7.0.1(patch_hash=b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1)
+      react-final-form: 7.0.1(patch_hash=d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1)
 
-  react-final-form@7.0.1(patch_hash=b5f4ae0c8b7619da09dfdaf85708a0414a5c1c3e290d6ca463a7431f6b5c332f)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1):
+  react-final-form@7.0.1(patch_hash=d3f6ae3e0c2095c326011741c1d18c8ee36f3ed4d6eaa184ebf4475ae667afbb)(final-form@5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58))(react@19.3.1):
     dependencies:
       '@babel/runtime': 7.27.1
       final-form: 5.0.1(patch_hash=841ac861876ec6ef9678244e3c04ece7fb68dd90146abac3baed2462df316c58)
