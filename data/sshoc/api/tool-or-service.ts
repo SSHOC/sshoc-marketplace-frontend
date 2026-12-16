@@ -1,9 +1,10 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
 import { toolInputSchema } from "@/data/sshoc/validation-schemas/tool";
 
@@ -24,15 +25,14 @@ export namespace GetTools {
 	}>;
 }
 
-export function getTools(
+export async function getTools(
 	params: GetTools.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTools.Response> {
-	const url = createUrl({ pathname: "/api/tools-services", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTools(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTool {
@@ -49,18 +49,14 @@ export namespace GetTool {
 	export type Response = Tool;
 }
 
-export function getTool(
+export async function getTool(
 	params: GetTool.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTool.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTool(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetToolVersion {
@@ -72,17 +68,14 @@ export namespace GetToolVersion {
 	export type Response = Tool;
 }
 
-export function getToolVersion(
+export async function getToolVersion(
 	params: GetToolVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetToolHistory {
@@ -99,15 +92,14 @@ export namespace GetToolHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getToolHistory(
+export async function getToolHistory(
 	params: GetToolHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolHistory.Response> {
-	const url = createUrl({ pathname: `/api/tools-services/${params.persistentId}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetToolInformationContributors {
@@ -118,17 +110,18 @@ export namespace GetToolInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getToolInformationContributors(
+export async function getToolInformationContributors(
 	params: GetToolInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetToolVersionInformationContributors {
@@ -140,17 +133,18 @@ export namespace GetToolVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getToolVersionInformationContributors(
+export async function getToolVersionInformationContributors(
 	params: GetToolVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/versions/${params.versionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolVersionInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateTool {
@@ -163,17 +157,16 @@ export namespace CreateTool {
 	export type Response = Tool;
 }
 
-export function createTool(
+export async function createTool(
 	params: CreateTool.Params,
 	data: CreateTool.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateTool.Response> {
-	const url = createUrl({ pathname: "/api/tools-services", searchParams: params });
-	const json = toolInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = toolInputSchema.parse(data);
+	const response = await api.createTool(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CommitDraftTool {
@@ -184,15 +177,14 @@ export namespace CommitDraftTool {
 	export type Response = Tool;
 }
 
-export function commitDraftTool(
+export async function commitDraftTool(
 	params: CommitDraftTool.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitDraftTool.Response> {
-	const url = createUrl({ pathname: `/api/tools-services/${params.persistentId}/commit` });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.commitToolDraft(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateTool {
@@ -210,20 +202,16 @@ export namespace UpdateTool {
 	export type Response = Tool;
 }
 
-export function updateTool(
+export async function updateTool(
 	params: UpdateTool.Params,
 	data: UpdateTool.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateTool.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}`,
-		searchParams: params,
-	});
-	const json = toolInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = toolInputSchema.parse(data);
+	const response = await api.updateTool(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteTool {
@@ -238,18 +226,12 @@ export namespace DeleteTool {
 	export type Response = void;
 }
 
-export function deleteTool(
+export async function deleteTool(
 	params: DeleteTool.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteTool.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteTool(createConfig(auth), params, requestOptions);
 }
 
 export namespace DeleteToolVersion {
@@ -261,17 +243,12 @@ export namespace DeleteToolVersion {
 	export type Response = void;
 }
 
-export function deleteToolVersion(
+export async function deleteToolVersion(
 	params: DeleteToolVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteToolVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteToolVersion(createConfig(auth), params, requestOptions);
 }
 
 export namespace RevertToolToVersion {
@@ -283,17 +260,14 @@ export namespace RevertToolToVersion {
 	export type Response = Tool;
 }
 
-export function revertToolToVersion(
+export async function revertToolToVersion(
 	params: RevertToolToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertToolToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/versions/${params.versionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertToolVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveToolVersion = revertToolToVersion;
@@ -309,18 +283,14 @@ export namespace GetMergedTool {
 	export type Response = Tool;
 }
 
-export function getMergedTool(
+export async function getMergedTool(
 	params: GetMergedTool.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedTool.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolMerge(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergeTools {
@@ -332,17 +302,16 @@ export namespace MergeTools {
 	export type Response = Tool;
 }
 
-export function mergeTools(
+export async function mergeTools(
 	params: MergeTools.Params,
 	data: MergeTools.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeTools.Response> {
-	const url = createUrl({ pathname: "/api/tools-services/merge", searchParams: params });
-	const json = toolInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = toolInputSchema.parse(data);
+	const response = await api.mergeTools(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetToolDiff {
@@ -359,18 +328,15 @@ export namespace GetToolDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getToolDiff(
+export async function getToolDiff(
 	params: GetToolDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetToolDiff.Response;
 }
 
 export namespace GetToolVersionDiff {
@@ -388,18 +354,15 @@ export namespace GetToolVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getToolVersionDiff(
+export async function getToolVersionDiff(
 	params: GetToolVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/tools-services/${params.persistentId}/versions/${params.versionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolVersionDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetToolVersionDiff.Response;
 }
 
 export namespace GetToolSources {
@@ -410,13 +373,12 @@ export namespace GetToolSources {
 	export type Response = Array<Source>;
 }
 
-export function getToolSources(
+export async function getToolSources(
 	params: GetToolSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetToolSources.Response> {
-	const url = createUrl({ pathname: `/api/tools-services/${params.persistentId}/sources` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getToolSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }

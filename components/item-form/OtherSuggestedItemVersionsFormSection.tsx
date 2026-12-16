@@ -67,7 +67,12 @@ export function OtherSuggestedItemVersionsFormSection(): ReactNode {
 						<li key={[item.persistentId, item.id].join("+")}>
 							<article className={css["item"]}>
 								<h4>
-									<Link href={itemRoutes.ItemReviewPage(category)({ persistentId, versionId })}>
+									<Link
+										href={itemRoutes.ItemReviewPage(category)({
+											persistentId,
+											versionId: item.id,
+										})}
+									>
 										{item.label}
 									</Link>
 								</h4>

@@ -1,9 +1,10 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, IsoDateString } from "@/data/sshoc/lib/types";
 import { trainingMaterialInputSchema } from "@/data/sshoc/validation-schemas/training-material";
 
@@ -30,15 +31,14 @@ export namespace GetTrainingMaterials {
 	}>;
 }
 
-export function getTrainingMaterials(
+export async function getTrainingMaterials(
 	params: GetTrainingMaterials.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterials.Response> {
-	const url = createUrl({ pathname: "/api/training-materials", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterials(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterial {
@@ -55,18 +55,14 @@ export namespace GetTrainingMaterial {
 	export type Response = TrainingMaterial;
 }
 
-export function getTrainingMaterial(
+export async function getTrainingMaterial(
 	params: GetTrainingMaterial.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterial.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterial(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterialVersion {
@@ -78,17 +74,14 @@ export namespace GetTrainingMaterialVersion {
 	export type Response = TrainingMaterial;
 }
 
-export function getTrainingMaterialVersion(
+export async function getTrainingMaterialVersion(
 	params: GetTrainingMaterialVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterialHistory {
@@ -105,15 +98,14 @@ export namespace GetTrainingMaterialHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getTrainingMaterialHistory(
+export async function getTrainingMaterialHistory(
 	params: GetTrainingMaterialHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialHistory.Response> {
-	const url = createUrl({ pathname: `/api/training-materials/${params.persistentId}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterialInformationContributors {
@@ -124,17 +116,18 @@ export namespace GetTrainingMaterialInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getTrainingMaterialInformationContributors(
+export async function getTrainingMaterialInformationContributors(
 	params: GetTrainingMaterialInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterialVersionInformationContributors {
@@ -146,17 +139,18 @@ export namespace GetTrainingMaterialVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getTrainingMaterialVersionInformationContributors(
+export async function getTrainingMaterialVersionInformationContributors(
 	params: GetTrainingMaterialVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/versions/${params.versionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialVersionInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateTrainingMaterial {
@@ -169,17 +163,20 @@ export namespace CreateTrainingMaterial {
 	export type Response = TrainingMaterial;
 }
 
-export function createTrainingMaterial(
+export async function createTrainingMaterial(
 	params: CreateTrainingMaterial.Params,
 	data: CreateTrainingMaterial.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateTrainingMaterial.Response> {
-	const url = createUrl({ pathname: "/api/training-materials", searchParams: params });
-	const json = trainingMaterialInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = trainingMaterialInputSchema.parse(data);
+	const response = await api.createTrainingMaterial(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CommitDraftTrainingMaterial {
@@ -190,15 +187,18 @@ export namespace CommitDraftTrainingMaterial {
 	export type Response = TrainingMaterial;
 }
 
-export function commitDraftTrainingMaterial(
+export async function commitDraftTrainingMaterial(
 	params: CommitDraftTrainingMaterial.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitDraftTrainingMaterial.Response> {
-	const url = createUrl({ pathname: `/api/training-materials/${params.persistentId}/commit` });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.commitTrainingMaterialDraft(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateTrainingMaterial {
@@ -216,20 +216,20 @@ export namespace UpdateTrainingMaterial {
 	export type Response = TrainingMaterial;
 }
 
-export function updateTrainingMaterial(
+export async function updateTrainingMaterial(
 	params: UpdateTrainingMaterial.Params,
 	data: UpdateTrainingMaterial.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateTrainingMaterial.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}`,
-		searchParams: params,
-	});
-	const json = trainingMaterialInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = trainingMaterialInputSchema.parse(data);
+	const response = await api.updateTrainingMaterial(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteTrainingMaterial {
@@ -244,18 +244,12 @@ export namespace DeleteTrainingMaterial {
 	export type Response = void;
 }
 
-export function deleteTrainingMaterial(
+export async function deleteTrainingMaterial(
 	params: DeleteTrainingMaterial.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteTrainingMaterial.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteTrainingMaterial(createConfig(auth), params, requestOptions);
 }
 
 export namespace DeleteTrainingMaterialVersion {
@@ -267,17 +261,12 @@ export namespace DeleteTrainingMaterialVersion {
 	export type Response = void;
 }
 
-export function deleteTrainingMaterialVersion(
+export async function deleteTrainingMaterialVersion(
 	params: DeleteTrainingMaterialVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteTrainingMaterialVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteTrainingMaterialVersion(createConfig(auth), params, requestOptions);
 }
 
 export namespace RevertTrainingMaterialToVersion {
@@ -289,17 +278,18 @@ export namespace RevertTrainingMaterialToVersion {
 	export type Response = TrainingMaterial;
 }
 
-export function revertTrainingMaterialToVersion(
+export async function revertTrainingMaterialToVersion(
 	params: RevertTrainingMaterialToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertTrainingMaterialToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/versions/${params.versionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertTrainingMaterialVersion(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveTrainingMaterialVersion = revertTrainingMaterialToVersion;
@@ -315,18 +305,14 @@ export namespace GetMergedTrainingMaterial {
 	export type Response = TrainingMaterial;
 }
 
-export function getMergedTrainingMaterial(
+export async function getMergedTrainingMaterial(
 	params: GetMergedTrainingMaterial.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedTrainingMaterial.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialMerge(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergeTrainingMaterials {
@@ -338,20 +324,20 @@ export namespace MergeTrainingMaterials {
 	export type Response = TrainingMaterial;
 }
 
-export function mergeTrainingMaterials(
+export async function mergeTrainingMaterials(
 	params: MergeTrainingMaterials.Params,
 	data: MergeTrainingMaterials.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeTrainingMaterials.Response> {
-	const url = createUrl({
-		pathname: "/api/training-materials/merge",
-		searchParams: params,
-	});
-	const json = trainingMaterialInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = trainingMaterialInputSchema.parse(data);
+	const response = await api.mergeTrainingMaterials(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetTrainingMaterialDiff {
@@ -368,18 +354,15 @@ export namespace GetTrainingMaterialDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getTrainingMaterialDiff(
+export async function getTrainingMaterialDiff(
 	params: GetTrainingMaterialDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetTrainingMaterialDiff.Response;
 }
 
 export namespace GetTrainingMaterialVersionDiff {
@@ -397,18 +380,19 @@ export namespace GetTrainingMaterialVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getTrainingMaterialVersionDiff(
+export async function getTrainingMaterialVersionDiff(
 	params: GetTrainingMaterialVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/training-materials/${params.persistentId}/versions/${params.versionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialVersionDiff(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetTrainingMaterialVersionDiff.Response;
 }
 
 export namespace GetTrainingMaterialSources {
@@ -419,13 +403,12 @@ export namespace GetTrainingMaterialSources {
 	export type Response = Array<Source>;
 }
 
-export function getTrainingMaterialSources(
+export async function getTrainingMaterialSources(
 	params: GetTrainingMaterialSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetTrainingMaterialSources.Response> {
-	const url = createUrl({ pathname: `/api/training-materials/${params.persistentId}/sources` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getTrainingMaterialSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
