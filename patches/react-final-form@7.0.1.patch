@@ -1,5 +1,5 @@
 diff --git a/dist/react-final-form.cjs.js b/dist/react-final-form.cjs.js
-index 82d660167c1f2597afce0aa8f7c0f43b3ac018d1..608616aaad17c25a65755c2562cc6be8df67236b 100644
+index 82d660167c1f2597afce0aa8f7c0f43b3ac018d1..73d78e38ffa9258ebb2c2013066349570892b218 100644
 --- a/dist/react-final-form.cjs.js
 +++ b/dist/react-final-form.cjs.js
 @@ -590,7 +590,8 @@ function useField(name, config) {
@@ -12,6 +12,15 @@ index 82d660167c1f2597afce0aa8f7c0f43b3ac018d1..608616aaad17c25a65755c2562cc6be8
        if ((component === "select" || type === "select") && multiple && initialStateValue === undefined) {
          initialStateValue = [];
        }
+@@ -611,7 +612,7 @@ function useField(name, config) {
+         },
+         initial: initialStateValue,
+         invalid: false,
+-        length: undefined,
++        length: Array.isArray(initialStateValue) ? initialStateValue.length : undefined,
+         modified: false,
+         modifiedSinceLastSubmit: false,
+         name: name,
 @@ -637,7 +638,7 @@ function useField(name, config) {
      // (e.g., by destroyOnUnregister in StrictMode). In this case, we need to 
      // explicitly set the value before registering to ensure the initial value 
@@ -22,7 +31,7 @@ index 82d660167c1f2597afce0aa8f7c0f43b3ac018d1..608616aaad17c25a65755c2562cc6be8
        var formInitialValue = formState.initialValues ? finalForm.getIn(formState.initialValues, name) : undefined;
        var valueToSet = formInitialValue !== undefined ? formInitialValue : initialValue;
 diff --git a/dist/react-final-form.es.js b/dist/react-final-form.es.js
-index cfb2e24a75f91c08f00a1ab51aa42d97016541f2..1a9443f4f2c37dcc25d485be247129443b51fcfd 100644
+index cfb2e24a75f91c08f00a1ab51aa42d97016541f2..c57e11111775e44f396caab1727856ab5af49aa3 100644
 --- a/dist/react-final-form.es.js
 +++ b/dist/react-final-form.es.js
 @@ -570,7 +570,8 @@ function useField(name, config) {
@@ -35,6 +44,15 @@ index cfb2e24a75f91c08f00a1ab51aa42d97016541f2..1a9443f4f2c37dcc25d485be24712944
        if ((component === "select" || type === "select") && multiple && initialStateValue === undefined) {
          initialStateValue = [];
        }
+@@ -591,7 +592,7 @@ function useField(name, config) {
+         },
+         initial: initialStateValue,
+         invalid: false,
+-        length: undefined,
++        length: Array.isArray(initialStateValue) ? initialStateValue.length : undefined,
+         modified: false,
+         modifiedSinceLastSubmit: false,
+         name: name,
 @@ -617,7 +618,7 @@ function useField(name, config) {
      // (e.g., by destroyOnUnregister in StrictMode). In this case, we need to 
      // explicitly set the value before registering to ensure the initial value 

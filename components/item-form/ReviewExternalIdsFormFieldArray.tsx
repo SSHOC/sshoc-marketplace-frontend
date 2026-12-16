@@ -12,6 +12,7 @@ import { FormRecordAddButton } from "@/components/common/FormRecordAddButton";
 import { FormRecordRemoveButton } from "@/components/common/FormRecordRemoveButton";
 import { ItemIdentifierServiceSelect } from "@/components/item-form/ItemIdentifierServiceSelect";
 import { ReviewFieldListItem } from "@/components/item-form/ReviewFieldListItem";
+import { ReviewFieldListState } from "@/components/item-form/ReviewFieldListState";
 import type { ItemFormFields } from "@/components/item-form/useItemFormFields";
 import type { ItemExternalIdInput, ItemsDiff } from "@/data/sshoc/api/item";
 import { FormTextField } from "@/lib/core/form/FormTextField";
@@ -38,6 +39,7 @@ export function ReviewExternalIdsFormFieldArray(
 
 	return (
 		<FormFieldArray>
+			<ReviewFieldListState name={field.name} length={fieldArray.fields.length} />
 			<FormFieldList key={fieldArray.fields.length}>
 				{fieldArray.fields.map((name, index) => {
 					function onRemove() {

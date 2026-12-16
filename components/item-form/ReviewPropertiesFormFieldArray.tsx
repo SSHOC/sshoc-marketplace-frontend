@@ -14,6 +14,7 @@ import { FormRecordRemoveButton } from "@/components/common/FormRecordRemoveButt
 import { CreateConceptButton } from "@/components/item-form/CreateConceptButton";
 import { ItemProperty } from "@/components/item-form/ItemProperty";
 import { ReviewFieldListItem } from "@/components/item-form/ReviewFieldListItem";
+import { ReviewFieldListState } from "@/components/item-form/ReviewFieldListState";
 import type { ItemFormFields } from "@/components/item-form/useItemFormFields";
 import type { ItemsDiff } from "@/data/sshoc/api/item";
 import type { PropertyInput, PropertyType } from "@/data/sshoc/api/property";
@@ -63,6 +64,7 @@ export function ReviewPropertiesFormFieldArray(
 
 	return (
 		<FormFieldArray>
+			<ReviewFieldListState name={field.name} length={fieldArray.fields.length} />
 			<FormFieldList key={fieldArray.fields.length}>
 				{fieldArray.fields.map((name, index) => {
 					function onRemove() {
