@@ -1,9 +1,10 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, IsoDateString } from "@/data/sshoc/lib/types";
 import { publicationInputSchema } from "@/data/sshoc/validation-schemas/publication";
 
@@ -30,15 +31,14 @@ export namespace GetPublications {
 	}>;
 }
 
-export function getPublications(
+export async function getPublications(
 	params: GetPublications.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublications.Response> {
-	const url = createUrl({ pathname: "/api/publications", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublications(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublication {
@@ -55,18 +55,14 @@ export namespace GetPublication {
 	export type Response = Publication;
 }
 
-export function getPublication(
+export async function getPublication(
 	params: GetPublication.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublication.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublication(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublicationVersion {
@@ -78,17 +74,14 @@ export namespace GetPublicationVersion {
 	export type Response = Publication;
 }
 
-export function getPublicationVersion(
+export async function getPublicationVersion(
 	params: GetPublicationVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublicationHistory {
@@ -105,15 +98,14 @@ export namespace GetPublicationHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getPublicationHistory(
+export async function getPublicationHistory(
 	params: GetPublicationHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationHistory.Response> {
-	const url = createUrl({ pathname: `/api/publications/${params.persistentId}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublicationInformationContributors {
@@ -124,17 +116,18 @@ export namespace GetPublicationInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getPublicationInformationContributors(
+export async function getPublicationInformationContributors(
 	params: GetPublicationInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublicationVersionInformationContributors {
@@ -146,17 +139,18 @@ export namespace GetPublicationVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getPublicationVersionInformationContributors(
+export async function getPublicationVersionInformationContributors(
 	params: GetPublicationVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/versions/${params.versionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationVersionInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreatePublication {
@@ -169,17 +163,20 @@ export namespace CreatePublication {
 	export type Response = Publication;
 }
 
-export function createPublication(
+export async function createPublication(
 	params: CreatePublication.Params,
 	data: CreatePublication.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreatePublication.Response> {
-	const url = createUrl({ pathname: "/api/publications", searchParams: params });
-	const json = publicationInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = publicationInputSchema.parse(data);
+	const response = await api.createPublication(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CommitDraftPublication {
@@ -190,15 +187,14 @@ export namespace CommitDraftPublication {
 	export type Response = Publication;
 }
 
-export function commitDraftPublication(
+export async function commitDraftPublication(
 	params: CommitDraftPublication.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitDraftPublication.Response> {
-	const url = createUrl({ pathname: `/api/publications/${params.persistentId}/commit` });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.commitPublicationDraft(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdatePublication {
@@ -216,20 +212,20 @@ export namespace UpdatePublication {
 	export type Response = Publication;
 }
 
-export function updatePublication(
+export async function updatePublication(
 	params: UpdatePublication.Params,
 	data: UpdatePublication.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdatePublication.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}`,
-		searchParams: params,
-	});
-	const json = publicationInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = publicationInputSchema.parse(data);
+	const response = await api.updatePublication(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeletePublication {
@@ -244,18 +240,12 @@ export namespace DeletePublication {
 	export type Response = void;
 }
 
-export function deletePublication(
+export async function deletePublication(
 	params: DeletePublication.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeletePublication.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deletePublication(createConfig(auth), params, requestOptions);
 }
 
 export namespace DeletePublicationVersion {
@@ -267,17 +257,12 @@ export namespace DeletePublicationVersion {
 	export type Response = void;
 }
 
-export function deletePublicationVersion(
+export async function deletePublicationVersion(
 	params: DeletePublicationVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeletePublicationVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deletePublicationVersion(createConfig(auth), params, requestOptions);
 }
 
 export namespace RevertPublicationToVersion {
@@ -289,17 +274,14 @@ export namespace RevertPublicationToVersion {
 	export type Response = Publication;
 }
 
-export function revertPublicationToVersion(
+export async function revertPublicationToVersion(
 	params: RevertPublicationToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertPublicationToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/versions/${params.versionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertPublicationVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approvePublicationVersion = revertPublicationToVersion;
@@ -315,18 +297,14 @@ export namespace GetMergedPublication {
 	export type Response = Publication;
 }
 
-export function getMergedPublication(
+export async function getMergedPublication(
 	params: GetMergedPublication.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedPublication.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationMerge(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergePublications {
@@ -338,20 +316,20 @@ export namespace MergePublications {
 	export type Response = Publication;
 }
 
-export function mergePublications(
+export async function mergePublications(
 	params: MergePublications.Params,
 	data: MergePublications.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergePublications.Response> {
-	const url = createUrl({
-		pathname: "/api/publications/merge",
-		searchParams: params,
-	});
-	const json = publicationInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = publicationInputSchema.parse(data);
+	const response = await api.mergePublications(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetPublicationDiff {
@@ -368,18 +346,15 @@ export namespace GetPublicationDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getPublicationDiff(
+export async function getPublicationDiff(
 	params: GetPublicationDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetPublicationDiff.Response;
 }
 
 export namespace GetPublicationVersionDiff {
@@ -397,18 +372,15 @@ export namespace GetPublicationVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getPublicationVersionDiff(
+export async function getPublicationVersionDiff(
 	params: GetPublicationVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/publications/${params.persistentId}/versions/${params.versionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationVersionDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetPublicationVersionDiff.Response;
 }
 
 export namespace GetPublicationSources {
@@ -419,13 +391,12 @@ export namespace GetPublicationSources {
 	export type Response = Array<Source>;
 }
 
-export function getPublicationSources(
+export async function getPublicationSources(
 	params: GetPublicationSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetPublicationSources.Response> {
-	const url = createUrl({ pathname: `/api/publications/${params.persistentId}/sources` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getPublicationSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }

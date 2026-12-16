@@ -1,9 +1,10 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions, IsoDateString } from "@/data/sshoc/lib/types";
 import { datasetInputSchema } from "@/data/sshoc/validation-schemas/dataset";
 
@@ -30,15 +31,14 @@ export namespace GetDatasets {
 	}>;
 }
 
-export function getDatasets(
+export async function getDatasets(
 	params: GetDatasets.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasets.Response> {
-	const url = createUrl({ pathname: "/api/datasets", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasets(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDataset {
@@ -55,15 +55,14 @@ export namespace GetDataset {
 	export type Response = Dataset;
 }
 
-export function getDataset(
+export async function getDataset(
 	params: GetDataset.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDataset.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDataset(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDatasetVersion {
@@ -75,17 +74,14 @@ export namespace GetDatasetVersion {
 	export type Response = Dataset;
 }
 
-export function getDatasetVersion(
+export async function getDatasetVersion(
 	params: GetDatasetVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDatasetHistory {
@@ -102,15 +98,14 @@ export namespace GetDatasetHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getDatasetHistory(
+export async function getDatasetHistory(
 	params: GetDatasetHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetHistory.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDatasetInformationContributors {
@@ -121,17 +116,18 @@ export namespace GetDatasetInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getDatasetInformationContributors(
+export async function getDatasetInformationContributors(
 	params: GetDatasetInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDatasetVersionInformationContributors {
@@ -143,17 +139,18 @@ export namespace GetDatasetVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getDatasetVersionInformationContributors(
+export async function getDatasetVersionInformationContributors(
 	params: GetDatasetVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/versions/${params.versionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetVersionInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateDataset {
@@ -166,17 +163,16 @@ export namespace CreateDataset {
 	export type Response = Dataset;
 }
 
-export function createDataset(
+export async function createDataset(
 	params: CreateDataset.Params,
 	data: CreateDataset.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateDataset.Response> {
-	const url = createUrl({ pathname: "/api/datasets", searchParams: params });
-	const json = datasetInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = datasetInputSchema.parse(data);
+	const response = await api.createDataset(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CommitDraftDataset {
@@ -187,15 +183,14 @@ export namespace CommitDraftDataset {
 	export type Response = Dataset;
 }
 
-export function commitDraftDataset(
+export async function commitDraftDataset(
 	params: CommitDraftDataset.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitDraftDataset.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}/commit` });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.commitDatasetDraft(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateDataset {
@@ -213,17 +208,16 @@ export namespace UpdateDataset {
 	export type Response = Dataset;
 }
 
-export function updateDataset(
+export async function updateDataset(
 	params: UpdateDataset.Params,
 	data: UpdateDataset.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateDataset.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}`, searchParams: params });
-	const json = datasetInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = datasetInputSchema.parse(data);
+	const response = await api.updateDataset(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteDataset {
@@ -238,15 +232,12 @@ export namespace DeleteDataset {
 	export type Response = void;
 }
 
-export function deleteDataset(
+export async function deleteDataset(
 	params: DeleteDataset.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteDataset.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}`, searchParams: params });
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteDataset(createConfig(auth), params, requestOptions);
 }
 
 export namespace DeleteDatasetVersion {
@@ -258,17 +249,12 @@ export namespace DeleteDatasetVersion {
 	export type Response = void;
 }
 
-export function deleteDatasetVersion(
+export async function deleteDatasetVersion(
 	params: DeleteDatasetVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteDatasetVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteDatasetVersion(createConfig(auth), params, requestOptions);
 }
 
 export namespace RevertDatasetToVersion {
@@ -280,17 +266,14 @@ export namespace RevertDatasetToVersion {
 	export type Response = Dataset;
 }
 
-export function revertDatasetToVersion(
+export async function revertDatasetToVersion(
 	params: RevertDatasetToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertDatasetToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/versions/${params.versionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertDatasetVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveDatasetVersion = revertDatasetToVersion;
@@ -307,18 +290,14 @@ export namespace GetMergedDataset {
 	export type Response = Dataset;
 }
 
-export function getMergedDataset(
+export async function getMergedDataset(
 	params: GetMergedDataset.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedDataset.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetMerge(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergeDatasets {
@@ -330,17 +309,16 @@ export namespace MergeDatasets {
 	export type Response = Dataset;
 }
 
-export function mergeDatasets(
+export async function mergeDatasets(
 	params: MergeDatasets.Params,
 	data: MergeDatasets.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeDatasets.Response> {
-	const url = createUrl({ pathname: "/api/datasets/merge", searchParams: params });
-	const json = datasetInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = datasetInputSchema.parse(data);
+	const response = await api.mergeDatasets(createConfig(auth), { ...params, body }, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetDatasetDiff {
@@ -357,18 +335,15 @@ export namespace GetDatasetDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getDatasetDiff(
+export async function getDatasetDiff(
 	params: GetDatasetDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetDatasetDiff.Response;
 }
 
 export namespace GetDatasetVersionDiff {
@@ -386,18 +361,15 @@ export namespace GetDatasetVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getDatasetVersionDiff(
+export async function getDatasetVersionDiff(
 	params: GetDatasetVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/datasets/${params.persistentId}/versions/${params.versionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetVersionDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetDatasetVersionDiff.Response;
 }
 
 export namespace GetDatasetSources {
@@ -408,13 +380,12 @@ export namespace GetDatasetSources {
 	export type Response = Array<Source>;
 }
 
-export function getDatasetSources(
+export async function getDatasetSources(
 	params: GetDatasetSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetDatasetSources.Response> {
-	const url = createUrl({ pathname: `/api/datasets/${params.persistentId}/sources` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getDatasetSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
