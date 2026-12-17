@@ -1,4 +1,4 @@
-import { createUrlSearchParams } from "@stefanprobst/request";
+import { createUrlSearchParams } from "@acdh-oeaw/lib";
 import { ChevronDownIcon, MenuIcon, XIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
