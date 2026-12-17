@@ -12,7 +12,7 @@ import {
 	updateWorkflowStep,
 } from "@/data/sshoc/api/workflow-step";
 import { keys as itemKeys } from "@/data/sshoc/hooks/item";
-import { keys } from "@/data/sshoc/hooks/tool-or-service";
+import { keys } from "@/data/sshoc/hooks/workflow";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
