@@ -4,6 +4,7 @@ import type { FormApi, SubmissionErrors } from "final-form";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import { type ReactNode, useMemo } from "react";
+import { useFormState } from "react-final-form";
 
 import type { SubmitContactForm } from "@/components/contact/useSubmitContactForm";
 import { useSubmitContactForm } from "@/components/contact/useSubmitContactForm";
@@ -73,9 +74,9 @@ export function ContactForm(): ReactNode {
 					done?.();
 				},
 				onError(error) {
-					done?.({
-						[FORM_ERROR]: getErrorMessage(error) ?? t("common.contact.form-submission-error"),
-					});
+					const message = t("common.contact.form-submission-error");
+					const reason = getErrorMessage(error);
+					done?.({ [FORM_ERROR]: reason != null ? `${message} (${reason})` : message });
 				},
 			},
 		);
@@ -117,9 +118,20 @@ export function ContactForm(): ReactNode {
 					<FormTextArea name="message" label={t("common.contact.message")} rows={6} isRequired />
 					<div className={css["controls"]}>
 						<FormButton type="submit">{t("common.contact.submit")}</FormButton>
+						<ContactFormSubmitError />
 					</div>
 				</div>
 			</Form>
 		</div>
+	);
+}
+
+function ContactFormSubmitError(): ReactNode {
+	const form = useFormState({ subscription: { hasSubmitErrors: true, submitError: true } });
+
+	return (
+		<p role="alert" className={css["submit-error"]}>
+			{form.hasSubmitErrors ? form.submitError : null}
+		</p>
 	);
 }

@@ -12,4 +12,14 @@
 .controls {
 	justify-self: end;
 	padding-block: var(--space-2);
+	text-align: end;
+}
+
+.submit-error {
+	color: var(--color-negative-600);
+	font-size: var(--font-size-3-75);
+}
+
+.submit-error:not(:empty) {
+	margin-block-start: var(--space-2);
 }
