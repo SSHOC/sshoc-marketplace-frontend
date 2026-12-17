@@ -1,19 +1,18 @@
-import type { WorkflowFlag } from "@acdh-oeaw/api-client-sshoc";
+import * as api from "@acdh-oeaw/api-client-sshoc";
 
 import type { AuthData, PaginatedRequest, PaginatedResponse } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
 import type { WorkflowStep } from "@/data/sshoc/api/workflow-step";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
 import { workflowInputSchema } from "@/data/sshoc/validation-schemas/workflow";
 
 export interface Workflow extends ItemBase {
 	category: "workflow";
 	composedOf: Array<WorkflowStep>;
-	flags: Array<WorkflowFlag>;
+	flags: Array<api.WorkflowFlag>;
 }
 
 export type WorkflowInput = ItemBaseInput;
@@ -29,15 +28,14 @@ export namespace GetWorkflows {
 	}>;
 }
 
-export function getWorkflows(
+export async function getWorkflows(
 	params: GetWorkflows.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflows.Response> {
-	const url = createUrl({ pathname: "/api/workflows", searchParams: params });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflows(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflow {
@@ -54,18 +52,14 @@ export namespace GetWorkflow {
 	export type Response = Workflow;
 }
 
-export function getWorkflow(
+export async function getWorkflow(
 	params: GetWorkflow.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflow.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflow(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowVersion {
@@ -77,17 +71,14 @@ export namespace GetWorkflowVersion {
 	export type Response = Workflow;
 }
 
-export function getWorkflowVersion(
+export async function getWorkflowVersion(
 	params: GetWorkflowVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowHistory {
@@ -104,15 +95,14 @@ export namespace GetWorkflowHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getWorkflowHistory(
+export async function getWorkflowHistory(
 	params: GetWorkflowHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowHistory.Response> {
-	const url = createUrl({ pathname: `/api/workflows/${params.persistentId}/history` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowHistory(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowInformationContributors {
@@ -123,17 +113,18 @@ export namespace GetWorkflowInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getWorkflowInformationContributors(
+export async function getWorkflowInformationContributors(
 	params: GetWorkflowInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowVersionInformationContributors {
@@ -145,17 +136,18 @@ export namespace GetWorkflowVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getWorkflowVersionInformationContributors(
+export async function getWorkflowVersionInformationContributors(
 	params: GetWorkflowVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/versions/${params.versionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowVersionInformationContributors(
+		createConfig(auth),
+		params,
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateWorkflow {
@@ -170,17 +162,20 @@ export namespace CreateWorkflow {
 	export type Response = Workflow;
 }
 
-export function createWorkflow(
+export async function createWorkflow(
 	params: CreateWorkflow.Params,
 	data: CreateWorkflow.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateWorkflow.Response> {
-	const url = createUrl({ pathname: "/api/workflows", searchParams: params });
-	const json = workflowInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = workflowInputSchema.parse(data);
+	const response = await api.createWorkflow(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CommitDraftWorkflow {
@@ -191,15 +186,14 @@ export namespace CommitDraftWorkflow {
 	export type Response = Workflow;
 }
 
-export function commitDraftWorkflow(
+export async function commitDraftWorkflow(
 	params: CommitDraftWorkflow.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CommitDraftWorkflow.Response> {
-	const url = createUrl({ pathname: `/api/workflows/${params.persistentId}/commit` });
-	const options: RequestOptions = { ...requestOptions, method: "post" };
+	const response = await api.commitWorkflowDraft(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateWorkflow {
@@ -217,20 +211,20 @@ export namespace UpdateWorkflow {
 	export type Response = Workflow;
 }
 
-export function updateWorkflow(
+export async function updateWorkflow(
 	params: UpdateWorkflow.Params,
 	data: UpdateWorkflow.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateWorkflow.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}`,
-		searchParams: params,
-	});
-	const json = workflowInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = workflowInputSchema.parse(data);
+	const response = await api.updateWorkflow(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteWorkflow {
@@ -245,18 +239,12 @@ export namespace DeleteWorkflow {
 	export type Response = void;
 }
 
-export function deleteWorkflow(
+export async function deleteWorkflow(
 	params: DeleteWorkflow.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteWorkflow.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteWorkflow(createConfig(auth), params, requestOptions);
 }
 
 export namespace DeleteWorkflowVersion {
@@ -268,17 +256,12 @@ export namespace DeleteWorkflowVersion {
 	export type Response = void;
 }
 
-export function deleteWorkflowVersion(
+export async function deleteWorkflowVersion(
 	params: DeleteWorkflowVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteWorkflowVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/versions/${params.versionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteWorkflowVersion(createConfig(auth), params, requestOptions);
 }
 
 export namespace RevertWorkflowToVersion {
@@ -290,17 +273,14 @@ export namespace RevertWorkflowToVersion {
 	export type Response = Workflow;
 }
 
-export function revertWorkflowToVersion(
+export async function revertWorkflowToVersion(
 	params: RevertWorkflowToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertWorkflowToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/versions/${params.versionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertWorkflowVersion(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveWorkflowVersion = revertWorkflowToVersion;
@@ -316,18 +296,14 @@ export namespace GetMergedWorkflow {
 	export type Response = Workflow;
 }
 
-export function getMergedWorkflow(
+export async function getMergedWorkflow(
 	params: GetMergedWorkflow.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedWorkflow.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowMerge(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergeWorkflows {
@@ -339,17 +315,20 @@ export namespace MergeWorkflows {
 	export type Response = Workflow;
 }
 
-export function mergeWorkflows(
+export async function mergeWorkflows(
 	params: MergeWorkflows.Params,
 	data: MergeWorkflows.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeWorkflows.Response> {
-	const url = createUrl({ pathname: "/api/workflows/merge", searchParams: params });
-	const json = workflowInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const body = workflowInputSchema.parse(data);
+	const response = await api.mergeWorkflows(
+		createConfig(auth),
+		{ ...params, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowDiff {
@@ -366,18 +345,15 @@ export namespace GetWorkflowDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getWorkflowDiff(
+export async function getWorkflowDiff(
 	params: GetWorkflowDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetWorkflowDiff.Response;
 }
 
 export namespace GetWorkflowVersionDiff {
@@ -395,18 +371,15 @@ export namespace GetWorkflowVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getWorkflowVersionDiff(
+export async function getWorkflowVersionDiff(
 	params: GetWorkflowVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/versions/${params.versionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowVersionDiff(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetWorkflowVersionDiff.Response;
 }
 
 export namespace GetWorkflowSources {
@@ -417,13 +390,12 @@ export namespace GetWorkflowSources {
 	export type Response = Array<Source>;
 }
 
-export function getWorkflowSources(
+export async function getWorkflowSources(
 	params: GetWorkflowSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowSources.Response> {
-	const url = createUrl({ pathname: `/api/workflows/${params.persistentId}/sources` });
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getWorkflowSources(createConfig(auth), params, requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }

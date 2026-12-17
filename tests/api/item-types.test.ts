@@ -9,6 +9,8 @@ import * as dataset from "@/data/sshoc/api/dataset";
 import * as publication from "@/data/sshoc/api/publication";
 import * as tool from "@/data/sshoc/api/tool-or-service";
 import * as trainingMaterial from "@/data/sshoc/api/training-material";
+import * as workflow from "@/data/sshoc/api/workflow";
+import * as step from "@/data/sshoc/api/workflow-step";
 
 const fetch = vi.fn(async (_request: Request) => Response.json({}));
 
@@ -59,6 +61,14 @@ describe.each([
 		commit: trainingMaterial.commitDraftTrainingMaterial,
 		revert: trainingMaterial.revertTrainingMaterialToVersion,
 	},
+	{
+		pathname: "/api/workflows",
+		update: workflow.updateWorkflow,
+		getHistory: workflow.getWorkflowHistory,
+		merge: workflow.mergeWorkflows,
+		commit: workflow.commitDraftWorkflow,
+		revert: workflow.revertWorkflowToVersion,
+	},
 ])("$pathname requests", ({ pathname, update, getHistory, merge, commit, revert }) => {
 	it("updates drafts", async () => {
 		await update({ persistentId: "a", draft: true }, body);
@@ -94,6 +104,40 @@ describe.each([
 			["POST", `${pathname}/a/commit`],
 			["PUT", `${pathname}/a/versions/1/revert`],
 		]);
+	});
+});
+
+/** Workflow and step ids have different param names in the api client. */
+describe("workflow step requests", () => {
+	const ids = { persistentId: "workflow", stepPersistentId: "step" };
+
+	it("updates steps of a workflow", async () => {
+		await step.updateWorkflowStep({ ...ids, draft: true }, { ...body, stepNo: 2 });
+		const { request, url } = getSentRequest();
+		expect(request.method).toBe("PUT");
+		expect(url.pathname).toBe("/api/workflows/workflow/steps/step");
+		expect(url.search).toBe("?draft=true");
+		expect(await request.json()).toEqual({ ...body, stepNo: 2 });
+	});
+
+	it("creates steps, and substeps", async () => {
+		await step.createWorkflowStep({ persistentId: "workflow", draft: true }, body);
+		await step.createWorkflowSubStep({ ...ids, draft: true }, body);
+		const sent = fetch.mock.calls.map(([request]) => {
+			const { pathname, search } = new URL(request.url);
+			return [request.method, pathname + search];
+		});
+		expect(sent).toEqual([
+			["POST", "/api/workflows/workflow/steps?draft=true"],
+			["POST", "/api/workflows/workflow/steps/step/steps?draft=true"],
+		]);
+	});
+
+	it("compares a version of a step", async () => {
+		await step.getWorkflowStepVersionDiff({ ...ids, stepVersionId: 1, with: "other" });
+		const { url } = getSentRequest();
+		expect(url.pathname).toBe("/api/workflows/workflow/steps/step/versions/1/diff");
+		expect(url.search).toBe("?with=other");
 	});
 });
 
