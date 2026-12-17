@@ -1,10 +1,11 @@
+import * as api from "@acdh-oeaw/api-client-sshoc";
+
 import type { AuthData } from "@/data/sshoc/api/common";
 import type { ItemBase, ItemBaseInput, ItemHistoryEntry, ItemsDiff } from "@/data/sshoc/api/item";
 import type { Source } from "@/data/sshoc/api/source";
 import type { User } from "@/data/sshoc/api/user";
 import type { Workflow } from "@/data/sshoc/api/workflow";
-import type { RequestOptions } from "@/data/sshoc/lib/client";
-import { createUrl, request } from "@/data/sshoc/lib/client";
+import { createConfig } from "@/data/sshoc/lib/client";
 import type { AllowedRequestOptions } from "@/data/sshoc/lib/types";
 import { workflowStepInputSchema } from "@/data/sshoc/validation-schemas/workflow-step";
 
@@ -16,6 +17,26 @@ export interface WorkflowStep extends ItemBase {
 export interface WorkflowStepInput extends ItemBaseInput {
 	// category: 'step'
 	stepNo?: number;
+}
+
+interface StepPathParams {
+	persistentId: Workflow["persistentId"];
+	stepPersistentId: WorkflowStep["persistentId"];
+}
+
+/** We use `persistentId` for the workflow, the api client uses it for the step. */
+function toStepParams<T extends StepPathParams>(params: T) {
+	const { persistentId: workflowPersistentId, stepPersistentId: persistentId, ...rest } = params;
+
+	return { ...rest, workflowPersistentId, persistentId };
+}
+
+function toStepVersionParams<T extends StepPathParams & { stepVersionId: WorkflowStep["id"] }>(
+	params: T,
+) {
+	const { stepVersionId: versionId, ...rest } = toStepParams(params);
+
+	return { ...rest, versionId };
 }
 
 export namespace GetWorkflowStep {
@@ -33,18 +54,14 @@ export namespace GetWorkflowStep {
 	export type Response = WorkflowStep;
 }
 
-export function getWorkflowStep(
+export async function getWorkflowStep(
 	params: GetWorkflowStep.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStep(createConfig(auth), toStepParams(params), requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowStepVersion {
@@ -57,17 +74,18 @@ export namespace GetWorkflowStepVersion {
 	export type Response = WorkflowStep;
 }
 
-export function getWorkflowStepVersion(
+export async function getWorkflowStepVersion(
 	params: GetWorkflowStepVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/versions/${params.stepVersionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepVersion(
+		createConfig(auth),
+		toStepVersionParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowStepHistory {
@@ -85,17 +103,18 @@ export namespace GetWorkflowStepHistory {
 	export type Response = Array<ItemHistoryEntry>;
 }
 
-export function getWorkflowStepHistory(
+export async function getWorkflowStepHistory(
 	params: GetWorkflowStepHistory.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepHistory.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/history`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepHistory(
+		createConfig(auth),
+		toStepParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowStepInformationContributors {
@@ -107,17 +126,18 @@ export namespace GetWorkflowStepInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getWorkflowStepInformationContributors(
+export async function getWorkflowStepInformationContributors(
 	params: GetWorkflowStepInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepInformationContributors(
+		createConfig(auth),
+		toStepParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowStepVersionInformationContributors {
@@ -130,17 +150,18 @@ export namespace GetWorkflowStepVersionInformationContributors {
 	export type Response = Array<User>;
 }
 
-export function getWorkflowStepVersionInformationContributors(
+export async function getWorkflowStepVersionInformationContributors(
 	params: GetWorkflowStepVersionInformationContributors.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepVersionInformationContributors.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/versions/${params.stepVersionId}/information-contributors`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepVersionInformationContributors(
+		createConfig(auth),
+		toStepVersionParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateWorkflowStep {
@@ -156,20 +177,21 @@ export namespace CreateWorkflowStep {
 	export type Response = WorkflowStep;
 }
 
-export function createWorkflowStep(
+export async function createWorkflowStep(
 	params: CreateWorkflowStep.Params,
 	data: CreateWorkflowStep.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateWorkflowStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps`,
-		searchParams: params,
-	});
-	const json = workflowStepInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const { persistentId: workflowPersistentId, ...rest } = params;
+	const body = workflowStepInputSchema.parse(data);
+	const response = await api.createStep(
+		createConfig(auth),
+		{ ...rest, workflowPersistentId, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace CreateWorkflowSubStep {
@@ -186,20 +208,21 @@ export namespace CreateWorkflowSubStep {
 	export type Response = WorkflowStep;
 }
 
-export function createWorkflowSubStep(
+export async function createWorkflowSubStep(
 	params: CreateWorkflowSubStep.Params,
 	data: CreateWorkflowSubStep.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<CreateWorkflowSubStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/steps`,
-		searchParams: params,
-	});
-	const json = workflowStepInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const { persistentId: workflowPersistentId, ...rest } = params;
+	const body = workflowStepInputSchema.parse(data);
+	const response = await api.createSubstep(
+		createConfig(auth),
+		{ ...rest, workflowPersistentId, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace UpdateWorkflowStep {
@@ -218,20 +241,20 @@ export namespace UpdateWorkflowStep {
 	export type Response = WorkflowStep;
 }
 
-export function updateWorkflowStep(
+export async function updateWorkflowStep(
 	params: UpdateWorkflowStep.Params,
 	data: UpdateWorkflowStep.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<UpdateWorkflowStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}`,
-		searchParams: params,
-	});
-	const json = workflowStepInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "put", json };
+	const body = workflowStepInputSchema.parse(data);
+	const response = await api.updateStep(
+		createConfig(auth),
+		{ ...toStepParams(params), body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace DeleteWorkflowStep {
@@ -247,18 +270,12 @@ export namespace DeleteWorkflowStep {
 	export type Response = void;
 }
 
-export function deleteWorkflowStep(
+export async function deleteWorkflowStep(
 	params: DeleteWorkflowStep.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteWorkflowStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteStep(createConfig(auth), toStepParams(params), requestOptions);
 }
 
 export namespace DeleteWorkflowStepVersion {
@@ -271,17 +288,12 @@ export namespace DeleteWorkflowStepVersion {
 	export type Response = void;
 }
 
-export function deleteWorkflowStepVersion(
+export async function deleteWorkflowStepVersion(
 	params: DeleteWorkflowStepVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<DeleteWorkflowStepVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/versions/${params.stepVersionId}`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "delete", responseType: "void" };
-
-	return request(url, options, auth);
+	await api.deleteStepVersion(createConfig(auth), toStepVersionParams(params), requestOptions);
 }
 
 export namespace RevertWorkflowStepToVersion {
@@ -294,17 +306,18 @@ export namespace RevertWorkflowStepToVersion {
 	export type Response = WorkflowStep;
 }
 
-export function revertWorkflowStepToVersion(
+export async function revertWorkflowStepToVersion(
 	params: RevertWorkflowStepToVersion.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<RevertWorkflowStepToVersion.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/versions/${params.stepVersionId}/revert`,
-	});
-	const options: RequestOptions = { ...requestOptions, method: "put" };
+	const response = await api.revertStepVersion(
+		createConfig(auth),
+		toStepVersionParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export const approveWorkflowStepVersion = revertWorkflowStepToVersion;
@@ -321,18 +334,14 @@ export namespace GetMergedWorkflowStep {
 	export type Response = WorkflowStep;
 }
 
-export function getMergedWorkflowStep(
+export async function getMergedWorkflowStep(
 	params: GetMergedWorkflowStep.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetMergedWorkflowStep.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/merge`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepMerge(createConfig(auth), toStepParams(params), requestOptions);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace MergeWorkflowSteps {
@@ -347,20 +356,21 @@ export namespace MergeWorkflowSteps {
 	export type Response = WorkflowStep;
 }
 
-export function mergeWorkflowSteps(
+export async function mergeWorkflowSteps(
 	params: MergeWorkflowSteps.Params,
 	data: MergeWorkflowSteps.Body,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<MergeWorkflowSteps.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/merge`,
-		searchParams: params,
-	});
-	const json = workflowStepInputSchema.parse(data);
-	const options: RequestOptions = { ...requestOptions, method: "post", json };
+	const { persistentId: workflowPersistentId, ...rest } = params;
+	const body = workflowStepInputSchema.parse(data);
+	const response = await api.mergeSteps(
+		createConfig(auth),
+		{ ...rest, workflowPersistentId, body },
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }
 
 export namespace GetWorkflowStepDiff {
@@ -378,18 +388,15 @@ export namespace GetWorkflowStepDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getWorkflowStepDiff(
+export async function getWorkflowStepDiff(
 	params: GetWorkflowStepDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepDiff(createConfig(auth), toStepParams(params), requestOptions);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetWorkflowStepDiff.Response;
 }
 
 export namespace GetWorkflowStepVersionDiff {
@@ -408,18 +415,19 @@ export namespace GetWorkflowStepVersionDiff {
 	export type Response = ItemsDiff;
 }
 
-export function getWorkflowStepVersionDiff(
+export async function getWorkflowStepVersionDiff(
 	params: GetWorkflowStepVersionDiff.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepVersionDiff.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/versions/${params.stepVersionId}/diff`,
-		searchParams: params,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepVersionDiff(
+		createConfig(auth),
+		toStepVersionParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	/** Unchanged fields are omitted, and never `null`. */
+	return response.data as GetWorkflowStepVersionDiff.Response;
 }
 
 export namespace GetWorkflowStepSources {
@@ -431,15 +439,16 @@ export namespace GetWorkflowStepSources {
 	export type Response = Array<Source>;
 }
 
-export function getWorkflowStepSources(
+export async function getWorkflowStepSources(
 	params: GetWorkflowStepSources.Params,
 	auth?: AuthData,
 	requestOptions?: AllowedRequestOptions,
 ): Promise<GetWorkflowStepSources.Response> {
-	const url = createUrl({
-		pathname: `/api/workflows/${params.persistentId}/steps/${params.stepPersistentId}/sources`,
-	});
-	const options: RequestOptions = { ...requestOptions };
+	const response = await api.getStepSources(
+		createConfig(auth),
+		toStepParams(params),
+		requestOptions,
+	);
 
-	return request(url, options, auth);
+	return response.data;
 }

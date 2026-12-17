@@ -1,8 +1,8 @@
 import { getSource } from "@acdh-oeaw/api-client-sshoc";
+import { createUrl, request } from "@stefanprobst/request";
 import { describe, expect, it, vi } from "vitest";
 
 import { baseUrl } from "@/config/sshoc.config";
-import { createUrl, request } from "@/data/sshoc/lib/client";
 import { getApiErrorMessage } from "@/data/sshoc/utils/get-api-error-message";
 import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { createQueryClient } from "@/lib/core/query/create-query-client";
@@ -16,10 +16,10 @@ function getRejection(promise: Promise<unknown>): Promise<unknown> {
 	);
 }
 
-/** Errors are thrown by different `HttpError` classes while migrating to the api client. */
+/** `@stefanprobst/request` is still used for the contact form, and has its own `HttpError` class. */
 const clients = {
-	"handwritten client": (fetch: typeof globalThis.fetch) =>
-		getRejection(request(createUrl({ pathname: "/api/sources/1" }), { fetch })),
+	"@stefanprobst/request": (fetch: typeof globalThis.fetch) =>
+		getRejection(request(createUrl({ baseUrl, pathname: "/api/sources/1" }), { fetch })),
 	"api client": (fetch: typeof globalThis.fetch) =>
 		getRejection(getSource({ baseUrl, fetch }, { id: 1 })),
 };

@@ -1,8 +1,8 @@
+import type { RequestOptions } from "@stefanprobst/request";
 import { request } from "@stefanprobst/request";
 import type { UseMutationOptions } from "react-query";
 import { useMutation } from "react-query";
 
-import type { RequestOptions } from "@/data/sshoc/lib/client";
 import { createSiteUrl } from "@/lib/utils";
 
 export interface ContactFormData {
