@@ -37,7 +37,14 @@ export async function submitContactForm(
 export function useSubmitContactForm(
 	options?: UseMutationOptions<SubmitContactForm.Response, Error, SubmitContactForm.Variables>,
 ) {
-	return useMutation(({ data }: SubmitContactForm.Variables) => {
-		return submitContactForm(data);
-	}, options);
+	return useMutation(
+		({ data }: SubmitContactForm.Variables) => {
+			return submitContactForm(data);
+		},
+		{
+			// Submit failures belong to the form, so the message survives and the user can retry.
+			useErrorBoundary: false,
+			...options,
+		},
+	);
 }
