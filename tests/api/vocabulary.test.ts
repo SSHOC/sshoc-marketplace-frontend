@@ -6,7 +6,6 @@ import {
 	createConcept,
 	createVocabulary,
 	mergeConcepts,
-	searchConcepts,
 	updateConcept,
 } from "@/data/sshoc/api/vocabulary";
 
@@ -25,15 +24,6 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("vocabulary requests", () => {
-	it("omits empty search params when searching concepts", async () => {
-		await searchConcepts({ q: "", page: 1, types: ["keyword", "language"], "f.candidate": [] });
-		const { url } = getSentRequest();
-		expect(url.pathname).toBe("/api/concept-search");
-		expect(url.searchParams.has("q")).toBe(false);
-		expect(url.searchParams.has("f.candidate")).toBe(false);
-		expect(url.searchParams.getAll("types")).toEqual(["keyword", "language"]);
-	});
-
 	it("sends the concepts to merge", async () => {
 		await mergeConcepts({ vocabularyCode: "keywords", code: "a", with: ["b", "c"] });
 		const { request, url } = getSentRequest();

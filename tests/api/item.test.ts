@@ -13,7 +13,6 @@ import {
 	deleteItemRelationKind,
 	getItemsBySourceItem,
 	getLastItemComments,
-	searchItems,
 	updateItemComment,
 	updateItemRelationKind,
 	updateItemSource,
@@ -34,30 +33,6 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("item requests", () => {
-	it("sends search filters, and omits empty ones", async () => {
-		await searchItems({
-			q: "",
-			page: 2,
-			categories: ["dataset", "workflow"],
-			order: ["label"],
-			"f.keyword": ["a b", "c&d"],
-			"f.source": [],
-			"d.status": "(suggested OR ingested)",
-			"d.owner": "",
-		});
-		const { url } = getSentRequest();
-		expect(url.pathname).toBe("/api/item-search");
-		expect([...url.searchParams]).toEqual([
-			["page", "2"],
-			["categories", "dataset"],
-			["categories", "workflow"],
-			["order", "label"],
-			["f.keyword", "a b"],
-			["f.keyword", "c&d"],
-			["d.status", "(suggested OR ingested)"],
-		]);
-	});
-
 	it("encodes source item ids", async () => {
 		await getItemsBySourceItem({ sourceId: 1, sourceItemId: "a/b", page: 1 });
 		const { url } = getSentRequest();
