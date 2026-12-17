@@ -7,6 +7,7 @@ import { type ReactNode, useMemo } from "react";
 
 import type { SubmitContactForm } from "@/components/contact/useSubmitContactForm";
 import { useSubmitContactForm } from "@/components/contact/useSubmitContactForm";
+import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { Form, FORM_ERROR } from "@/lib/core/form/Form";
 import { FormButton } from "@/lib/core/form/FormButton";
 import { FormHiddenField } from "@/lib/core/form/FormHiddenField";
@@ -72,7 +73,9 @@ export function ContactForm(): ReactNode {
 					done?.();
 				},
 				onError(error) {
-					done?.({ [FORM_ERROR]: String(error) });
+					done?.({
+						[FORM_ERROR]: getErrorMessage(error) ?? t("common.contact.form-submission-error"),
+					});
 				},
 			},
 		);

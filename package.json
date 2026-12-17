@@ -30,7 +30,7 @@
 	"dependencies": {
 		"@acdh-oeaw/api-client-sshoc": "^0.6.0",
 		"@acdh-oeaw/keystatic-lib": "^0.8.2",
-		"@acdh-oeaw/lib": "^0.3.7",
+		"@acdh-oeaw/lib": "^1.0.7",
 		"@acdh-oeaw/mdx-lib": "^0.2.0",
 		"@acdh-oeaw/style-variants": "^0.1.0",
 		"@acdh-oeaw/validate-env": "^0.4.0",
@@ -43,7 +43,6 @@
 		"@react-aria/visually-hidden": "^3.9.1",
 		"@sindresorhus/slugify": "^4.0.1",
 		"@stefanprobst/next-error-boundary": "^3.0.2",
-		"@stefanprobst/request": "^0.2.1",
 		"change-case": "^5.4.4",
 		"clsx": "^2.1.1",
 		"date-fns": "^4.4.0",

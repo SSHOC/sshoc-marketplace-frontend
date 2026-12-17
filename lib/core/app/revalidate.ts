@@ -1,5 +1,4 @@
-import type { RequestOptions } from "@stefanprobst/request";
-import { createUrl, request } from "@stefanprobst/request";
+import { createUrl, request } from "@acdh-oeaw/lib";
 
 import { baseUrl } from "@/config/site.config";
 
@@ -15,7 +14,12 @@ export namespace Revalidate {
 
 export async function revalidate(data: Revalidate.Body): Promise<Revalidate.Response> {
 	const url = createUrl({ pathname: "/api/revalidate", baseUrl });
-	const options: RequestOptions = { method: "put", json: data };
 
-	return request(url, options);
+	const { error } = await request(url, {
+		method: "put",
+		body: { ...data },
+		responseType: "void",
+		timeout: false,
+	});
+	if (error != null) throw error;
 }
