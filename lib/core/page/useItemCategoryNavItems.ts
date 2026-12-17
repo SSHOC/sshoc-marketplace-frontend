@@ -1,4 +1,4 @@
-import { createUrlSearchParams } from "@stefanprobst/request";
+import { createUrlSearchParams } from "@acdh-oeaw/lib";
 import { useTranslations } from "next-intl";
 
 import type { ItemCategory } from "@/data/sshoc/api/item";

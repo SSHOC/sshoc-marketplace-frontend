@@ -1,6 +1,5 @@
 import type { Config } from "@acdh-oeaw/api-client-sshoc";
-import type { UrlInit } from "@stefanprobst/request";
-import { createUrl as _createUrl } from "@stefanprobst/request";
+import { createUrl as _createUrl, createUrlSearchParams } from "@acdh-oeaw/lib";
 
 import { baseUrl } from "@/config/sshoc.config";
 import type { AuthData } from "@/data/sshoc/api/common";
@@ -8,14 +7,16 @@ import type { AuthData } from "@/data/sshoc/api/common";
 type QueryValue = string | number | boolean | null | undefined;
 type QueryParams<T> = { [K in keyof T]: QueryValue | Array<QueryValue> };
 
-export const createUrl = <T extends QueryParams<T>>(
-	init: Omit<UrlInit, "baseUrl" | "searchParams"> & { searchParams?: T },
-): URL => {
+export const createUrl = <T extends QueryParams<T>>(init: {
+	pathname?: string;
+	hash?: string;
+	searchParams?: T;
+}): URL => {
 	const searchParams: Record<string, QueryValue | Array<QueryValue>> = {};
 	for (const key in init.searchParams) {
 		searchParams[key] = init.searchParams[key];
 	}
-	return _createUrl({ ...init, baseUrl, searchParams });
+	return _createUrl({ ...init, baseUrl, searchParams: createUrlSearchParams(searchParams) });
 };
 
 /** Creates the config for requests sent with `@acdh-oeaw/api-client-sshoc`. */

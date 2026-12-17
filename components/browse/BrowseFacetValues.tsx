@@ -1,7 +1,7 @@
 import css from "@/components/browse/BrowseFacetValues.module.css";
 
+import { createUrlSearchParams } from "@acdh-oeaw/lib";
 import { VisuallyHidden } from "@react-aria/visually-hidden";
-import { createUrlSearchParams } from "@stefanprobst/request";
 import { useTranslations } from "next-intl";
 import { type ReactNode, useMemo } from "react";
 import { useCollator } from "react-aria";

@@ -1,5 +1,4 @@
-import type { RequestOptions } from "@stefanprobst/request";
-import { request } from "@stefanprobst/request";
+import { request } from "@acdh-oeaw/lib";
 import type { UseMutationOptions } from "react-query";
 import { useMutation } from "react-query";
 
@@ -19,14 +18,20 @@ export namespace SubmitContactForm {
 	export type Response = void;
 }
 
-export function submitContactForm(
+export async function submitContactForm(
 	data: SubmitContactForm.Body,
 	requestOptions?: { signal?: AbortSignal | null | undefined },
 ): Promise<SubmitContactForm.Response> {
 	const url = createSiteUrl({ pathname: "/api/contact" });
-	const options: RequestOptions = { ...requestOptions, method: "post", json: data };
 
-	return request(url, options);
+	const { error } = await request(url, {
+		...requestOptions,
+		method: "post",
+		body: { ...data },
+		responseType: "void",
+		timeout: false,
+	});
+	if (error != null) throw error;
 }
 
 export function useSubmitContactForm(

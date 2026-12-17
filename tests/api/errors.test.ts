@@ -1,5 +1,5 @@
 import { getSource } from "@acdh-oeaw/api-client-sshoc";
-import { createUrl, request } from "@stefanprobst/request";
+import { createUrl, request } from "@acdh-oeaw/lib";
 import { describe, expect, it, vi } from "vitest";
 
 import { baseUrl } from "@/config/sshoc.config";
@@ -16,10 +16,13 @@ function getRejection(promise: Promise<unknown>): Promise<unknown> {
 	);
 }
 
-/** `@stefanprobst/request` is still used for the contact form, and has its own `HttpError` class. */
+/** The contact form uses `request` from `@acdh-oeaw/lib` directly, which returns errors instead of throwing. */
 const clients = {
-	"@stefanprobst/request": (fetch: typeof globalThis.fetch) =>
-		getRejection(request(createUrl({ baseUrl, pathname: "/api/sources/1" }), { fetch })),
+	"@acdh-oeaw/lib": async (fetch: typeof globalThis.fetch) => {
+		const url = createUrl({ baseUrl, pathname: "/api/sources/1" });
+		const { error } = await request(url, { fetch, responseType: "void" });
+		return error;
+	},
 	"api client": (fetch: typeof globalThis.fetch) =>
 		getRejection(getSource({ baseUrl, fetch }, { id: 1 })),
 };

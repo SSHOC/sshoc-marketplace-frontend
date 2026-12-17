@@ -1,5 +1,5 @@
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
-import { createUrlSearchParams } from "@stefanprobst/request";
+import { createUrlSearchParams } from "@acdh-oeaw/lib";
 import type {
 	GetStaticPathsContext,
 	GetStaticPathsResult,

@@ -70,8 +70,10 @@ export function ApiEndpoint(props: Readonly<ApiEndpointProps>): ReactNode {
 
 	const result = useQuery(
 		["api-documentation", url],
-		() => {
-			return request(url, { responseType: "json" });
+		async () => {
+			const { value, error } = await request(url, { responseType: "json" });
+			if (error != null) throw error;
+			return value.data;
 		},
 		{ enabled: false, keepPreviousData: true },
 	);
