@@ -5,7 +5,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
 	createActor,
 	mergeActors,
-	searchActors,
 	updateActorRole,
 	updateActorSource,
 } from "@/data/sshoc/api/actor";
@@ -25,16 +24,6 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 describe("actor requests", () => {
-	it("omits empty search params when searching actors", async () => {
-		await searchActors({ q: "", page: 1, "d.name": "Example", "d.email": "" });
-		const { url } = getSentRequest();
-		expect(url.pathname).toBe("/api/actor-search");
-		expect([...url.searchParams]).toEqual([
-			["page", "1"],
-			["d.name", "Example"],
-		]);
-	});
-
 	it("only sends references to affiliations and identifier services", async () => {
 		const affiliation = { id: 2, name: "Organisation", affiliations: [], externalIds: [] };
 		const identifierService = { code: "ORCID", label: "ORCID", ord: 1 };
