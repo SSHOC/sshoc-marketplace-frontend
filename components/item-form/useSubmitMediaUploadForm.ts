@@ -37,7 +37,7 @@ export function useSubmitMediaUploadForm(
 	 * The API responds with server errors when it cannot resolve the url. Only show an error toast,
 	 * because the error boundary would discard the item form.
 	 */
-	const importMedia = useImportMedia(undefined, { meta, useErrorBoundary: false });
+	const importMedia = useImportMedia(undefined, { meta, throwOnError: false });
 
 	function onSubmit(values: MediaUploadFormValues) {
 		args.onClose();

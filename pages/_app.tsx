@@ -4,10 +4,10 @@ import "@/styles/index.css";
 
 import { isNonEmptyString } from "@acdh-oeaw/lib";
 import { ErrorBoundary, useError } from "@stefanprobst/next-error-boundary";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { NextWebVitalsMetric } from "next/app";
 import Head from "next/head";
 import { Fragment, type ReactNode } from "react";
-import { ReactQueryDevtools } from "react-query/devtools";
 
 import { defaultLocale } from "@/config/i18n.config";
 import { googleSiteId } from "@/config/site.config";

@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -21,6 +27,7 @@ import {
 	updateUserStatus,
 } from "@/data/sshoc/api/user";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const user = "user";
@@ -53,61 +60,60 @@ export const keys = {
 export function useUsers<TData = GetUsers.Response>(
 	params: GetUsers.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetUsers.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetUsers.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getUsers(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useUsersInfinite<TData = GetUsers.Response>(
+export function useUsersInfinite<TData = InfiniteData<GetUsers.Response>>(
 	params: GetUsers.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetUsers.Response,
 		Error,
 		TData,
-		GetUsers.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getUsers({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useUser<TData = GetUser.Response>(
 	params: GetUser.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetUser.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetUser.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getUser(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export namespace UseCreateUser {
@@ -122,18 +128,16 @@ export function useCreateUser(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: UseCreateUser.Variables) => {
+	return useMutation({
+		mutationFn: ({ data }: UseCreateUser.Variables) => {
 			return createUser(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateUserDisplayName {
@@ -153,19 +157,17 @@ export function useUpdateUserDisplayName(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseUpdateUserDisplayName.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseUpdateUserDisplayName.Variables) => {
 			return updateUserDisplayName({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateUserPassword {
@@ -179,19 +181,17 @@ export function useUpdateUserPassword(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseUpdateUserPassword.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseUpdateUserPassword.Variables) => {
 			return updateUserPassword({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateUserRole {
@@ -205,19 +205,17 @@ export function useUpdateUserRole(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ ...parameters }: UseUpdateUserRole.Variables) => {
+	return useMutation({
+		mutationFn: ({ ...parameters }: UseUpdateUserRole.Variables) => {
 			return updateUserRole({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateUserStatus {
@@ -231,17 +229,15 @@ export function useUpdateUserStatus(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		async ({ ...parameters }: UseUpdateUserStatus.Variables) => {
+	return useMutation({
+		mutationFn: async ({ ...parameters }: UseUpdateUserStatus.Variables) => {
 			return updateUserStatus({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }

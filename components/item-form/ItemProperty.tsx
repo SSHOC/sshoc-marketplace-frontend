@@ -1,7 +1,7 @@
+import type { UseQueryResult } from "@tanstack/react-query";
 import type { Key, ReactNode } from "react";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { useForm } from "react-final-form";
-import type { UseQueryResult } from "react-query";
 
 import { ConceptComboBox } from "@/components/item-form/ConceptComboBox";
 import { PropertyTypeSelect } from "@/components/item-form/PropertyTypeSelect";

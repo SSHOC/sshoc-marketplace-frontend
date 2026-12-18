@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -44,6 +50,7 @@ import { keys as itemKeys } from "@/data/sshoc/hooks/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 // TODO: This needs some hierarchy, to be able to effectively use React Query's
 // query invalidation with partial query key matching.
@@ -124,67 +131,66 @@ export const keys = {
 export function useWorkflows<TData = GetWorkflows.Response>(
 	params: GetWorkflows.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetWorkflows.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetWorkflows.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflows(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useWorkflowsInfinite<TData = GetWorkflows.Response>(
+export function useWorkflowsInfinite<TData = InfiniteData<GetWorkflows.Response>>(
 	params: GetWorkflows.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetWorkflows.Response,
 		Error,
 		TData,
-		GetWorkflows.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getWorkflows({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useWorkflow<TData = GetWorkflow.Response>(
 	params: GetWorkflow.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetWorkflow.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetWorkflow.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflow(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowVersion<TData = GetWorkflowVersion.Response>(
 	params: GetWorkflowVersion.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowVersion.Response,
 		Error,
 		TData,
@@ -192,19 +198,19 @@ export function useWorkflowVersion<TData = GetWorkflowVersion.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.version(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.version(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowVersion(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowHistory<TData = GetWorkflowHistory.Response>(
 	params: GetWorkflowHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowHistory.Response,
 		Error,
 		TData,
@@ -212,13 +218,13 @@ export function useWorkflowHistory<TData = GetWorkflowHistory.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowInformationContributors<
@@ -226,7 +232,7 @@ export function useWorkflowInformationContributors<
 >(
 	params: GetWorkflowInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowInformationContributors.Response,
 		Error,
 		TData,
@@ -234,13 +240,13 @@ export function useWorkflowInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.informationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.informationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowVersionInformationContributors<
@@ -248,7 +254,7 @@ export function useWorkflowVersionInformationContributors<
 >(
 	params: GetWorkflowVersionInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowVersionInformationContributors.Response,
 		Error,
 		TData,
@@ -256,13 +262,13 @@ export function useWorkflowVersionInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.versionInformationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.versionInformationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowVersionInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateWorkflow(
@@ -272,23 +278,21 @@ export function useCreateWorkflow(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateWorkflow.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateWorkflow.Body }) => {
 			return createWorkflow(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(workflow, ...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: workflow.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(workflow, ...args);
-			},
+		...options,
+		onSuccess(workflow, ...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: workflow.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(workflow, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdateWorkflow(
@@ -298,24 +302,24 @@ export function useUpdateWorkflow(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateWorkflow.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateWorkflow.Body }) => {
 			return updateWorkflow(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(workflow, ...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: workflow.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(workflow, ...args);
-			},
+		...options,
+		onSuccess(workflow, ...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: workflow.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(workflow, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteWorkflow(
@@ -325,24 +329,24 @@ export function useDeleteWorkflow(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteWorkflow(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteWorkflowVersion(
@@ -352,25 +356,25 @@ export function useDeleteWorkflowVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteWorkflowVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useRevertWorkflowToVersion(
@@ -380,24 +384,24 @@ export function useRevertWorkflowToVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return revertWorkflowToVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(workflow, ...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: workflow.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(workflow, ...args);
-			},
+		...options,
+		onSuccess(workflow, ...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: workflow.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(workflow, ...args);
 		},
-	);
+	});
 }
 
 export const useApproveWorkflowVersion = useRevertWorkflowToVersion;
@@ -410,31 +414,31 @@ export function useCommitDraftWorkflow(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return commitDraftWorkflow(params, session);
 		},
-		{
-			...options,
-			onSuccess(workflow, ...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: workflow.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(workflow, ...args);
-			},
+		...options,
+		onSuccess(workflow, ...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: workflow.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(workflow, ...args);
 		},
-	);
+	});
 }
 
 export function useMergedWorkflow<TData = GetMergedWorkflow.Response>(
 	params: GetMergedWorkflow.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMergedWorkflow.Response,
 		Error,
 		TData,
@@ -442,13 +446,13 @@ export function useMergedWorkflow<TData = GetMergedWorkflow.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.merged(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.merged(params, session),
+		queryFn: ({ signal }) => {
 			return getMergedWorkflow(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMergeWorkflows(
@@ -458,44 +462,42 @@ export function useMergeWorkflows(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: MergeWorkflows.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: MergeWorkflows.Body }) => {
 			return mergeWorkflows(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(workflow, ...args) {
-				const pathname = itemRoutes.ItemPage("workflow")({
-					persistentId: workflow.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(workflow, ...args);
-			},
+		...options,
+		onSuccess(workflow, ...args) {
+			const pathname = itemRoutes.ItemPage("workflow")({
+				persistentId: workflow.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(workflow, ...args);
 		},
-	);
+	});
 }
 
 export function useWorkflowDiff<TData = GetWorkflowDiff.Response>(
 	params: GetWorkflowDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetWorkflowDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
+	options?: QueryHookOptions<GetWorkflowDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diff(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diff(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowVersionDiff<TData = GetWorkflowVersionDiff.Response>(
 	params: GetWorkflowVersionDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowVersionDiff.Response,
 		Error,
 		TData,
@@ -503,19 +505,19 @@ export function useWorkflowVersionDiff<TData = GetWorkflowVersionDiff.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diffVersion(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diffVersion(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowVersionDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useWorkflowSources<TData = GetWorkflowSources.Response>(
 	params: GetWorkflowSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetWorkflowSources.Response,
 		Error,
 		TData,
@@ -523,11 +525,11 @@ export function useWorkflowSources<TData = GetWorkflowSources.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(params, session),
+		queryFn: ({ signal }) => {
 			return getWorkflowSources(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

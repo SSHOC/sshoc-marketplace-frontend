@@ -1,8 +1,8 @@
 import { I18nProvider as AriaI18nProvider } from "@react-aria/i18n";
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import { NextIntlClientProvider } from "next-intl";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { useQueryErrorResetBoundary } from "react-query";
 
 import type { PageComponent, SharedPageProps } from "@/lib/core/app/types";
 import { AuthProvider } from "@/lib/core/auth/AuthProvider";

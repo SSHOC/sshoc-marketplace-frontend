@@ -1,7 +1,7 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { NextIntlClientProvider } from "next-intl";
 import { Component, type ReactNode } from "react";
-import { QueryClient, QueryClientProvider } from "react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { useSubmitMediaUploadForm } from "@/components/item-form/useSubmitMediaUploadForm";
@@ -36,7 +36,7 @@ class ErrorBoundary extends Component<{ children: ReactNode; onError: (error: un
 
 function setup() {
 	const queryClient = new QueryClient({
-		defaultOptions: { mutations: { useErrorBoundary: true } },
+		defaultOptions: { mutations: { throwOnError: true } },
 	});
 	const onError = vi.fn();
 	const onSuccess = vi.fn();

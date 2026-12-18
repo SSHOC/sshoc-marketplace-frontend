@@ -1,5 +1,5 @@
-import type { UseMutationOptions, UseMutationResult } from "react-query";
-import { useMutation, useQueryClient } from "react-query";
+import type { UseMutationOptions, UseMutationResult } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import type { ItemFormValues } from "@/components/item-form/ItemForm";
 import type { AuthData } from "@/data/sshoc/api/common";
@@ -81,23 +81,22 @@ export function useCreateOrUpdateTrainingMaterial(
 	// would need to be initialised with initial form values.
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...params }: UseCreateOrUpdateTrainingMaterial.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...params }: UseCreateOrUpdateTrainingMaterial.Variables) => {
 			return createOrUpdateTrainingMaterial(params, data, session);
+		}, // Save failures belong to the form so edits survive and the user can retry.
+		throwOnError: false,
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = `/training-material/${trainingMaterial.persistentId}`;
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: trainingMaterial.persistentId }),
+			});
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-		{
-			// Save failures belong to the form so edits survive and the user can retry.
-			useErrorBoundary: false,
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = `/training-material/${trainingMaterial.persistentId}`;
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(itemKeys.drafts());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: trainingMaterial.persistentId }));
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
-		},
-	);
+	});
 }

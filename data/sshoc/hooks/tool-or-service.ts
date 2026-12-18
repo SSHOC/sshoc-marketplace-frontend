@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -44,6 +50,7 @@ import { keys as itemKeys } from "@/data/sshoc/hooks/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 // TODO: This needs some hierarchy, to be able to effectively use React Query's
 // query invalidation with partial query key matching.
@@ -124,97 +131,106 @@ export const keys = {
 export function useTools<TData = GetTools.Response>(
 	params: GetTools.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetTools.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetTools.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getTools(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useToolsInfinite<TData = GetTools.Response>(
+export function useToolsInfinite<TData = InfiniteData<GetTools.Response>>(
 	params: GetTools.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetTools.Response,
 		Error,
 		TData,
-		GetTools.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getTools({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useTool<TData = GetTool.Response>(
 	params: GetTool.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetTool.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetTool.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getTool(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolVersion<TData = GetToolVersion.Response>(
 	params: GetToolVersion.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetToolVersion.Response, Error, TData, ReturnType<typeof keys.version>>,
+	options?: QueryHookOptions<
+		GetToolVersion.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.version>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.version(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.version(params, session),
+		queryFn: ({ signal }) => {
 			return getToolVersion(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolHistory<TData = GetToolHistory.Response>(
 	params: GetToolHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetToolHistory.Response, Error, TData, ReturnType<typeof keys.history>>,
+	options?: QueryHookOptions<
+		GetToolHistory.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.history>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getToolHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolInformationContributors<TData = GetToolInformationContributors.Response>(
 	params: GetToolInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetToolInformationContributors.Response,
 		Error,
 		TData,
@@ -222,13 +238,13 @@ export function useToolInformationContributors<TData = GetToolInformationContrib
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.informationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.informationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getToolInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolVersionInformationContributors<
@@ -236,7 +252,7 @@ export function useToolVersionInformationContributors<
 >(
 	params: GetToolVersionInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetToolVersionInformationContributors.Response,
 		Error,
 		TData,
@@ -244,13 +260,13 @@ export function useToolVersionInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.versionInformationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.versionInformationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getToolVersionInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateTool(
@@ -260,23 +276,21 @@ export function useCreateTool(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateTool.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateTool.Body }) => {
 			return createTool(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(tool, ...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: tool.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(tool, ...args);
-			},
+		...options,
+		onSuccess(tool, ...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: tool.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(tool, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdateTool(
@@ -286,24 +300,24 @@ export function useUpdateTool(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateTool.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateTool.Body }) => {
 			return updateTool(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(tool, ...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: tool.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(tool, ...args);
-			},
+		...options,
+		onSuccess(tool, ...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: tool.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(tool, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteTool(
@@ -313,24 +327,24 @@ export function useDeleteTool(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteTool(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteToolVersion(
@@ -340,25 +354,25 @@ export function useDeleteToolVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteToolVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useRevertToolToVersion(
@@ -368,24 +382,24 @@ export function useRevertToolToVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return revertToolToVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(tool, ...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: tool.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(tool, ...args);
-			},
+		...options,
+		onSuccess(tool, ...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: tool.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(tool, ...args);
 		},
-	);
+	});
 }
 
 export const useApproveToolVersion = useRevertToolToVersion;
@@ -398,40 +412,40 @@ export function useCommitDraftTool(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return commitDraftTool(params, session);
 		},
-		{
-			...options,
-			onSuccess(tool, ...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: tool.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(tool, ...args);
-			},
+		...options,
+		onSuccess(tool, ...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: tool.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(tool, ...args);
 		},
-	);
+	});
 }
 
 export function useMergedTool<TData = GetMergedTool.Response>(
 	params: GetMergedTool.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetMergedTool.Response, Error, TData, ReturnType<typeof keys.merged>>,
+	options?: QueryHookOptions<GetMergedTool.Response, Error, TData, ReturnType<typeof keys.merged>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.merged(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.merged(params, session),
+		queryFn: ({ signal }) => {
 			return getMergedTool(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMergeTools(
@@ -441,44 +455,42 @@ export function useMergeTools(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: MergeTools.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: MergeTools.Body }) => {
 			return mergeTools(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(tool, ...args) {
-				const pathname = itemRoutes.ItemPage("tool-or-service")({
-					persistentId: tool.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(tool, ...args);
-			},
+		...options,
+		onSuccess(tool, ...args) {
+			const pathname = itemRoutes.ItemPage("tool-or-service")({
+				persistentId: tool.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(tool, ...args);
 		},
-	);
+	});
 }
 
 export function useToolDiff<TData = GetToolDiff.Response>(
 	params: GetToolDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetToolDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
+	options?: QueryHookOptions<GetToolDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diff(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diff(params, session),
+		queryFn: ({ signal }) => {
 			return getToolDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolVersionDiff<TData = GetToolVersionDiff.Response>(
 	params: GetToolVersionDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetToolVersionDiff.Response,
 		Error,
 		TData,
@@ -486,26 +498,31 @@ export function useToolVersionDiff<TData = GetToolVersionDiff.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diffVersion(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diffVersion(params, session),
+		queryFn: ({ signal }) => {
 			return getToolVersionDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useToolSources<TData = GetToolSources.Response>(
 	params: GetToolSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetToolSources.Response, Error, TData, ReturnType<typeof keys.sources>>,
+	options?: QueryHookOptions<
+		GetToolSources.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.sources>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(params, session),
+		queryFn: ({ signal }) => {
 			return getToolSources(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

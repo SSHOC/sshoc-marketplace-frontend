@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -55,6 +61,7 @@ import {
 	updateItemSource,
 } from "@/data/sshoc/api/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const items = "items";
@@ -154,52 +161,51 @@ export const keys = {
 export function useItemSearch<TData = ItemSearch.Response>(
 	params: ItemSearch.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<ItemSearch.Response, Error, TData, ReturnType<typeof keys.search>>,
+	options?: QueryHookOptions<ItemSearch.Response, Error, TData, ReturnType<typeof keys.search>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.search(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.search(params, session),
+		queryFn: ({ signal }) => {
 			return searchItems(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useItemSearchInfinite<TData = ItemSearch.Response>(
+export function useItemSearchInfinite<TData = InfiniteData<ItemSearch.Response>>(
 	params: ItemSearch.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		ItemSearch.Response,
 		Error,
 		TData,
-		ItemSearch.Response,
 		ReturnType<typeof keys.searchInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.searchInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.searchInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return searchItems({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useItemAutocomplete<TData = ItemAutocomplete.Response>(
 	params: ItemAutocomplete.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		ItemAutocomplete.Response,
 		Error,
 		TData,
@@ -207,18 +213,20 @@ export function useItemAutocomplete<TData = ItemAutocomplete.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.autocomplete(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.autocomplete(params, session),
+		queryFn: ({ signal }) => {
 			return autocompleteItems(params, session, { signal });
 		},
-		{ enabled: params.q.length > 0, keepPreviousData: true, ...options },
-	);
+		enabled: params.q.length > 0,
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
 export function useItemCategories<TData = GetItemCategories.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemCategories.Response,
 		Error,
 		TData,
@@ -226,19 +234,21 @@ export function useItemCategories<TData = GetItemCategories.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.categories(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.categories(session),
+		queryFn: ({ signal }) => {
 			return getItemCategories(session, { signal });
 		},
-		{ keepPreviousData: true, staleTime: Infinity, ...options },
-	);
+		placeholderData: keepPreviousData,
+		staleTime: Infinity,
+		...options,
+	});
 }
 
 export function useItemsBySource<TData = GetItemsBySource.Response>(
 	params: GetItemsBySource.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemsBySource.Response,
 		Error,
 		TData,
@@ -246,49 +256,48 @@ export function useItemsBySource<TData = GetItemsBySource.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.bySource(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.bySource(params, session),
+		queryFn: ({ signal }) => {
 			return getItemsBySource(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useItemsBySourceInfinite<TData = GetItemsBySource.Response>(
+export function useItemsBySourceInfinite<TData = InfiniteData<GetItemsBySource.Response>>(
 	params: GetItemsBySource.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetItemsBySource.Response,
 		Error,
 		TData,
-		GetItemsBySource.Response,
 		ReturnType<typeof keys.bySourceInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.bySourceInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.bySourceInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getItemsBySource({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useItemsBySourceItem<TData = GetItemsBySourceItem.Response>(
 	params: GetItemsBySourceItem.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemsBySourceItem.Response,
 		Error,
 		TData,
@@ -296,94 +305,92 @@ export function useItemsBySourceItem<TData = GetItemsBySourceItem.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.bySourceItem(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.bySourceItem(params, session),
+		queryFn: ({ signal }) => {
 			return getItemsBySourceItem(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useItemsBySourceItemInfinite<TData = GetItemsBySourceItem.Response>(
+export function useItemsBySourceItemInfinite<TData = InfiniteData<GetItemsBySourceItem.Response>>(
 	params: GetItemsBySourceItem.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetItemsBySourceItem.Response,
 		Error,
 		TData,
-		GetItemsBySourceItem.Response,
 		ReturnType<typeof keys.bySourceItemInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.bySourceItemInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.bySourceItemInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getItemsBySourceItem({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useDraftItems<TData = GetDraftItems.Response>(
 	params: GetDraftItems.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetDraftItems.Response, Error, TData, ReturnType<typeof keys.drafts>>,
+	options?: QueryHookOptions<GetDraftItems.Response, Error, TData, ReturnType<typeof keys.drafts>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.drafts(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.drafts(params, session),
+		queryFn: ({ signal }) => {
 			return getDraftItems(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useDraftItemsInfinite<TData = GetDraftItems.Response>(
+export function useDraftItemsInfinite<TData = InfiniteData<GetDraftItems.Response>>(
 	params: GetDraftItems.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetDraftItems.Response,
 		Error,
 		TData,
-		GetDraftItems.Response,
 		ReturnType<typeof keys.draftsInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.draftsInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.draftsInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getDraftItems({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useItemRelations<TData = GetItemRelations.Response>(
 	params: GetItemRelations.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemRelations.Response,
 		Error,
 		TData,
@@ -391,43 +398,42 @@ export function useItemRelations<TData = GetItemRelations.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.relations(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.relations(params, session),
+		queryFn: ({ signal }) => {
 			return getItemRelations(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useItemRelationsInfinite<TData = GetItemRelations.Response>(
+export function useItemRelationsInfinite<TData = InfiniteData<GetItemRelations.Response>>(
 	params: GetItemRelations.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetItemRelations.Response,
 		Error,
 		TData,
-		GetItemRelations.Response,
 		ReturnType<typeof keys.relationsInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.relationsInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.relationsInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getItemRelations({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useCreateItemRelation(
@@ -441,21 +447,19 @@ export function useCreateItemRelation(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateItemRelation.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateItemRelation.Body }) => {
 			return createItemRelation(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(relation, ...args) {
-				queryClient.invalidateQueries(keys.relations());
-				// TODO:
-				// queryClient.invalidateQueries(keysByItemCategory[relation.object.category].detail({ persistentId: relation.object.persistentId}))
-				// queryClient.invalidateQueries(keysByItemCategory[relation.subject.category].detail({ persistentId: relation.subject.persistentId}))
-				options?.onSuccess?.(relation, ...args);
-			},
+		...options,
+		onSuccess(relation, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.relations() });
+			// TODO:
+			// queryClient.invalidateQueries(keysByItemCategory[relation.object.category].detail({ persistentId: relation.object.persistentId}))
+			// queryClient.invalidateQueries(keysByItemCategory[relation.subject.category].detail({ persistentId: relation.subject.persistentId}))
+			options?.onSuccess?.(relation, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteItemRelation(
@@ -465,27 +469,25 @@ export function useDeleteItemRelation(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteItemRelation(params, session);
 		},
-		{
-			...options,
-			onSuccess(relation, ...args) {
-				queryClient.invalidateQueries(keys.relations());
-				// TODO:
-				// queryClient.invalidateQueries(keysByItemCategory[relation.object.category].detail({ persistentId: relation.object.persistentId}))
-				// queryClient.invalidateQueries(keysByItemCategory[relation.subject.category].detail({ persistentId: relation.subject.persistentId}))
-				options?.onSuccess?.(relation, ...args);
-			},
+		...options,
+		onSuccess(relation, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.relations() });
+			// TODO:
+			// queryClient.invalidateQueries(keysByItemCategory[relation.object.category].detail({ persistentId: relation.object.persistentId}))
+			// queryClient.invalidateQueries(keysByItemCategory[relation.subject.category].detail({ persistentId: relation.subject.persistentId}))
+			options?.onSuccess?.(relation, ...args);
 		},
-	);
+	});
 }
 
 export function useItemRelationKind<TData = GetItemRelationKind.Response>(
 	params: GetItemRelationKind.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemRelationKind.Response,
 		Error,
 		TData,
@@ -493,13 +495,13 @@ export function useItemRelationKind<TData = GetItemRelationKind.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.relationKind(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.relationKind(params, session),
+		queryFn: ({ signal }) => {
 			return getItemRelationKind(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateItemRelationKind(
@@ -512,18 +514,16 @@ export function useCreateItemRelationKind(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateItemRelationKind.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateItemRelationKind.Body }) => {
 			return createItemRelationKind(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.relationKinds());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.relationKinds() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateItemRelationKind(
@@ -537,19 +537,17 @@ export function useUpdateItemRelationKind(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateItemRelationKind.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateItemRelationKind.Body }) => {
 			return updateItemRelationKind(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(kind, ...args) {
-				queryClient.invalidateQueries(keys.relationKinds());
-				queryClient.invalidateQueries(keys.relationKind({ code: kind.code }));
-				options?.onSuccess?.(kind, ...args);
-			},
+		...options,
+		onSuccess(kind, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.relationKinds() });
+			queryClient.invalidateQueries({ queryKey: keys.relationKind({ code: kind.code }) });
+			options?.onSuccess?.(kind, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteItemRelationKind(
@@ -559,25 +557,23 @@ export function useDeleteItemRelationKind(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteItemRelationKind(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.relationKinds());
-				queryClient.invalidateQueries(keys.relationKind({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.relationKinds() });
+			queryClient.invalidateQueries({ queryKey: keys.relationKind({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useItemComments<TData = GetItemComments.Response>(
 	params: GetItemComments.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetItemComments.Response,
 		Error,
 		TData,
@@ -585,19 +581,19 @@ export function useItemComments<TData = GetItemComments.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.comments(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.comments(params, session),
+		queryFn: ({ signal }) => {
 			return getItemComments(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useLastItemComments<TData = GetLastItemComments.Response>(
 	params: GetLastItemComments.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetLastItemComments.Response,
 		Error,
 		TData,
@@ -605,13 +601,13 @@ export function useLastItemComments<TData = GetLastItemComments.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.lastComments(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.lastComments(params, session),
+		queryFn: ({ signal }) => {
 			return getLastItemComments(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateItemComment(
@@ -621,19 +617,17 @@ export function useCreateItemComment(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateItemComment.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateItemComment.Body }) => {
 			return createItemComment(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.comments({ itemId: params.itemId }));
-				queryClient.invalidateQueries(keys.lastComments({ itemId: params.itemId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.comments({ itemId: params.itemId }) });
+			queryClient.invalidateQueries({ queryKey: keys.lastComments({ itemId: params.itemId }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateItemComment(
@@ -643,19 +637,17 @@ export function useUpdateItemComment(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateItemComment.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateItemComment.Body }) => {
 			return updateItemComment(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.comments({ itemId: params.itemId }));
-				queryClient.invalidateQueries(keys.lastComments({ itemId: params.itemId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.comments({ itemId: params.itemId }) });
+			queryClient.invalidateQueries({ queryKey: keys.lastComments({ itemId: params.itemId }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteItemComment(
@@ -665,48 +657,51 @@ export function useDeleteItemComment(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteItemComment(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.comments({ itemId: params.itemId }));
-				queryClient.invalidateQueries(keys.lastComments({ itemId: params.itemId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.comments({ itemId: params.itemId }) });
+			queryClient.invalidateQueries({ queryKey: keys.lastComments({ itemId: params.itemId }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useItemSources<TData = GetItemSources.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<GetItemSources.Response, Error, TData, ReturnType<typeof keys.sources>>,
+	options?: QueryHookOptions<
+		GetItemSources.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.sources>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(session),
+		queryFn: ({ signal }) => {
 			return getItemSources(session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useItemSource<TData = GetItemSource.Response>(
 	params: GetItemSource.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetItemSource.Response, Error, TData, ReturnType<typeof keys.source>>,
+	options?: QueryHookOptions<GetItemSource.Response, Error, TData, ReturnType<typeof keys.source>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.source(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.source(params, session),
+		queryFn: ({ signal }) => {
 			return getItemSource(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateItemSource(
@@ -715,19 +710,17 @@ export function useCreateItemSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateItemSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateItemSource.Body }) => {
 			return createItemSource(data, session);
 		},
-		{
-			...options,
-			onSuccess(source, ...args) {
-				queryClient.invalidateQueries(keys.sources());
-				queryClient.invalidateQueries(keys.source({ code: source.code }));
-				options?.onSuccess?.(source, ...args);
-			},
+		...options,
+		onSuccess(source, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.sources() });
+			queryClient.invalidateQueries({ queryKey: keys.source({ code: source.code }) });
+			options?.onSuccess?.(source, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdateItemSource(
@@ -737,19 +730,17 @@ export function useUpdateItemSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateItemSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateItemSource.Body }) => {
 			return updateItemSource(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(source, ...args) {
-				queryClient.invalidateQueries(keys.sources());
-				queryClient.invalidateQueries(keys.source({ code: source.code }));
-				options?.onSuccess?.(source, ...args);
-			},
+		...options,
+		onSuccess(source, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.sources() });
+			queryClient.invalidateQueries({ queryKey: keys.source({ code: source.code }) });
+			options?.onSuccess?.(source, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteItemSource(
@@ -759,25 +750,23 @@ export function useDeleteItemSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteItemSource(params, session);
 		},
-		{
-			...options,
-			onSuccess(source, ...args) {
-				queryClient.invalidateQueries(keys.sources());
-				queryClient.invalidateQueries(keys.source({ code: params.code }));
-				options?.onSuccess?.(source, ...args);
-			},
+		...options,
+		onSuccess(source, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.sources() });
+			queryClient.invalidateQueries({ queryKey: keys.source({ code: params.code }) });
+			options?.onSuccess?.(source, ...args);
 		},
-	);
+	});
 }
 
 export function useContributedItems<TData = GetContributedItems.Response>(
 	params: GetContributedItems.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetContributedItems.Response,
 		Error,
 		TData,
@@ -785,11 +774,11 @@ export function useContributedItems<TData = GetContributedItems.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.contributedItems(params, auth),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.contributedItems(params, auth),
+		queryFn: ({ signal }) => {
 			return getContributedItems(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

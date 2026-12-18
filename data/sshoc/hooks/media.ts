@@ -1,5 +1,5 @@
-import type { UseMutationOptions, UseQueryOptions } from "react-query";
-import { useMutation, useQuery, useQueryClient } from "react-query";
+import type { UseMutationOptions } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -31,6 +31,7 @@ import {
 	uploadMediaChunksComplete,
 } from "@/data/sshoc/api/media";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const media = "media";
@@ -85,16 +86,21 @@ export const keys = {
 export function useMediaDetails<TData = GetMediaDetails.Response>(
 	params: GetMediaDetails.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetMediaDetails.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<
+		GetMediaDetails.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.detail>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getMediaDetails(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 /**
@@ -103,16 +109,21 @@ export function useMediaDetails<TData = GetMediaDetails.Response>(
 export function useMediaDownload<TData = DownloadMedia.Response>(
 	params: DownloadMedia.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<DownloadMedia.Response, Error, TData, ReturnType<typeof keys.download>>,
+	options?: QueryHookOptions<
+		DownloadMedia.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.download>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.download(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.download(params, session),
+		queryFn: ({ signal }) => {
 			return downloadMedia(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 /**
@@ -121,7 +132,7 @@ export function useMediaDownload<TData = DownloadMedia.Response>(
 export function useMediaThumbnailDownload<TData = DownloadMediaThumbnail.Response>(
 	params: DownloadMediaThumbnail.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		DownloadMediaThumbnail.Response,
 		Error,
 		TData,
@@ -129,13 +140,13 @@ export function useMediaThumbnailDownload<TData = DownloadMediaThumbnail.Respons
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.thumbnail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.thumbnail(params, session),
+		queryFn: ({ signal }) => {
 			return downloadMediaThumbnail(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useUploadMedia(
@@ -143,9 +154,12 @@ export function useUploadMedia(
 	options?: UseMutationOptions<UploadMedia.Response, Error, { data: UploadMedia.Body }>,
 ) {
 	const session = useSession(auth);
-	return useMutation(({ data }: { data: UploadMedia.Body }) => {
-		return uploadMedia(data, session);
-	}, options);
+	return useMutation({
+		mutationFn: ({ data }: { data: UploadMedia.Body }) => {
+			return uploadMedia(data, session);
+		},
+		...options,
+	});
 }
 
 export function useUploadMediaChunk(
@@ -154,9 +168,12 @@ export function useUploadMediaChunk(
 	options?: UseMutationOptions<UploadMediaChunk.Response, Error, { data: UploadMediaChunk.Body }>,
 ) {
 	const session = useSession(auth);
-	return useMutation(({ data }: { data: UploadMediaChunk.Body }) => {
-		return uploadMediaChunk(params, data, session);
-	}, options);
+	return useMutation({
+		mutationFn: ({ data }: { data: UploadMediaChunk.Body }) => {
+			return uploadMediaChunk(params, data, session);
+		},
+		...options,
+	});
 }
 
 export function useUploadMediaChunksComplete(
@@ -165,9 +182,12 @@ export function useUploadMediaChunksComplete(
 	options?: UseMutationOptions<UploadMediaChunksComplete.Response, Error>,
 ) {
 	const session = useSession(auth);
-	return useMutation(() => {
-		return uploadMediaChunksComplete(params, session);
-	}, options);
+	return useMutation({
+		mutationFn: () => {
+			return uploadMediaChunksComplete(params, session);
+		},
+		...options,
+	});
 }
 
 export function useImportMedia(
@@ -175,14 +195,17 @@ export function useImportMedia(
 	options?: UseMutationOptions<ImportMedia.Response, Error, { data: ImportMedia.Body }>,
 ) {
 	const session = useSession(auth);
-	return useMutation(({ data }: { data: ImportMedia.Body }) => {
-		return importMedia(data, session);
-	}, options);
+	return useMutation({
+		mutationFn: ({ data }: { data: ImportMedia.Body }) => {
+			return importMedia(data, session);
+		},
+		...options,
+	});
 }
 
 export function useMediaSources<TData = GetMediaSources.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMediaSources.Response,
 		Error,
 		TData,
@@ -190,19 +213,19 @@ export function useMediaSources<TData = GetMediaSources.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.source.list(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.source.list(session),
+		queryFn: ({ signal }) => {
 			return getMediaSources(session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMediaSource<TData = GetMediaSource.Response>(
 	params: GetMediaSource.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMediaSource.Response,
 		Error,
 		TData,
@@ -210,13 +233,13 @@ export function useMediaSource<TData = GetMediaSource.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.source.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.source.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getMediaSource(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateMediaSource(
@@ -225,18 +248,16 @@ export function useCreateMediaSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateMediaSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateMediaSource.Body }) => {
 			return createMediaSource(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateMediaSource(
@@ -246,19 +267,17 @@ export function useUpdateMediaSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateMediaSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateMediaSource.Body }) => {
 			return updateMediaSource(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(source, ...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				queryClient.invalidateQueries(keys.source.detail({ code: source.code }));
-				options?.onSuccess?.(source, ...args);
-			},
+		...options,
+		onSuccess(source, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.source.detail({ code: source.code }) });
+			options?.onSuccess?.(source, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteMediaSource(
@@ -268,17 +287,15 @@ export function useDeleteMediaSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteMediaSource(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				queryClient.invalidateQueries(keys.source.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.source.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }

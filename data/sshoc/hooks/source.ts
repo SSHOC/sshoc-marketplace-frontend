@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -17,6 +23,7 @@ import {
 	updateSource,
 } from "@/data/sshoc/api/source";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const source = "source";
@@ -49,61 +56,60 @@ export const keys = {
 export function useSources<TData = GetSources.Response>(
 	params: GetSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetSources.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetSources.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getSources(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useSourcesInfinite<TData = GetSources.Response>(
+export function useSourcesInfinite<TData = InfiniteData<GetSources.Response>>(
 	params: GetSources.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetSources.Response,
 		Error,
 		TData,
-		GetSources.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getSources({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useSource<TData = GetSource.Response>(
 	params: GetSource.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetSource.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetSource.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getSource(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateSource(
@@ -112,18 +118,16 @@ export function useCreateSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateSource.Body }) => {
 			return createSource(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateSource(
@@ -133,19 +137,17 @@ export function useUpdateSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateSource.Body }) => {
 			return updateSource(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(source, ...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: source.id }));
-				options?.onSuccess?.(source, ...args);
-			},
+		...options,
+		onSuccess(source, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: source.id }) });
+			options?.onSuccess?.(source, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteSource(
@@ -155,17 +157,15 @@ export function useDeleteSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteSource(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }

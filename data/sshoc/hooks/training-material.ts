@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -44,6 +50,7 @@ import { keys as itemKeys } from "@/data/sshoc/hooks/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 // TODO: This needs some hierarchy, to be able to effectively use React Query's
 // query invalidation with partial query key matching.
@@ -127,7 +134,7 @@ export const keys = {
 export function useTrainingMaterials<TData = GetTrainingMaterials.Response>(
 	params: GetTrainingMaterials.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterials.Response,
 		Error,
 		TData,
@@ -135,49 +142,48 @@ export function useTrainingMaterials<TData = GetTrainingMaterials.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterials(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useTrainingMaterialsInfinite<TData = GetTrainingMaterials.Response>(
+export function useTrainingMaterialsInfinite<TData = InfiniteData<GetTrainingMaterials.Response>>(
 	params: GetTrainingMaterials.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetTrainingMaterials.Response,
 		Error,
 		TData,
-		GetTrainingMaterials.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getTrainingMaterials({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useTrainingMaterial<TData = GetTrainingMaterial.Response>(
 	params: GetTrainingMaterial.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterial.Response,
 		Error,
 		TData,
@@ -185,19 +191,19 @@ export function useTrainingMaterial<TData = GetTrainingMaterial.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterial(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialVersion<TData = GetTrainingMaterialVersion.Response>(
 	params: GetTrainingMaterialVersion.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialVersion.Response,
 		Error,
 		TData,
@@ -205,19 +211,19 @@ export function useTrainingMaterialVersion<TData = GetTrainingMaterialVersion.Re
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.version(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.version(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialVersion(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialHistory<TData = GetTrainingMaterialHistory.Response>(
 	params: GetTrainingMaterialHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialHistory.Response,
 		Error,
 		TData,
@@ -225,13 +231,13 @@ export function useTrainingMaterialHistory<TData = GetTrainingMaterialHistory.Re
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialInformationContributors<
@@ -239,7 +245,7 @@ export function useTrainingMaterialInformationContributors<
 >(
 	params: GetTrainingMaterialInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialInformationContributors.Response,
 		Error,
 		TData,
@@ -247,13 +253,13 @@ export function useTrainingMaterialInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.informationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.informationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialVersionInformationContributors<
@@ -261,7 +267,7 @@ export function useTrainingMaterialVersionInformationContributors<
 >(
 	params: GetTrainingMaterialVersionInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialVersionInformationContributors.Response,
 		Error,
 		TData,
@@ -269,13 +275,13 @@ export function useTrainingMaterialVersionInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.versionInformationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.versionInformationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialVersionInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateTrainingMaterial(
@@ -289,23 +295,21 @@ export function useCreateTrainingMaterial(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateTrainingMaterial.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateTrainingMaterial.Body }) => {
 			return createTrainingMaterial(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: trainingMaterial.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: trainingMaterial.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdateTrainingMaterial(
@@ -319,24 +323,24 @@ export function useUpdateTrainingMaterial(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateTrainingMaterial.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateTrainingMaterial.Body }) => {
 			return updateTrainingMaterial(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: trainingMaterial.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: trainingMaterial.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteTrainingMaterial(
@@ -346,24 +350,24 @@ export function useDeleteTrainingMaterial(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteTrainingMaterial(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteTrainingMaterialVersion(
@@ -373,25 +377,25 @@ export function useDeleteTrainingMaterialVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteTrainingMaterialVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useRevertTrainingMaterialToVersion(
@@ -401,24 +405,24 @@ export function useRevertTrainingMaterialToVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return revertTrainingMaterialToVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: trainingMaterial.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: trainingMaterial.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-	);
+	});
 }
 
 export const useApproveTrainingMaterialVersion = useRevertTrainingMaterialToVersion;
@@ -431,31 +435,31 @@ export function useCommitDraftTrainingMaterial(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return commitDraftTrainingMaterial(params, session);
 		},
-		{
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: trainingMaterial.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: trainingMaterial.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-	);
+	});
 }
 
 export function useMergedTrainingMaterial<TData = GetMergedTrainingMaterial.Response>(
 	params: GetMergedTrainingMaterial.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMergedTrainingMaterial.Response,
 		Error,
 		TData,
@@ -463,13 +467,13 @@ export function useMergedTrainingMaterial<TData = GetMergedTrainingMaterial.Resp
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.merged(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.merged(params, session),
+		queryFn: ({ signal }) => {
 			return getMergedTrainingMaterial(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMergeTrainingMaterials(
@@ -483,29 +487,27 @@ export function useMergeTrainingMaterials(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: MergeTrainingMaterials.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: MergeTrainingMaterials.Body }) => {
 			return mergeTrainingMaterials(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(trainingMaterial, ...args) {
-				const pathname = itemRoutes.ItemPage("training-material")({
-					persistentId: trainingMaterial.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(trainingMaterial, ...args);
-			},
+		...options,
+		onSuccess(trainingMaterial, ...args) {
+			const pathname = itemRoutes.ItemPage("training-material")({
+				persistentId: trainingMaterial.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(trainingMaterial, ...args);
 		},
-	);
+	});
 }
 
 export function useTrainingMaterialDiff<TData = GetTrainingMaterialDiff.Response>(
 	params: GetTrainingMaterialDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialDiff.Response,
 		Error,
 		TData,
@@ -513,19 +515,19 @@ export function useTrainingMaterialDiff<TData = GetTrainingMaterialDiff.Response
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diff(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diff(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialVersionDiff<TData = GetTrainingMaterialVersionDiff.Response>(
 	params: GetTrainingMaterialVersionDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialVersionDiff.Response,
 		Error,
 		TData,
@@ -533,19 +535,19 @@ export function useTrainingMaterialVersionDiff<TData = GetTrainingMaterialVersio
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diffVersion(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diffVersion(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialVersionDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useTrainingMaterialSources<TData = GetTrainingMaterialSources.Response>(
 	params: GetTrainingMaterialSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetTrainingMaterialSources.Response,
 		Error,
 		TData,
@@ -553,11 +555,11 @@ export function useTrainingMaterialSources<TData = GetTrainingMaterialSources.Re
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(params, session),
+		queryFn: ({ signal }) => {
 			return getTrainingMaterialSources(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

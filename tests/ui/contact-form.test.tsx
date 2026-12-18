@@ -1,8 +1,8 @@
+import { QueryClientProvider } from "@tanstack/react-query";
 import { act, render, renderHook, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { NextIntlClientProvider } from "next-intl";
 import { Component, type ReactNode } from "react";
-import { QueryClientProvider } from "react-query";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 
 import { ContactForm } from "@/components/contact/ContactForm";

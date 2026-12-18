@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -44,6 +50,7 @@ import { keys as itemKeys } from "@/data/sshoc/hooks/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 // TODO: This needs some hierarchy, to be able to effectively use React Query's
 // query invalidation with partial query key matching.
@@ -124,67 +131,66 @@ export const keys = {
 export function useDatasets<TData = GetDatasets.Response>(
 	params: GetDatasets.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetDatasets.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetDatasets.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasets(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useDatasetsInfinite<TData = GetDatasets.Response>(
+export function useDatasetsInfinite<TData = InfiniteData<GetDatasets.Response>>(
 	params: GetDatasets.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetDatasets.Response,
 		Error,
 		TData,
-		GetDatasets.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getDatasets({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useDataset<TData = GetDataset.Response>(
 	params: GetDataset.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetDataset.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetDataset.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getDataset(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetVersion<TData = GetDatasetVersion.Response>(
 	params: GetDatasetVersion.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetVersion.Response,
 		Error,
 		TData,
@@ -192,19 +198,19 @@ export function useDatasetVersion<TData = GetDatasetVersion.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.version(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.version(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetVersion(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetHistory<TData = GetDatasetHistory.Response>(
 	params: GetDatasetHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetHistory.Response,
 		Error,
 		TData,
@@ -212,13 +218,13 @@ export function useDatasetHistory<TData = GetDatasetHistory.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetInformationContributors<
@@ -226,7 +232,7 @@ export function useDatasetInformationContributors<
 >(
 	params: GetDatasetInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetInformationContributors.Response,
 		Error,
 		TData,
@@ -234,13 +240,13 @@ export function useDatasetInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.informationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.informationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetVersionInformationContributors<
@@ -248,7 +254,7 @@ export function useDatasetVersionInformationContributors<
 >(
 	params: GetDatasetVersionInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetVersionInformationContributors.Response,
 		Error,
 		TData,
@@ -256,13 +262,13 @@ export function useDatasetVersionInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.versionInformationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.versionInformationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetVersionInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateDataset(
@@ -272,23 +278,21 @@ export function useCreateDataset(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateDataset.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateDataset.Body }) => {
 			return createDataset(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(dataset, ...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: dataset.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(dataset, ...args);
-			},
+		...options,
+		onSuccess(dataset, ...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: dataset.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(dataset, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdateDataset(
@@ -298,24 +302,24 @@ export function useUpdateDataset(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateDataset.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateDataset.Body }) => {
 			return updateDataset(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(dataset, ...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: dataset.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(dataset, ...args);
-			},
+		...options,
+		onSuccess(dataset, ...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: dataset.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(dataset, ...args);
 		},
-	);
+	});
 }
 
 export function useDeleteDataset(
@@ -325,24 +329,24 @@ export function useDeleteDataset(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteDataset(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteDatasetVersion(
@@ -352,25 +356,25 @@ export function useDeleteDatasetVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteDatasetVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useRevertDatasetToVersion(
@@ -380,24 +384,24 @@ export function useRevertDatasetToVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return revertDatasetToVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(dataset, ...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: dataset.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(dataset, ...args);
-			},
+		...options,
+		onSuccess(dataset, ...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: dataset.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(dataset, ...args);
 		},
-	);
+	});
 }
 
 export const useApproveDatasetVersion = useRevertDatasetToVersion;
@@ -410,31 +414,31 @@ export function useCommitDraftDataset(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return commitDraftDataset(params, session);
 		},
-		{
-			...options,
-			onSuccess(dataset, ...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: dataset.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(dataset, ...args);
-			},
+		...options,
+		onSuccess(dataset, ...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: dataset.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(dataset, ...args);
 		},
-	);
+	});
 }
 
 export function useMergedDataset<TData = GetMergedDataset.Response>(
 	params: GetMergedDataset.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMergedDataset.Response,
 		Error,
 		TData,
@@ -442,13 +446,13 @@ export function useMergedDataset<TData = GetMergedDataset.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.merged(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.merged(params, session),
+		queryFn: ({ signal }) => {
 			return getMergedDataset(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMergeDatasets(
@@ -458,44 +462,42 @@ export function useMergeDatasets(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: MergeDatasets.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: MergeDatasets.Body }) => {
 			return mergeDatasets(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(dataset, ...args) {
-				const pathname = itemRoutes.ItemPage("dataset")({
-					persistentId: dataset.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(dataset, ...args);
-			},
+		...options,
+		onSuccess(dataset, ...args) {
+			const pathname = itemRoutes.ItemPage("dataset")({
+				persistentId: dataset.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(dataset, ...args);
 		},
-	);
+	});
 }
 
 export function useDatasetDiff<TData = GetDatasetDiff.Response>(
 	params: GetDatasetDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetDatasetDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
+	options?: QueryHookOptions<GetDatasetDiff.Response, Error, TData, ReturnType<typeof keys.diff>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diff(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diff(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetVersionDiff<TData = GetDatasetVersionDiff.Response>(
 	params: GetDatasetVersionDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetVersionDiff.Response,
 		Error,
 		TData,
@@ -503,19 +505,19 @@ export function useDatasetVersionDiff<TData = GetDatasetVersionDiff.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diffVersion(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diffVersion(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetVersionDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useDatasetSources<TData = GetDatasetSources.Response>(
 	params: GetDatasetSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetDatasetSources.Response,
 		Error,
 		TData,
@@ -523,11 +525,11 @@ export function useDatasetSources<TData = GetDatasetSources.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(params, session),
+		queryFn: ({ signal }) => {
 			return getDatasetSources(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

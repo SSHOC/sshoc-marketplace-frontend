@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type {
 	CreateActor,
@@ -43,6 +49,7 @@ import {
 } from "@/data/sshoc/api/actor";
 import type { AuthData } from "@/data/sshoc/api/common";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const actor = "actor";
@@ -122,61 +129,60 @@ export const keys = {
 export function useActors<TData = GetActors.Response>(
 	params: GetActors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetActors.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetActors.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getActors(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useActorsInfinite<TData = GetActors.Response>(
+export function useActorsInfinite<TData = InfiniteData<GetActors.Response>>(
 	params: GetActors.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetActors.Response,
 		Error,
 		TData,
-		GetActors.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getActors({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useActor<TData = GetActor.Response>(
 	params: GetActor.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetActor.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetActor.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getActor(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateActor(
@@ -185,19 +191,17 @@ export function useCreateActor(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateActor.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateActor.Body }) => {
 			return createActor(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateActor(
@@ -207,20 +211,18 @@ export function useUpdateActor(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateActor.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateActor.Body }) => {
 			return updateActor(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteActor(
@@ -230,20 +232,18 @@ export function useDeleteActor(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteActor(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useMergeActors(
@@ -253,26 +253,24 @@ export function useMergeActors(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return mergeActors(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ id: params.id }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ id: params.id }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useActorHistory<TData = GetActorHistory.Response>(
 	params: GetActorHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetActorHistory.Response,
 		Error,
 		TData,
@@ -280,63 +278,62 @@ export function useActorHistory<TData = GetActorHistory.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getActorHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useActorSearch<TData = SearchActors.Response>(
 	params: SearchActors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<SearchActors.Response, Error, TData, ReturnType<typeof keys.search>>,
+	options?: QueryHookOptions<SearchActors.Response, Error, TData, ReturnType<typeof keys.search>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.search(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.search(params, session),
+		queryFn: ({ signal }) => {
 			return searchActors(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useActorSearchInfinite<TData = SearchActors.Response>(
+export function useActorSearchInfinite<TData = InfiniteData<SearchActors.Response>>(
 	params: SearchActors.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		SearchActors.Response,
 		Error,
 		TData,
-		SearchActors.Response,
 		ReturnType<typeof keys.searchInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.searchInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.searchInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return searchActors({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useActorSources<TData = GetActorSources.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetActorSources.Response,
 		Error,
 		TData,
@@ -344,19 +341,19 @@ export function useActorSources<TData = GetActorSources.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.source.list(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.source.list(session),
+		queryFn: ({ signal }) => {
 			return getActorSources(session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useActorSource<TData = GetActorSource.Response>(
 	params: GetActorSource.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetActorSource.Response,
 		Error,
 		TData,
@@ -364,13 +361,13 @@ export function useActorSource<TData = GetActorSource.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.source.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.source.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getActorSource(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateActorSource(
@@ -379,18 +376,16 @@ export function useCreateActorSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateActorSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateActorSource.Body }) => {
 			return createActorSource(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateActorSource(
@@ -400,19 +395,17 @@ export function useUpdateActorSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateActorSource.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateActorSource.Body }) => {
 			return updateActorSource(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				queryClient.invalidateQueries(keys.source.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.source.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteActorSource(
@@ -422,24 +415,22 @@ export function useDeleteActorSource(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteActorSource(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.source.lists());
-				queryClient.invalidateQueries(keys.source.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.source.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.source.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useActorRoles<TData = GetActorRoles.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetActorRoles.Response,
 		Error,
 		TData,
@@ -447,19 +438,19 @@ export function useActorRoles<TData = GetActorRoles.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.role.list(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.role.list(session),
+		queryFn: ({ signal }) => {
 			return getActorRoles(session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useActorRole<TData = GetActorRole.Response>(
 	params: GetActorRole.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetActorRole.Response,
 		Error,
 		TData,
@@ -467,13 +458,13 @@ export function useActorRole<TData = GetActorRole.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.role.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.role.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getActorRole(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreateActorRole(
@@ -482,18 +473,16 @@ export function useCreateActorRole(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreateActorRole.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreateActorRole.Body }) => {
 			return createActorRole(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.role.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.role.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdateActorRole(
@@ -503,19 +492,17 @@ export function useUpdateActorRole(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdateActorRole.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdateActorRole.Body }) => {
 			return updateActorRole(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.role.lists());
-				queryClient.invalidateQueries(keys.role.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.role.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.role.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeleteActorRole(
@@ -525,17 +512,15 @@ export function useDeleteActorRole(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deleteActorRole(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.role.lists());
-				queryClient.invalidateQueries(keys.role.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.role.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.role.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }

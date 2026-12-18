@@ -1,6 +1,6 @@
 import { ErrorBoundary } from "@stefanprobst/next-error-boundary";
+import { useQueryErrorResetBoundary } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import { useQueryErrorResetBoundary } from "react-query";
 
 import { RootErrorFallback } from "@/lib/core/error/RootErrorFallback";
 

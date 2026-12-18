@@ -74,6 +74,9 @@ function createSearchPageHeaders(): Headers {
 
 const config: NextConfig = {
 	allowedDevOrigins: ["127.0.0.1"],
+	experimental: {
+		agentUpgrade: false,
+	},
 	async headers() {
 		const headers: Headers = [
 			...createSearchPageHeaders(),

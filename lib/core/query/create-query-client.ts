@@ -1,6 +1,6 @@
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
-import { MutationCache, QueryCache, QueryClient } from "react-query";
-import { broadcastQueryClient } from "react-query/broadcastQueryClient-experimental";
+import { broadcastQueryClient } from "@tanstack/query-broadcast-client-experimental";
+import { MutationCache, QueryCache, QueryClient } from "@tanstack/react-query";
 
 import { toastAutoCloseDelay } from "@/config/site.config";
 import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
@@ -126,6 +126,8 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 		}),
 		defaultOptions: {
 			queries: {
+				/** Attempt requests even when the browser reports being offline, so they fail visibly. */
+				networkMode: "offlineFirst",
 				retry(failureCount, error) {
 					if (isNotFoundError(error)) {
 						return false;
@@ -138,7 +140,7 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 				// staleTime: 10 * 1000,
 				/** Currently, `@react-aria` is not compatible with React 18 Suspense. */
 				// suspense: true,
-				useErrorBoundary(error) {
+				throwOnError(error) {
 					if (!HttpError.is(error)) {
 						return true;
 					}
@@ -150,7 +152,9 @@ export function createQueryClient(defaultErrorMessages: DefaultErrorMessageMap):
 				},
 			},
 			mutations: {
-				useErrorBoundary(error) {
+				/** Fail when offline, instead of pausing and submitting once the connection is back. */
+				networkMode: "offlineFirst",
+				throwOnError(error) {
 					if (!HttpError.is(error)) {
 						return true;
 					}
