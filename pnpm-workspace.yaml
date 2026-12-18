@@ -26,3 +26,4 @@ patchedDependencies:
   use-composed-ref@1.4.0: patches/use-composed-ref@1.4.0.patch
 minimumReleaseAgeExclude:
   - '@acdh-oeaw/api-client-sshoc@0.6.0'
+  - node@26.15.1
