@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -19,6 +25,7 @@ import {
 	updatePropertyType,
 } from "@/data/sshoc/api/property";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const propertyType = "property-type";
@@ -51,61 +58,65 @@ export const keys = {
 export function usePropertyTypes<TData = GetPropertyTypes.Response>(
 	params: GetPropertyTypes.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetPropertyTypes.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetPropertyTypes.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getPropertyTypes(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function usePropertyTypesInfinite<TData = GetPropertyTypes.Response>(
+export function usePropertyTypesInfinite<TData = InfiniteData<GetPropertyTypes.Response>>(
 	params: GetPropertyTypes.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetPropertyTypes.Response,
 		Error,
 		TData,
-		GetPropertyTypes.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getPropertyTypes({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function usePropertyType<TData = GetPropertyType.Response>(
 	params: GetPropertyType.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetPropertyType.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<
+		GetPropertyType.Response,
+		Error,
+		TData,
+		ReturnType<typeof keys.detail>
+	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getPropertyType(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreatePropertyType(
@@ -118,18 +129,16 @@ export function useCreatePropertyType(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreatePropertyType.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreatePropertyType.Body }) => {
 			return createPropertyType(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useUpdatePropertyType(
@@ -143,19 +152,17 @@ export function useUpdatePropertyType(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdatePropertyType.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdatePropertyType.Body }) => {
 			return updatePropertyType(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(propertyType, ...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: propertyType.code }));
-				options?.onSuccess?.(propertyType, ...args);
-			},
+		...options,
+		onSuccess(propertyType, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: propertyType.code }) });
+			options?.onSuccess?.(propertyType, ...args);
 		},
-	);
+	});
 }
 
 export function useDeletePropertyType(
@@ -165,19 +172,17 @@ export function useDeletePropertyType(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deletePropertyType(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useReorderPropertyTypes(
@@ -190,16 +195,14 @@ export function useReorderPropertyTypes(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: ReorderPropertyTypes.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: ReorderPropertyTypes.Body }) => {
 			return reorderPropertyTypes(data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }

@@ -1,5 +1,6 @@
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
+import { dehydrate, QueryClient, useQueryClient } from "@tanstack/react-query";
 import type {
 	GetStaticPathsContext,
 	GetStaticPathsResult,
@@ -9,7 +10,6 @@ import type {
 import { type Messages, useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import { Fragment, type ReactNode } from "react";
-import { dehydrate, QueryClient, useQueryClient } from "react-query";
 
 import { FundingNotice } from "@/components/common/FundingNotice";
 import { ItemSearchBar } from "@/components/common/ItemSearchBar";
@@ -92,8 +92,11 @@ export async function getStaticProps(
 	try {
 		const persistentId = params.persistentId;
 		const queryClient = new QueryClient();
-		await queryClient.prefetchQuery(keys.detail({ persistentId }), () => {
-			return getPublication({ persistentId });
+		await queryClient.prefetchQuery({
+			queryKey: keys.detail({ persistentId }),
+			queryFn: () => {
+				return getPublication({ persistentId });
+			},
 		});
 
 		return {

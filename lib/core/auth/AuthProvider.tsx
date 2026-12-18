@@ -1,10 +1,10 @@
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+import { useMutation } from "@tanstack/react-query";
 import { jwtDecode } from "jwt-decode";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
-import { useMutation } from "react-query";
 
 import { env } from "@/config/env.config";
 import type { OAuthRegistrationInput, SignInInput, SignUpResponse } from "@/data/sshoc/api/auth";
@@ -175,7 +175,10 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			},
 		},
 	};
-	const signInWithBasicAuth = useMutation(signInUser, {
+	const signInWithBasicAuth = useMutation({
+		mutationFn(data: SignInInput) {
+			return signInUser(data);
+		},
 		retry: false,
 		onMutate() {
 			updateSessionState("validatingBasicAuth");
@@ -187,7 +190,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			signOut();
 		},
 		meta: signInWithBasicAuthMeta,
-		useErrorBoundary(error) {
+		throwOnError(error) {
 			if (!HttpError.is(error)) {
 				return true;
 			}
@@ -219,74 +222,70 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			},
 		},
 	};
-	const validateIdToken = useMutation(
-		function validateIdToken(token: string) {
+	const validateIdToken = useMutation({
+		mutationFn: function validateIdToken(token: string) {
 			return validateOAuthToken({ token, registration: false }).then((data) => {
 				assert(data.registration === false);
 				return data;
 			});
 		},
-		{
-			retry: false,
-			onMutate() {
-				updateSessionState("validatingIdToken");
-			},
-			onSuccess(response) {
-				signIn(response.token);
-			},
-			onError() {
-				signOut();
-			},
-			meta: validateIdTokenMeta,
-			useErrorBoundary(error) {
-				if (!HttpError.is(error)) {
-					return true;
-				}
-				return error.response.status >= 500;
-			},
+		retry: false,
+		onMutate() {
+			updateSessionState("validatingIdToken");
 		},
-	);
+		onSuccess(response) {
+			signIn(response.token);
+		},
+		onError() {
+			signOut();
+		},
+		meta: validateIdTokenMeta,
+		throwOnError(error) {
+			if (!HttpError.is(error)) {
+				return true;
+			}
+			return error.response.status >= 500;
+		},
+	});
 
-	const validateIdTokenAndRequestRegistrationToken = useMutation(
-		function validateIdTokenAndRequestRegistrationToken(token: string) {
+	const validateIdTokenAndRequestRegistrationToken = useMutation({
+		mutationFn: function validateIdTokenAndRequestRegistrationToken(token: string) {
 			return validateOAuthToken({ token, registration: true }).then((data) => {
 				assert(data.registration === true);
 				return data;
 			});
 		},
-		{
-			retry: false,
-			onMutate() {
-				updateSessionState("validatingIdTokenAndRequestingRegistrationToken");
-			},
-			onSuccess() {
-				updateSessionState("awaitingRegistrationFormData");
-				// router.push(`/auth/sign-up`)
-			},
-			onError() {
-				signOut();
-			},
-			meta: {
-				messages: {
-					mutate() {
-						return false;
-					},
-					success() {
-						return false;
-					},
-					error() {
-						return t("common.auth.sign-up-error");
-					},
+		retry: false,
+		onMutate() {
+			updateSessionState("validatingIdTokenAndRequestingRegistrationToken");
+		},
+		onSuccess() {
+			updateSessionState("awaitingRegistrationFormData");
+			// router.push(`/auth/sign-up`)
+		},
+		onError() {
+			signOut();
+		},
+		meta: {
+			messages: {
+				mutate() {
+					return false;
+				},
+				success() {
+					return false;
+				},
+				error() {
+					return t("common.auth.sign-up-error");
 				},
 			},
-			useErrorBoundary(error) {
-				if (!HttpError.is(error)) {
-					return true;
-				}
-				return error.response.status >= 500;
-			},
 		},
-	);
+		throwOnError(error) {
+			if (!HttpError.is(error)) {
+				return true;
+			}
+			return error.response.status >= 500;
+		},
+	});
 
 	const registrationData = validateIdTokenAndRequestRegistrationToken.data;
 
@@ -303,36 +302,34 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			},
 		},
 	};
-	const validateRegistrationData = useMutation(
-		function validateRegistrationData(data: OAuthRegistrationInput) {
+	const validateRegistrationData = useMutation({
+		mutationFn: function validateRegistrationData(data: OAuthRegistrationInput) {
 			/** Access token is only valid for registration. */
 			// assert(isValidAccessToken(registrationData?.token ?? null))
 			assert(registrationData?.token != null);
 			return signUpUser({ ...data, token: registrationData.token });
 		},
-		{
-			retry: false,
-			onMutate() {
-				updateSessionState("validatingRegistrationFormData");
-			},
-			onSuccess(response) {
-				signIn(response.token);
-			},
-			onError() {
-				signOut();
-			},
-			onSettled() {
-				router.replace("/");
-			},
-			meta: validateRegistrationDataMeta,
-			useErrorBoundary(error) {
-				if (!HttpError.is(error)) {
-					return true;
-				}
-				return error.response.status >= 500;
-			},
+		retry: false,
+		onMutate() {
+			updateSessionState("validatingRegistrationFormData");
 		},
-	);
+		onSuccess(response) {
+			signIn(response.token);
+		},
+		onError() {
+			signOut();
+		},
+		onSettled() {
+			router.replace("/");
+		},
+		meta: validateRegistrationDataMeta,
+		throwOnError(error) {
+			if (!HttpError.is(error)) {
+				return true;
+			}
+			return error.response.status >= 500;
+		},
+	});
 
 	useEffect(() => {
 		if (session.status !== "unknown") {

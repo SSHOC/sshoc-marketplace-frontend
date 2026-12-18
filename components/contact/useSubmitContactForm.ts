@@ -1,6 +1,6 @@
 import { request } from "@acdh-oeaw/lib";
-import type { UseMutationOptions } from "react-query";
-import { useMutation } from "react-query";
+import type { UseMutationOptions } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 
 import { createSiteUrl } from "@/lib/utils";
 
@@ -37,14 +37,11 @@ export async function submitContactForm(
 export function useSubmitContactForm(
 	options?: UseMutationOptions<SubmitContactForm.Response, Error, SubmitContactForm.Variables>,
 ) {
-	return useMutation(
-		({ data }: SubmitContactForm.Variables) => {
+	return useMutation({
+		mutationFn: ({ data }: SubmitContactForm.Variables) => {
 			return submitContactForm(data);
-		},
-		{
-			// Submit failures belong to the form, so the message survives and the user can retry.
-			useErrorBoundary: false,
-			...options,
-		},
-	);
+		}, // Submit failures belong to the form, so the message survives and the user can retry.
+		throwOnError: false,
+		...options,
+	});
 }

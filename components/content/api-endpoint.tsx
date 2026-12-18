@@ -1,4 +1,5 @@
 import { assert, createUrl, createUrlSearchParams, request } from "@acdh-oeaw/lib";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { CheckIcon, ClipboardIcon } from "lucide-react";
 import {
 	createContext,
@@ -10,7 +11,6 @@ import {
 	useState,
 } from "react";
 import type { Key } from "react-aria-components";
-import { useQuery } from "react-query";
 
 import { baseUrl } from "@/config/sshoc.config";
 import { Button } from "@/lib/core/ui/Button/Button";
@@ -68,15 +68,16 @@ export function ApiEndpoint(props: Readonly<ApiEndpointProps>): ReactNode {
 		);
 	}, [pathname, params]);
 
-	const result = useQuery(
-		["api-documentation", url],
-		async () => {
+	const result = useQuery({
+		queryKey: ["api-documentation", url],
+		async queryFn() {
 			const { value, error } = await request(url, { responseType: "json" });
 			if (error != null) throw error;
 			return value.data;
 		},
-		{ enabled: false, keepPreviousData: true },
-	);
+		enabled: false,
+		placeholderData: keepPreviousData,
+	});
 
 	function onSubmit(event: FormEvent<HTMLFormElement>) {
 		result.refetch();

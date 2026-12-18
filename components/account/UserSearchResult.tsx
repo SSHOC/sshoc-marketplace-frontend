@@ -102,8 +102,8 @@ function UserRoleSelect(props: UserRoleSelectProps): ReactNode {
 		<form name={`user-role-${user.id}`} noValidate onSubmit={onSubmit}>
 			<Select
 				items={userRoleIds}
-				isDisabled={updateUserRole.isLoading}
-				loadingState={updateUserRole.isLoading ? "loading" : undefined}
+				isDisabled={updateUserRole.isPending}
+				loadingState={updateUserRole.isPending ? "loading" : undefined}
 				label={t("authenticated.users.role")}
 				onSelectionChange={onUpdateUserRole}
 				selectedKey={user.role}
@@ -163,8 +163,8 @@ function UserStatusSelect(props: UserStatusSelectProps): ReactNode {
 		<form name={`user-status-${user.id}`} noValidate onSubmit={onSubmit}>
 			<Select
 				items={items}
-				isDisabled={updateUserStatus.isLoading}
-				loadingState={updateUserStatus.isLoading ? "loading" : undefined}
+				isDisabled={updateUserStatus.isPending}
+				loadingState={updateUserStatus.isPending ? "loading" : undefined}
 				label={t("authenticated.users.status")}
 				onSelectionChange={onUpdateUserStatus}
 				selectedKey={user.status}

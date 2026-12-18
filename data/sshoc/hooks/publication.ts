@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -44,6 +50,7 @@ import { keys as itemKeys } from "@/data/sshoc/hooks/item";
 import { useSession } from "@/data/sshoc/lib/useSession";
 import { revalidate } from "@/lib/core/app/revalidate";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 // TODO: This needs some hierarchy, to be able to effectively use React Query's
 // query invalidation with partial query key matching.
@@ -124,67 +131,66 @@ export const keys = {
 export function usePublications<TData = GetPublications.Response>(
 	params: GetPublications.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetPublications.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetPublications.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getPublications(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function usePublicationsInfinite<TData = GetPublications.Response>(
+export function usePublicationsInfinite<TData = InfiniteData<GetPublications.Response>>(
 	params: GetPublications.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetPublications.Response,
 		Error,
 		TData,
-		GetPublications.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getPublications({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function usePublication<TData = GetPublication.Response>(
 	params: GetPublication.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetPublication.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetPublication.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getPublication(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationVersion<TData = GetPublicationVersion.Response>(
 	params: GetPublicationVersion.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationVersion.Response,
 		Error,
 		TData,
@@ -192,19 +198,19 @@ export function usePublicationVersion<TData = GetPublicationVersion.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.version(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.version(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationVersion(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationHistory<TData = GetPublicationHistory.Response>(
 	params: GetPublicationHistory.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationHistory.Response,
 		Error,
 		TData,
@@ -212,13 +218,13 @@ export function usePublicationHistory<TData = GetPublicationHistory.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.history(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.history(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationHistory(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationInformationContributors<
@@ -226,7 +232,7 @@ export function usePublicationInformationContributors<
 >(
 	params: GetPublicationInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationInformationContributors.Response,
 		Error,
 		TData,
@@ -234,13 +240,13 @@ export function usePublicationInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.informationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.informationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationVersionInformationContributors<
@@ -248,7 +254,7 @@ export function usePublicationVersionInformationContributors<
 >(
 	params: GetPublicationVersionInformationContributors.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationVersionInformationContributors.Response,
 		Error,
 		TData,
@@ -256,13 +262,13 @@ export function usePublicationVersionInformationContributors<
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.versionInformationContributors(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.versionInformationContributors(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationVersionInformationContributors(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useCreatePublication(
@@ -272,23 +278,21 @@ export function useCreatePublication(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: CreatePublication.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: CreatePublication.Body }) => {
 			return createPublication(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(publication, ...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: publication.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(publication, ...args);
-			},
+		...options,
+		onSuccess(publication, ...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: publication.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(publication, ...args);
 		},
-	);
+	});
 }
 
 export function useUpdatePublication(
@@ -298,24 +302,24 @@ export function useUpdatePublication(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: UpdatePublication.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: UpdatePublication.Body }) => {
 			return updatePublication(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(publication, ...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: publication.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(publication, ...args);
-			},
+		...options,
+		onSuccess(publication, ...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: publication.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(publication, ...args);
 		},
-	);
+	});
 }
 
 export function useDeletePublication(
@@ -325,24 +329,24 @@ export function useDeletePublication(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deletePublication(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useDeletePublicationVersion(
@@ -352,25 +356,25 @@ export function useDeletePublicationVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return deletePublicationVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: params.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: params.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useRevertPublicationToVersion(
@@ -380,24 +384,24 @@ export function useRevertPublicationToVersion(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return revertPublicationToVersion(params, session);
 		},
-		{
-			...options,
-			onSuccess(publication, ...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: publication.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				options?.onSuccess?.(publication, ...args);
-			},
+		...options,
+		onSuccess(publication, ...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: publication.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			options?.onSuccess?.(publication, ...args);
 		},
-	);
+	});
 }
 
 export const useApprovePublicationVersion = useRevertPublicationToVersion;
@@ -410,31 +414,31 @@ export function useCommitDraftPublication(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		() => {
+	return useMutation({
+		mutationFn: () => {
 			return commitDraftPublication(params, session);
 		},
-		{
-			...options,
-			onSuccess(publication, ...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: publication.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ persistentId: params.persistentId }));
-				queryClient.invalidateQueries(itemKeys.drafts());
-				options?.onSuccess?.(publication, ...args);
-			},
+		...options,
+		onSuccess(publication, ...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: publication.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({
+				queryKey: keys.detail({ persistentId: params.persistentId }),
+			});
+			queryClient.invalidateQueries({ queryKey: itemKeys.drafts() });
+			options?.onSuccess?.(publication, ...args);
 		},
-	);
+	});
 }
 
 export function useMergedPublication<TData = GetMergedPublication.Response>(
 	params: GetMergedPublication.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetMergedPublication.Response,
 		Error,
 		TData,
@@ -442,13 +446,13 @@ export function useMergedPublication<TData = GetMergedPublication.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.merged(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.merged(params, session),
+		queryFn: ({ signal }) => {
 			return getMergedPublication(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useMergePublications(
@@ -458,29 +462,27 @@ export function useMergePublications(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data }: { data: MergePublications.Body }) => {
+	return useMutation({
+		mutationFn: ({ data }: { data: MergePublications.Body }) => {
 			return mergePublications(params, data, session);
 		},
-		{
-			...options,
-			onSuccess(publication, ...args) {
-				const pathname = itemRoutes.ItemPage("publication")({
-					persistentId: publication.persistentId,
-				});
-				revalidate({ pathname });
-				queryClient.invalidateQueries(itemKeys.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(publication, ...args);
-			},
+		...options,
+		onSuccess(publication, ...args) {
+			const pathname = itemRoutes.ItemPage("publication")({
+				persistentId: publication.persistentId,
+			});
+			revalidate({ pathname });
+			queryClient.invalidateQueries({ queryKey: itemKeys.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(publication, ...args);
 		},
-	);
+	});
 }
 
 export function usePublicationDiff<TData = GetPublicationDiff.Response>(
 	params: GetPublicationDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationDiff.Response,
 		Error,
 		TData,
@@ -488,19 +490,19 @@ export function usePublicationDiff<TData = GetPublicationDiff.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diff(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diff(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationVersionDiff<TData = GetPublicationVersionDiff.Response>(
 	params: GetPublicationVersionDiff.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationVersionDiff.Response,
 		Error,
 		TData,
@@ -508,19 +510,19 @@ export function usePublicationVersionDiff<TData = GetPublicationVersionDiff.Resp
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.diffVersion(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.diffVersion(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationVersionDiff(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function usePublicationSources<TData = GetPublicationSources.Response>(
 	params: GetPublicationSources.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetPublicationSources.Response,
 		Error,
 		TData,
@@ -528,11 +530,11 @@ export function usePublicationSources<TData = GetPublicationSources.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.sources(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.sources(params, session),
+		queryFn: ({ signal }) => {
 			return getPublicationSources(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }

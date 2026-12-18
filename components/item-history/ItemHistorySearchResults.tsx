@@ -1,8 +1,8 @@
 import css from "@/components/item-history/ItemHistorySearchResults.module.css";
 
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+import type { UseQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import type { UseQueryResult } from "react-query";
 
 import { NoSearchResultsFound } from "@/components/common/NoSearchResultsFound";
 import { ItemHistorySearchResult } from "@/components/item-history/ItemHistorySearchResult";

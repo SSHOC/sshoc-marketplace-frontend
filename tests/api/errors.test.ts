@@ -48,8 +48,8 @@ describe.each(Object.entries(clients))("errors thrown by %s", (_name, getError) 
 		] as const) {
 			const error = await getError(respondWith(status, "Error"));
 			for (const options of [queries, mutations]) {
-				const useErrorBoundary = options?.useErrorBoundary as (error: unknown) => boolean;
-				expect(useErrorBoundary(error)).toBe(expected);
+				const throwOnError = options?.throwOnError as (error: unknown) => boolean;
+				expect(throwOnError(error)).toBe(expected);
 			}
 		}
 	});

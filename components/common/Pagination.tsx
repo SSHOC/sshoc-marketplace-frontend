@@ -1,10 +1,10 @@
 import css from "@/components/common/Pagination.module.css";
 
 import { VisuallyHidden } from "@react-aria/visually-hidden";
+import type { UseQueryResult } from "@tanstack/react-query";
 import { useTranslations } from "next-intl";
 import type { FormEvent, ReactNode } from "react";
 import { Fragment } from "react";
-import type { UseQueryResult } from "react-query";
 
 import { Link } from "@/components/common/Link";
 import { NavLink } from "@/components/common/NavLink";

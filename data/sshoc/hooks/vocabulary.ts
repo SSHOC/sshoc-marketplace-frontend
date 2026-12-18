@@ -1,5 +1,11 @@
-import type { UseInfiniteQueryOptions, UseMutationOptions, UseQueryOptions } from "react-query";
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "react-query";
+import type { InfiniteData, UseMutationOptions } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useInfiniteQuery,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 
 import type { AuthData } from "@/data/sshoc/api/common";
 import type {
@@ -37,6 +43,7 @@ import {
 	updateVocabulary,
 } from "@/data/sshoc/api/vocabulary";
 import { useSession } from "@/data/sshoc/lib/useSession";
+import type { InfiniteQueryHookOptions, QueryHookOptions } from "@/lib/core/query/types";
 
 /** scope */
 const vocabulary = "vocabulary";
@@ -95,91 +102,89 @@ export const keys = {
 export function useVocabularies<TData = GetVocabularies.Response>(
 	params: GetVocabularies.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetVocabularies.Response, Error, TData, ReturnType<typeof keys.list>>,
+	options?: QueryHookOptions<GetVocabularies.Response, Error, TData, ReturnType<typeof keys.list>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.list(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.list(params, session),
+		queryFn: ({ signal }) => {
 			return getVocabularies(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useVocabulariesInfinite<TData = GetVocabularies.Response>(
+export function useVocabulariesInfinite<TData = InfiniteData<GetVocabularies.Response>>(
 	params: GetVocabularies.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetVocabularies.Response,
 		Error,
 		TData,
-		GetVocabularies.Response,
 		ReturnType<typeof keys.listInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.listInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.listInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getVocabularies({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export function useVocabulary<TData = GetVocabulary.Response>(
 	params: GetVocabulary.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<GetVocabulary.Response, Error, TData, ReturnType<typeof keys.detail>>,
+	options?: QueryHookOptions<GetVocabulary.Response, Error, TData, ReturnType<typeof keys.detail>>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getVocabulary(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useVocabularyInfinite<TData = GetVocabulary.Response>(
+export function useVocabularyInfinite<TData = InfiniteData<GetVocabulary.Response>>(
 	params: GetVocabulary.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		GetVocabulary.Response,
 		Error,
 		TData,
-		GetVocabulary.Response,
 		ReturnType<typeof keys.detailInfinite>
 	>,
 ) {
 	const session = useSession(auth);
-	return useInfiniteQuery(
-		keys.detailInfinite(params, session),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.detailInfinite(params, session),
+		queryFn: ({ signal, pageParam }) => {
 			return getVocabulary({ ...params, page: pageParam }, session, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.conceptResults.page < lastPage.conceptResults.pages) {
-					return lastPage.conceptResults.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.conceptResults.page < lastPage.conceptResults.pages) {
+				return lastPage.conceptResults.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export namespace UseCreateVocabulary {
@@ -195,19 +200,17 @@ export function useCreateVocabulary(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseCreateVocabulary.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseCreateVocabulary.Variables) => {
 			return createVocabulary({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateVocabulary {
@@ -223,20 +226,18 @@ export function useUpdateVocabulary(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseUpdateVocabulary.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseUpdateVocabulary.Variables) => {
 			return updateVocabulary({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(vocabulary, ...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: vocabulary.code }));
-				options?.onSuccess?.(vocabulary, ...args);
-			},
+		...options,
+		onSuccess(vocabulary, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: vocabulary.code }) });
+			options?.onSuccess?.(vocabulary, ...args);
 		},
-	);
+	});
 }
 
 export namespace UseDeleteVocabulary {
@@ -250,20 +251,18 @@ export function useDeleteVocabulary(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters: UseDeleteVocabulary.Variables) => {
+	return useMutation({
+		mutationFn: (parameters: UseDeleteVocabulary.Variables) => {
 			return deleteVocabulary({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseSetVocabularyToClosed {
@@ -281,20 +280,18 @@ export function useSetVocabularyToClosed(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters) => {
+	return useMutation({
+		mutationFn: (parameters) => {
 			return setVocabularyClosed({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseSetVocabularyToOpen {
@@ -308,26 +305,24 @@ export function useSetVocabularyToOpen(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters) => {
+	return useMutation({
+		mutationFn: (parameters) => {
 			return setVocabularyOpen({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.code }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.code }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useConcept<TData = GetConcept.Response>(
 	params: GetConcept.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetConcept.Response,
 		Error,
 		TData,
@@ -335,13 +330,13 @@ export function useConcept<TData = GetConcept.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.concept.detail(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.concept.detail(params, session),
+		queryFn: ({ signal }) => {
 			return getConcept(params, session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export namespace UseCreateConcept {
@@ -357,20 +352,18 @@ export function useCreateConcept(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseCreateConcept.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseCreateConcept.Variables) => {
 			return createConcept({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.vocabularyCode }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.vocabularyCode }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export namespace UseUpdateConcept {
@@ -386,23 +379,24 @@ export function useUpdateConcept(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		({ data, ...parameters }: UseUpdateConcept.Variables) => {
+	return useMutation({
+		mutationFn: ({ data, ...parameters }: UseUpdateConcept.Variables) => {
 			return updateConcept({ ...params, ...parameters }, data, session);
 		},
-		{
-			...options,
-			onSuccess(concept, ...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: concept.vocabulary.code }));
-				queryClient.invalidateQueries(
-					keys.concept.detail({ code: concept.code, vocabularyCode: concept.vocabulary.code }),
-				);
-				options?.onSuccess?.(concept, ...args);
-			},
+		...options,
+		onSuccess(concept, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: concept.vocabulary.code }) });
+			queryClient.invalidateQueries({
+				queryKey: keys.concept.detail({
+					code: concept.code,
+					vocabularyCode: concept.vocabulary.code,
+				}),
+			});
+			options?.onSuccess?.(concept, ...args);
 		},
-	);
+	});
 }
 
 export namespace UseDeleteConcept {
@@ -416,28 +410,26 @@ export function useDeleteConcept(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters) => {
+	return useMutation({
+		mutationFn: (parameters) => {
 			return deleteConcept({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.vocabularyCode }));
-				queryClient.invalidateQueries(
-					keys.concept.detail({ code: params.code, vocabularyCode: params.vocabularyCode }),
-				);
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.vocabularyCode }) });
+			queryClient.invalidateQueries({
+				queryKey: keys.concept.detail({ code: params.code, vocabularyCode: params.vocabularyCode }),
+			});
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export function useConceptRelations<TData = GetConceptRelations.Response>(
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		GetConceptRelations.Response,
 		Error,
 		TData,
@@ -445,19 +437,19 @@ export function useConceptRelations<TData = GetConceptRelations.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.relation(session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.relation(session),
+		queryFn: ({ signal }) => {
 			return getConceptRelations(session, { signal });
 		},
-		options,
-	);
+		...options,
+	});
 }
 
 export function useConceptSearch<TData = SearchConcepts.Response>(
 	params: SearchConcepts.Params,
 	auth?: AuthData,
-	options?: UseQueryOptions<
+	options?: QueryHookOptions<
 		SearchConcepts.Response,
 		Error,
 		TData,
@@ -465,42 +457,41 @@ export function useConceptSearch<TData = SearchConcepts.Response>(
 	>,
 ) {
 	const session = useSession(auth);
-	return useQuery(
-		keys.concept.search(params, session),
-		({ signal }) => {
+	return useQuery({
+		queryKey: keys.concept.search(params, session),
+		queryFn: ({ signal }) => {
 			return searchConcepts(params, session, { signal });
 		},
-		{ keepPreviousData: true, ...options },
-	);
+		placeholderData: keepPreviousData,
+		...options,
+	});
 }
 
-export function useConceptSearchInfinite<TData = SearchConcepts.Response>(
+export function useConceptSearchInfinite<TData = InfiniteData<SearchConcepts.Response>>(
 	params: SearchConcepts.Params,
 	auth?: AuthData,
-	options?: UseInfiniteQueryOptions<
+	options?: InfiniteQueryHookOptions<
 		SearchConcepts.Response,
 		Error,
 		TData,
-		SearchConcepts.Response,
 		ReturnType<typeof keys.concept.searchInfinite>
 	>,
 ) {
-	return useInfiniteQuery(
-		keys.concept.searchInfinite(params, auth),
-		({ signal, pageParam = params.page }) => {
+	return useInfiniteQuery({
+		queryKey: keys.concept.searchInfinite(params, auth),
+		queryFn: ({ signal, pageParam }) => {
 			return searchConcepts({ ...params, page: pageParam }, auth, { signal });
 		},
-		{
-			keepPreviousData: true,
-			...options,
-			getNextPageParam(lastPage, _allPages) {
-				if (lastPage.page < lastPage.pages) {
-					return lastPage.page + 1;
-				}
-				return undefined;
-			},
+		initialPageParam: params.page,
+		placeholderData: keepPreviousData,
+		...options,
+		getNextPageParam(lastPage, _allPages) {
+			if (lastPage.page < lastPage.pages) {
+				return lastPage.page + 1;
+			}
+			return undefined;
 		},
-	);
+	});
 }
 
 export namespace UseCommitSuggestedConcept {
@@ -518,23 +509,24 @@ export function useCommitSuggestedConcept(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters) => {
+	return useMutation({
+		mutationFn: (parameters) => {
 			return commitSuggestedConcept({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(concept, ...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: concept.vocabulary.code }));
-				queryClient.invalidateQueries(
-					keys.concept.detail({ code: concept.code, vocabularyCode: concept.vocabulary.code }),
-				);
-				options?.onSuccess?.(concept, ...args);
-			},
+		...options,
+		onSuccess(concept, ...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: concept.vocabulary.code }) });
+			queryClient.invalidateQueries({
+				queryKey: keys.concept.detail({
+					code: concept.code,
+					vocabularyCode: concept.vocabulary.code,
+				}),
+			});
+			options?.onSuccess?.(concept, ...args);
 		},
-	);
+	});
 }
 
 export namespace UseMergeConcepts {
@@ -548,20 +540,18 @@ export function useMergeConcepts(
 ) {
 	const queryClient = useQueryClient();
 	const session = useSession(auth);
-	return useMutation(
-		(parameters) => {
+	return useMutation({
+		mutationFn: (parameters) => {
 			return mergeConcepts({ ...params, ...parameters }, session);
 		},
-		{
-			...options,
-			onSuccess(...args) {
-				queryClient.invalidateQueries(keys.concept.search());
-				queryClient.invalidateQueries(keys.lists());
-				queryClient.invalidateQueries(keys.detail({ code: params.vocabularyCode }));
-				options?.onSuccess?.(...args);
-			},
+		...options,
+		onSuccess(...args) {
+			queryClient.invalidateQueries({ queryKey: keys.concept.search() });
+			queryClient.invalidateQueries({ queryKey: keys.lists() });
+			queryClient.invalidateQueries({ queryKey: keys.detail({ code: params.vocabularyCode }) });
+			options?.onSuccess?.(...args);
 		},
-	);
+	});
 }
 
 export type { UseCommitSuggestedConcept as UseApproveSuggestedConcept };
