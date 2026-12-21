@@ -48,7 +48,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      # installs pnpm (from `packageManager`) and node.js (from `devEngines`) in `package.json`.
+      # installs pnpm and node.js (from `devEngines`) in `package.json`.
       - name: Install pnpm and node.js
         uses: pnpm/setup@v3
         with:
@@ -56,7 +56,7 @@ jobs:
           install: false
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --frozen-lockfile --no-runtime
 
       - name: Format
         run: pnpm run format:check
