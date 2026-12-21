@@ -8,10 +8,18 @@
 # FIXME: temporarily switching to glibc based image, to investigate memory issues
 # image optimisation is also disabled temporarily
 
-# build
-FROM node:26-slim AS build
+# Exact versions resolved from the `devEngines` ranges in package.json.
+ARG NODE_VERSION
+ARG PNPM_VERSION
 
-RUN npm install --global pnpm@12.23.0
+# build
+FROM node:${NODE_VERSION:?required}-slim AS build
+
+ARG PNPM_VERSION
+
+ENV PNPM_HOME="/pnpm"
+ENV PATH="${PNPM_HOME}/bin:${PATH}"
+RUN npm install --global "pnpm@${PNPM_VERSION:?required}"
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app
@@ -23,6 +31,9 @@ COPY ./patches ./patches
 
 ENV CI=true
 ENV SKIP_INSTALL_SIMPLE_GIT_HOOKS=1
+
+# Node.js is provided by the base image.
+ENV PNPM_CONFIG_RUNTIME=false
 
 RUN pnpm fetch
 
@@ -65,7 +76,7 @@ RUN --mount=type=secret,id=KEYSTATIC_GITHUB_CLIENT_ID,uid=1000 \
 		pnpm run build
 
 # serve
-FROM node:26-slim AS serve
+FROM node:${NODE_VERSION}-slim AS serve
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app
