@@ -30,6 +30,18 @@ export function useItemFormErrorMap(): z.ZodErrorMap {
 					break;
 				}
 
+				case z.ZodIssueCode.too_big: {
+					if (typeof issue.input === "string") {
+						return {
+							message: t("authenticated.validation.too-long", {
+								maximum: Number(issue.maximum),
+								count: issue.input.length,
+							}),
+						};
+					}
+					break;
+				}
+
 				case z.ZodIssueCode.invalid_value: {
 					break;
 				}

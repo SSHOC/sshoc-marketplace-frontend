@@ -115,6 +115,7 @@
 			"empty-password": "Please enter your password.",
 			"empty-display-name": "Please enter your name.",
 			"empty-email": "Please enter your email.",
+			"too-long": "Must not be longer than {maximum, number} characters (currently {count, number}).",
 			"invalid-email": "Please provide a valid email address.",
 			"not-accepted-terms-of-service": "Accepting the Privacy policy is required."
 		},

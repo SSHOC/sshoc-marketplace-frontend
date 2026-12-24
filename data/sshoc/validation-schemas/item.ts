@@ -16,7 +16,7 @@ export const itemSourceRefSchema = z.object({
 });
 
 export const itemExternalIdInputSchema = z.object({
-	identifier: z.string().min(1),
+	identifier: z.string().min(1).max(2048),
 	identifierService: itemSourceRefSchema,
 });
 
@@ -31,20 +31,21 @@ export const relatedItemInputSchema = z.object({
 
 export const itemMediaInputSchema = z.object({
 	info: mediaDetailsRefSchema,
-	caption: z.string().optional(),
+	caption: z.string().max(255).optional(),
 	concept: conceptRefSchema.optional(),
 });
 
+/** Maximum lengths match the database columns in the backend, which responds with 500 when exceeded. */
 export const itemBaseInputSchema = z.object({
-	label: z.string().min(1),
-	version: z.string().optional(),
-	description: z.string().min(1),
+	label: z.string().min(1).max(1024),
+	version: z.string().max(255).optional(),
+	description: z.string().min(1).max(4096),
 	contributors: z.array(itemContributorRefSchema).optional(),
 	properties: z.array(propertyInputSchema).optional(),
 	externalIds: z.array(itemExternalIdInputSchema).optional(),
-	accessibleAt: z.array(z.string().url()).optional(),
+	accessibleAt: z.array(z.string().url().max(2048)).optional(),
 	source: sourceRefSchema.optional(),
-	sourceItemId: z.string().optional(),
+	sourceItemId: z.string().max(255).optional(),
 	relatedItems: z.array(relatedItemInputSchema).optional(),
 	media: z.array(itemMediaInputSchema).optional(),
 	thumbnail: itemMediaInputSchema.optional(),

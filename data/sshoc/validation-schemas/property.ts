@@ -30,7 +30,7 @@ export const propertyInputScalarSchema = z.lazy(() =>
 				),
 			}),
 			// concept: z.never(),
-			value: z.string().min(1),
+			value: z.string().min(1).max(2048),
 		})
 		// TODO: Use `superRefine` to add custom error type.
 		// TODO: could also add more types to discriminated union which can be checked individually,

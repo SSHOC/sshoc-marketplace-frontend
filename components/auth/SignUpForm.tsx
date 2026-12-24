@@ -15,6 +15,9 @@ import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { LoadingIndicator } from "@/lib/core/ui/LoadingIndicator/LoadingIndicator";
 import { isEmail, isNonEmptyString } from "@/lib/utils";
 
+/** Matches the database columns in the backend, which responds with 500 when exceeded. */
+const maxLength = 255;
+
 export type SignUpFormValues = OAuthRegistrationInput;
 
 export function SignUpForm(): ReactNode {
@@ -45,12 +48,22 @@ export function SignUpForm(): ReactNode {
 
 		if (!isNonEmptyString(formValues.displayName)) {
 			errors.displayName = t("common.auth.validation.empty-display-name");
+		} else if (formValues.displayName.length > maxLength) {
+			errors.displayName = t("common.auth.validation.too-long", {
+				maximum: maxLength,
+				count: formValues.displayName.length,
+			});
 		}
 
 		if (!isNonEmptyString(formValues.email)) {
 			errors.email = t("common.auth.validation.empty-email");
 		} else if (!isEmail(formValues.email)) {
 			errors.email = t("common.auth.validation.invalid-email");
+		} else if (formValues.email.length > maxLength) {
+			errors.email = t("common.auth.validation.too-long", {
+				maximum: maxLength,
+				count: formValues.email.length,
+			});
 		}
 
 		if (formValues.acceptedRegulations !== true) {

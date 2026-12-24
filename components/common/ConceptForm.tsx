@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ConceptFormControls } from "@/components/common/ConceptFormControls";
 import { FormSection } from "@/components/common/FormSection";
 import { useConceptFormFields } from "@/components/common/useConceptFormFields";
+import { useItemFormErrorMap } from "@/components/item-form/useItemFormErrorMap";
 import type { PropertyType } from "@/data/sshoc/api/property";
 import type { ConceptInput, Vocabulary } from "@/data/sshoc/api/vocabulary";
 import {
@@ -30,6 +31,7 @@ export function ConceptForm(props: ConceptFormProps): ReactNode {
 	const { initialValues, name, onCancel, onSubmit, propertyType } = props;
 
 	const fields = useConceptFormFields();
+	const errorMap = useItemFormErrorMap();
 
 	return (
 		<Form
@@ -39,6 +41,7 @@ export function ConceptForm(props: ConceptFormProps): ReactNode {
 			validate={async (values) => {
 				const result = await validateSchema(
 					conceptInputSchema.merge(z.object({ vocabulary: vocabularyRefSchema })),
+					errorMap,
 				)(
 					// @ts-expect-error Ensure the validation error is put on `vocabulary.code`, not `vocabulary`.
 					{ vocabulary: {}, ...values },

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { FormSection } from "@/components/common/FormSection";
 import { MediaUploadFormControls } from "@/components/item-form/MediaUploadFormControls";
+import { useItemFormErrorMap } from "@/components/item-form/useItemFormErrorMap";
 import type { MediaUploadFormFields } from "@/components/item-form/useMediaUploadFormFields";
 import { useMediaUploadFormFields } from "@/components/item-form/useMediaUploadFormFields";
 import type { ItemMediaInput } from "@/data/sshoc/api/item";
@@ -34,6 +35,7 @@ export function MediaUploadForm(props: MediaUploadFormProps): ReactNode {
 
 	const t = useTranslations();
 	const fields = useMediaUploadFormFields();
+	const itemFormErrorMap = useItemFormErrorMap();
 
 	const errorMap: z.ZodErrorMap = function errorMap(issue) {
 		switch (issue.code) {
@@ -55,7 +57,7 @@ export function MediaUploadForm(props: MediaUploadFormProps): ReactNode {
 				break;
 		}
 
-		return undefined;
+		return itemFormErrorMap(issue);
 	};
 
 	return (
