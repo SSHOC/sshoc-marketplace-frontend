@@ -23,10 +23,10 @@ export const relatedConceptInputSchema = z.object({
 });
 
 export const conceptInputSchema = z.object({
-	label: z.string().min(1),
-	notation: z.string().optional(),
-	definition: z.string().optional(),
-	uri: z.string().url().optional(),
+	label: z.string().min(1).max(255),
+	notation: z.string().max(255).optional(),
+	definition: z.string().max(4096).optional(),
+	uri: z.string().url().max(2048).optional(),
 	relatedConcepts: z.array(relatedConceptInputSchema).optional(),
 });
 

@@ -6,9 +6,9 @@ export const sourceRefSchema = z.object({
 
 export const sourceInputSchema = z
 	.object({
-		label: z.string().min(1),
-		url: z.string().url(),
-		urlTemplate: z.string().url(),
+		label: z.string().min(1).max(255),
+		url: z.string().url().max(255),
+		urlTemplate: z.string().url().max(255),
 	})
 	.refine(
 		(data) => {

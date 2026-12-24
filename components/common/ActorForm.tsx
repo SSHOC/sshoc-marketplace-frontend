@@ -9,6 +9,7 @@ import { FormRecordRemoveButton } from "@/components/common/FormRecordRemoveButt
 import { FormSection } from "@/components/common/FormSection";
 import type { ActorFormFields } from "@/components/common/useActorFormFields";
 import { useActorFormFields } from "@/components/common/useActorFormFields";
+import { useItemFormErrorMap } from "@/components/item-form/useItemFormErrorMap";
 import type { ActorExternalIdInput, ActorInput } from "@/data/sshoc/api/actor";
 import { useActorSources } from "@/data/sshoc/hooks/actor";
 import { actorInputSchema } from "@/data/sshoc/validation-schemas/actor";
@@ -32,13 +33,14 @@ export function ActorForm(props: ActorFormProps): ReactNode {
 	const { initialValues, name, onCancel, onSubmit } = props;
 
 	const fields = useActorFormFields();
+	const errorMap = useItemFormErrorMap();
 
 	return (
 		<Form
 			initialValues={initialValues}
 			name={name}
 			onSubmit={onSubmit}
-			validate={validateSchema(actorInputSchema)}
+			validate={validateSchema(actorInputSchema, errorMap)}
 		>
 			<FormSection>
 				<FormTextField {...fields.name} />

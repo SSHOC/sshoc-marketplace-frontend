@@ -14,14 +14,14 @@ export const actorRoleRefSchema = z.object({
 
 export const actorExternalIdInputSchema = z.object({
 	identifierService: actorSourceRefSchema,
-	identifier: z.string().min(1),
+	identifier: z.string().min(1).max(2048),
 });
 
 export const actorInputSchema = z.object({
-	name: z.string().min(1),
+	name: z.string().min(1).max(255),
 	externalIds: z.array(actorExternalIdInputSchema).optional(),
-	website: z.string().url().optional(),
-	email: z.string().email().optional(),
+	website: z.string().url().max(255).optional(),
+	email: z.string().email().max(255).optional(),
 	affiliations: z.array(actorRefSchema).optional(),
 });
 

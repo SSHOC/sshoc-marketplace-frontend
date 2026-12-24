@@ -9,7 +9,7 @@ export const mediaDetailsRefSchema = z.object({
 });
 
 export const mediaLocationInputSchema = z.object({
-	sourceUrl: z.string().url(),
+	sourceUrl: z.string().url().max(1024),
 });
 
 export const mediaSourceInputSchema = z.object({
@@ -37,8 +37,8 @@ export const mediaUploadSchema =
 	z
 		.object({
 			file: z.any().optional(),
-			sourceUrl: z.string().url().optional(),
-			caption: z.string().optional(),
+			sourceUrl: z.string().url().max(1024).optional(),
+			caption: z.string().max(255).optional(),
 			concept: conceptRefSchema.optional(),
 		})
 		.refine(
