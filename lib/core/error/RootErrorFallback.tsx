@@ -1,13 +1,13 @@
 import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { useError } from "@stefanprobst/next-error-boundary";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
 import { type ReactNode, useEffect } from "react";
 
 import { SignInForm } from "@/components/auth/SignInForm";
 import { ErrorMessage } from "@/components/common/ErrorMessage";
 import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { AuthorizationError } from "@/lib/core/error/AuthorizationError";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 
 export function RootErrorFallback(): ReactNode {

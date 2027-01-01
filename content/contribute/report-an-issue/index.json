@@ -1,0 +1,34 @@
+{
+	"title": "Report an issue",
+	"toc": false,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Any issue you find browsing the Marketplace and you don’t want to or can’t correct on your own may be signaled with our report an issue function. Through "
+					},
+					{
+						"type": "text",
+						"text": "this form",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/contact?subject=Report+an+issue"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " the issue reaches the attention of the editorial team. If you have a question or if you are interested in curating more items of the Marketplace or if you have a source with a larger quantity of records, you may indicate this also via the form."
+					}
+				]
+			}
+		]
+	}
+}

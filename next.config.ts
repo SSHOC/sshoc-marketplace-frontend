@@ -1,3 +1,4 @@
+import { withCms } from "@acdh-oeaw/cms/next/config";
 import { log } from "@acdh-oeaw/lib";
 import createBundleAnalyzer from "@next/bundle-analyzer";
 import type { NextConfig as Config } from "next";
@@ -116,6 +117,7 @@ const config: NextConfig = {
 		unoptimized: true,
 	},
 	output: "standalone",
+	partialPrefetching: true,
 	poweredByHeader: false,
 	/**
 	 * React Spectrum currently has issues with `StrictMode`.
@@ -126,8 +128,8 @@ const config: NextConfig = {
 	redirects() {
 		const redirects: Awaited<ReturnType<NonNullable<Config["redirects"]>>> = [
 			{
-				source: "/admin",
-				destination: "/keystatic",
+				source: "/keystatic/:path*",
+				destination: "/admin",
 				permanent: false,
 			},
 			{
@@ -159,6 +161,6 @@ const config: NextConfig = {
 };
 
 // The bundle analyzer uses Webpack; regular development and builds use Turbopack.
-export default env.BUNDLE_ANALYZER === "enabled"
-	? createBundleAnalyzer({ enabled: true })(config)
-	: config;
+export default withCms(
+	env.BUNDLE_ANALYZER === "enabled" ? createBundleAnalyzer({ enabled: true })(config) : config,
+);

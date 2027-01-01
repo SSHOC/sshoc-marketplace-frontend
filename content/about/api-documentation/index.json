@@ -1,0 +1,1382 @@
+{
+	"title": "API Documentation",
+	"toc": true,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "API documentation"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace also includes an Application Programming Interface (API), which is opened for anyone to use. Some of the functionalities are closed, but most are opened, such as searching and retrieving detailed information on all items of the Marketplace."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "You can inspect the API Swagger documentation here: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/swagger-ui/index.html?url=/v3/api-docs",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/swagger-ui/index.html?url=/v3/api-docs"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The endpoint of the SSH Open Marketplace API is: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The API responses are in JSON and follow the data model that we have created for the Marketplace (see "
+					},
+					{
+						"type": "text",
+						"text": "“Data model” section",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:about-pages/implementation#data-model"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ")."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example, you can request a description of all the “tools and services” that the SSH Open Marketplace provides at "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/tools-services",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/tools-services"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The following documentation provides API user stories and easy to test API calls as examples of the API use for anyone interested in testing the approach."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Basic API calls: exploring the SSH Open Marketplace data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This section lists and provides a step-by step explanation for the most useful API calls of the SSH Open Marketplace, in read access only. Using the GET requests presented below will allow you to retrieve information from the Marketplace, using various parameters."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Items list"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "It is possible to retrieve the list of Marketplace items by type."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For example, as a trainer in digital methods, you are interested in retrieving the list of all the “training materials” of the Marketplace, so that you can display the list on your own teaching blog. To retrieve all the training materials listed in the SSH Open Marketplace, you can use the following API request: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/training-materials",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/training-materials"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Because there is a limited  number of results per page, you can access the next pages as follows: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/training-materials?page=2",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/training-materials?page=2"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Testing different calls in the box below will allow you to look into the different API calls to retrieve Marketplace items by type."
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Retrieve items by type",
+					"pathname": "/api/item-search",
+					"params": [
+						{
+							"id": "param-1",
+							"type": "select",
+							"data": {
+								"label": "Category",
+								"id": "categories",
+								"placeholder": "Category",
+								"options": [
+									{
+										"id": "tool-or-service",
+										"label": "Tools or services"
+									},
+									{
+										"id": "training-material",
+										"label": "Training materials"
+									},
+									{
+										"id": "dataset",
+										"label": "Datasets"
+									},
+									{
+										"id": "publication",
+										"label": "Publications"
+									},
+									{
+										"id": "workflow",
+										"label": "Workflows"
+									}
+								]
+							}
+						},
+						{
+							"id": "param-2",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Items search"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The "
+					},
+					{
+						"type": "text",
+						"text": "/api/item-search",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " query is a powerful one and supports a number of parameters to refine the search. Some basic examples of its use are described below."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As a researcher in Digital Humanities interested in network analysis, you want to retrieve all the items in the Marketplace using (in their label or description) a specific term, such as for example “Gephi”. The API request to use for this example is the following: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?q=gephi",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?q=gephi"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". And you can try out other terms in the widget below."
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Item search",
+					"pathname": "/api/item-search",
+					"params": [
+						{
+							"id": "param-3",
+							"type": "text",
+							"data": {
+								"label": "Search",
+								"id": "q",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-4",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "More parameters can be added to the query, you can for example choose the item type you want to concentrate on, by adding a category type. So if you only want to search for publications using “Gephi”, you will use the following query: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?q=gephi&categories=publication",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?q=gephi&categories=publication"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Item search & Item category",
+					"pathname": "/api/item-search",
+					"params": [
+						{
+							"id": "param-5",
+							"type": "text",
+							"data": {
+								"label": "Search",
+								"id": "q",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-6",
+							"type": "select",
+							"data": {
+								"label": "Category",
+								"id": "categories",
+								"placeholder": "Category",
+								"options": [
+									{
+										"id": "tool-or-service",
+										"label": "Tools or services"
+									},
+									{
+										"id": "training-material",
+										"label": "Training materials"
+									},
+									{
+										"id": "dataset",
+										"label": "Datasets"
+									},
+									{
+										"id": "publication",
+										"label": "Publications"
+									},
+									{
+										"id": "workflow",
+										"label": "Workflows"
+									}
+								]
+							}
+						},
+						{
+							"id": "param-7",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "More specific searches can also be undertaken using some of the parameters of this API call."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As an open science officer, you are interested in retrieving all the items in the Marketplace using open licenses. An initial call can give you the list of items using the license field (i.e. for which the license field is not empty): "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?d.license=%5B*%20TO%20*%5D",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?d.license=%5B*%20TO%20*%5D"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Then, instead of looking for all licenses referenced, you want to restrict the search to items using the "
+					},
+					{
+						"type": "text",
+						"text": "Creative Commons Attribution 4.0 International",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://spdx.org/licenses/CC-BY-4.0"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " license and this call can help you: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?d.license=%22Creative%20Commons%20Attribution%204.0%20International%22",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?d.license=%22Creative%20Commons%20Attribution%204.0%20International%22"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Item search on specific fields",
+					"pathname": "/api/item-search",
+					"params": [
+						{
+							"id": "param-8",
+							"type": "text",
+							"data": {
+								"label": "Source",
+								"id": "d.source",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-9",
+							"type": "text",
+							"data": {
+								"label": "Contributor",
+								"id": "d.contributor",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-10",
+							"type": "text",
+							"data": {
+								"label": "License",
+								"id": "d.license",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-11",
+							"type": "text",
+							"data": {
+								"label": "Journal",
+								"id": "d.journal",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-12",
+							"type": "text",
+							"data": {
+								"label": "Resource category",
+								"id": "d.resource-category",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-13",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "A complementary parameter allows users to search among faceted fields such as activity, keyword or language."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As a DARIAH officer, you are interested in retrieving all the items tagged as “DARIAH national resource”. This tag is a keyword in the SSH Open Marketplace and the following call will give you the results you’re looking for "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?f.keyword=DARIAH%20National%20Resource",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?f.keyword=DARIAH%20National%20Resource"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Item search on faceted fields",
+					"pathname": "/api/item-search",
+					"params": [
+						{
+							"id": "param-14",
+							"type": "text",
+							"data": {
+								"label": "Activity",
+								"id": "f.activity",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-15",
+							"type": "text",
+							"data": {
+								"label": "Keyword",
+								"id": "f.keyword",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-16",
+							"type": "text",
+							"data": {
+								"label": "Language",
+								"id": "f.language",
+								"placeholder": "Search term"
+							}
+						},
+						{
+							"id": "param-17",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Note that it is also possible to mix the "
+					},
+					{
+						"type": "text",
+						"text": "d",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "f",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " parameters in one query, such as for example: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?d.resource-category=%22Repository%22&f.keyword=DARIAH%20National%20Resource",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?d.resource-category=%22Repository%22&f.keyword=DARIAH%20National%20Resource"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Vocabulary & concepts search"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "As a researcher in Palaeography, you are interested in digital resources and methods associated with your discipline. A standard item search via "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?q=Palaeography"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " would give you some results, but you want to understand if some items are specifically tagged as Palaegraphic resources. Thanks to the concept search API call allowing the exploration of all the concept used in the "
+					},
+					{
+						"type": "text",
+						"text": "13 controlled vocabularies",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:contribute-pages/metadata-guidelines#vocabularies"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " of the SSH Open Marketplace, you can first understand that “Palaeography” is an existing concept in the discipline vocabulary of the Marketplace: "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/concept-search?q=Palaeography"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "apiEndpoint",
+				"attrs": {
+					"title": "Concept search among the SSH Open marketplace vocabularies",
+					"pathname": "/api/concept-search",
+					"params": [
+						{
+							"id": "param-18",
+							"type": "text",
+							"data": {
+								"label": "Search",
+								"id": "q",
+								"placeholder": "Search concept"
+							}
+						},
+						{
+							"id": "param-19",
+							"type": "select",
+							"data": {
+								"label": "Page",
+								"id": "page",
+								"placeholder": "Page",
+								"options": [
+									{
+										"id": "1",
+										"label": "Page 1"
+									},
+									{
+										"id": "2",
+										"label": "Page 2"
+									},
+									{
+										"id": "3",
+										"label": "Page 3"
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Using then the advanced item search query "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/item-search?d.discipline=Palaeography"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " you understand that no items is tagged yet with the Palaeography discipline concept and you decide to tag your favorite resources - IIIF Universal Viewer; Kraken and Transkribus - with your discipline, following the "
+					},
+					{
+						"type": "text",
+						"text": "“enrich an item” guidelines",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:contribute-pages/enrich-an-individual-item"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " or via the API, see Managing items section below."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Advanced API calls - editing the SSH Open Marketplace data"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This section lists and provides a step-by step explanation for the most useful API calls of the SSH Open Marketplace for authenticated users. Using the "
+					},
+					{
+						"type": "text",
+						"text": "POST",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "PUT",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "DELETE",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " requests presented below will allow you to make changes to the Marketplace data, using various parameters."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Some of the endpoints presented below are accessible to authenticated contributors, but most of the following endpoints are of interest for moderator and/or administrator user roles."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "API authentication"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The API includes some endpoints that are only accessible to logged in users. To use them, you need to ask for a JWT (JSON Web Token) to the authentication endpoint and then use the Token to connect to the other endpoint, by passing the Token as a Bearer Authentication."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Example:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "curl -i --request POST \\\n  --url 'https://sshoc-marketplace-api.acdh-dev.oeaw.ac.at/api/auth/sign-in' \\\n  --header 'Content-Type: application/json' \\\n  --data-raw '{\"username\": \"MyUsername\", \"password\": \"MyPassword\"}'"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Will respond with a token as such:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": null
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Authorization: Bearer xxxyyyyzzzhfdsklmgdflkngfdngdfklngfdfgdf,gfdngfndkljgn"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "And this is then used in the following requests to prove you are authenticated, for example:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "bash"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "curl --request DELETE \\\n  --url 'https://sshoc-marketplace-api.acdh-dev.oeaw.ac.at/api/datasets/3752' \\\n  --header 'Authorization: Bearer xxxyyyyzzzhfdsklmgdflkngfdngdfklngfdfgdf,gfdngfndkljgn' \\"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Once you are authenticated, you can perform different actions on the data via the API."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Managing items"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 5
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Contributor suggesting a new item"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After proper authentication (see section above), a contributor can suggest a new item using the token. The example below describes the creation of a new tool. The API call is the following: "
+					},
+					{
+						"type": "text",
+						"text": "POST api/tools-services",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This "
+					},
+					{
+						"type": "text",
+						"text": "POST api/tools-services",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " needs to be sent with a JSON as input including at least a label and a description. Additional values can also be added based on the following structure:"
+					}
+				]
+			},
+			{
+				"type": "codeBlock",
+				"attrs": {
+					"language": "json"
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "{\n  \"label\": \"kraken\",\n  \"description\": \"kraken is a turn-key OCR system optimized for historical and non-Latin script material.\"\n}"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Result",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ": New item stored in the database with the status "
+					},
+					{
+						"type": "text",
+						"text": "SUGGESTED",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "disclosure",
+				"attrs": {
+					"title": "API response",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "json"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "{\n  \"id\": 42054,\n  \"category\": \"tool-or-service\",\n  \"label\": \"kraken\",\n  \"persistentId\": \"L4500r\",\n  \"lastInfoUpdate\": \"2022-09-08T14:24:44+0000\",\n  \"status\": \"suggested\",\n  \"informationContributor\": {\n    \"id\": 3,\n    \"username\": \"Contributor\",\n    \"displayName\": \"Contributor\",\n    \"status\": \"enabled\",\n    \"registrationDate\": \"2021-05-28T15:28:06+0000\",\n    \"role\": \"contributor\",\n    \"config\": true\n  },\n  \"description\": \"kraken is a turn-key OCR system optimized for historical and non-Latin script material.\",\n  \"contributors\": [],\n  \"properties\": [],\n  \"externalIds\": [],\n  \"accessibleAt\": [],\n  \"relatedItems\": [],\n  \"media\": []\n}"
+									}
+								]
+							}
+						]
+					}
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 5
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Contributor suggesting changes to an existing item"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "After proper authentication (see section above), a contributor can suggest changes to an existing item using the token. The example below describes the addition of a new property to an existing training material. The API call to use is: "
+					},
+					{
+						"type": "text",
+						"text": "PUT api/training-materials/{persistentId}",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This "
+					},
+					{
+						"type": "text",
+						"text": "PUT api/training-materials/{persistentId}",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " needs to be sent with a JSON as input including the result of the corresponding "
+					},
+					{
+						"type": "text",
+						"text": "GET api/training-materials/{persistentId}",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and the changes the contributor wants to suggest."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 1: "
+					},
+					{
+						"type": "text",
+						"text": "GET api/training-materials/{persistentId}",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". In this example, the contributor wishes to edit the CloudCompare - Tutorials Video item (ID: "
+					},
+					{
+						"type": "text",
+						"text": "ejzW3x",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "): "
+					},
+					{
+						"type": "text",
+						"text": "https://marketplace-api.sshopencloud.eu/api/training-materials/ejzW3x",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://marketplace-api.sshopencloud.eu/api/training-materials/ejzW3x"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 2: Copy the body of the GET call"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Step 3: PUT api/training-materials/ejzW3x . The contributor pastes in the body the result of the GET call and add the changes they want to introduce. In our case, the contributor wishes to add the “3d” keyword to the CloudCompare training."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Result",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ": New version of an existing item stored in the database with the status "
+					},
+					{
+						"type": "text",
+						"text": "SUGGESTED",
+						"marks": [
+							{
+								"type": "code"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "disclosure",
+				"attrs": {
+					"title": "API response",
+					"content": {
+						"type": "doc",
+						"content": [
+							{
+								"type": "codeBlock",
+								"attrs": {
+									"language": "json"
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "{\n  \"id\": 40331,\n  \"category\": \"training-material\",\n  \"label\": \"CloudCompare - Tutorials Video\",\n  \"persistentId\": \"ejzW3x\",\n  \"lastInfoUpdate\": \"2022-01-17T14:15:03+0000\",\n  \"status\": \"approved\",\n  \"informationContributor\": {\n    \"id\": 65,\n    \"username\": \"4ea88b26c3275dbb81ef7ec4f4c5869ce4c0e751268125e9361f0f36e542fb18@dariah.eu\",\n    \"displayName\": \"Laure Barbot\",\n    \"status\": \"enabled\",\n    \"registrationDate\": \"2021-07-28T07:54:55+0000\",\n    \"role\": \"moderator\",\n    \"config\": false\n  },\n  \"description\": \"Video tutorials related to CloudCompare\",\n  \"contributors\": [\n    {\n      \"actor\": {\n        \"id\": 1593,\n        \"name\": \"Eugene Liscio\",\n        \"externalIds\": [],\n        \"affiliations\": []\n      },\n      \"role\": {\n        \"code\": \"author\",\n        \"label\": \"Author\",\n        \"ord\": 2\n      }\n    }\n  ],\n  \"properties\": [\n    {\n      \"type\": {\n        \"code\": \"language\",\n        \"label\": \"Language\",\n        \"type\": \"concept\",\n        \"groupName\": \"Categorisation\",\n        \"hidden\": false,\n        \"ord\": 20,\n        \"allowedVocabularies\": [\n          {\n            \"code\": \"iso-639-3\",\n            \"scheme\": \"https://vocabs.acdh.oeaw.ac.at/iso6393/Schema\",\n            \"namespace\": \"https://vocabs.acdh.oeaw.ac.at/iso6393/\",\n            \"label\": \"ISO 639-3 Language Codes\",\n            \"closed\": true\n          }\n        ]\n      },\n      \"concept\": {\n        \"code\": \"eng\",\n        \"vocabulary\": {\n          \"code\": \"iso-639-3\",\n          \"scheme\": \"https://vocabs.acdh.oeaw.ac.at/iso6393/Schema\",\n          \"namespace\": \"https://vocabs.acdh.oeaw.ac.at/iso6393/\",\n          \"label\": \"ISO 639-3 Language Codes\",\n          \"closed\": true\n        },\n        \"label\": \"English\",\n        \"notation\": \"\",\n        \"uri\": \"https://vocabs.acdh.oeaw.ac.at/iso6393/eng\",\n        \"candidate\": false\n      }\n    },\n    {\n      \"type\": {\n        \"code\": \"keyword\",\n        \"label\": \"Keyword\",\n        \"type\": \"concept\",\n        \"groupName\": \"Categorisation\",\n        \"hidden\": false,\n        \"ord\": 18,\n        \"allowedVocabularies\": [\n          {\n            \"code\": \"sshoc-keyword\",\n            \"scheme\": \"https://vocabs.dariah.eu/sshoc-keyword/Schema\",\n            \"namespace\": \"https://vocabs.dariah.eu/sshoc-keyword/\",\n            \"label\": \"Keywords from SSHOC MP\",\n            \"closed\": false\n          }\n        ]\n      },\n      \"concept\": {\n        \"code\": \"3d\",\n        \"vocabulary\": {\n          \"code\": \"sshoc-keyword\",\n          \"scheme\": \"https://vocabs.dariah.eu/sshoc-keyword/Schema\",\n          \"namespace\": \"https://vocabs.dariah.eu/sshoc-keyword/\",\n          \"label\": \"Keywords from SSHOC MP\",\n          \"closed\": false\n        },\n        \"label\": \"3D\",\n        \"notation\": \"\",\n        \"uri\": \"https://vocabs.dariah.eu/sshoc-keyword/3d\",\n        \"candidate\": false\n      }\n    }\n  ],\n  \"externalIds\": [],\n  \"accessibleAt\": [\"http://www.danielgm.net/cc/tutorials.html\"],\n  \"source\": {\n    \"id\": 3,\n    \"label\": \"SSK Zotero Resources\",\n    \"url\": \"https://www.zotero.org/groups/427927/ssk-parthenos\",\n    \"urlTemplate\": \"https://api.zotero.org/groups/427927/items/{source-item-id}\"\n  },\n  \"sourceItemId\": \"JVFDSGD7\",\n  \"relatedItems\": [\n    {\n      \"id\": 40330,\n      \"persistentId\": \"Ruek2W\",\n      \"category\": \"tool-or-service\",\n      \"label\": \"CloudCompare - Documentation\",\n      \"description\": \"Documentation about CloudCompare\",\n      \"relation\": {\n        \"code\": \"is-related-to\",\n        \"label\": \"Is related to\",\n        \"inverseOf\": \"relates-to\"\n      }\n    }\n  ],\n  \"media\": []\n}"
+									}
+								]
+							}
+						]
+					}
+				}
+			}
+		]
+	}
+}

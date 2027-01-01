@@ -44,10 +44,6 @@ ARG NEXT_PUBLIC_APP_BASE_URL
 ARG NEXT_PUBLIC_BOTS
 ARG NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 # ARG NEXT_PUBLIC_IMPRINT_SERVICE_BASE_URL
-ARG NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG
-ARG NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO_NAME
-ARG NEXT_PUBLIC_KEYSTATIC_GITHUB_REPO_OWNER
-ARG NEXT_PUBLIC_KEYSTATIC_MODE
 ARG NEXT_PUBLIC_MATOMO_BASE_URL
 ARG NEXT_PUBLIC_MATOMO_ID
 # ARG NEXT_PUBLIC_REDMINE_ID
@@ -65,13 +61,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 
 # to mount secrets which need to be available at build time
 # @see https://docs.docker.com/build/building/secrets/
-RUN --mount=type=secret,id=KEYSTATIC_GITHUB_CLIENT_ID,uid=1000 \
-		--mount=type=secret,id=KEYSTATIC_GITHUB_CLIENT_SECRET,uid=1000 \
-		--mount=type=secret,id=KEYSTATIC_SECRET,uid=1000 \
-		--mount=type=secret,id=GITHUB_TOKEN,uid=1000 \
-		KEYSTATIC_GITHUB_CLIENT_ID=$(cat /run/secrets/KEYSTATIC_GITHUB_CLIENT_ID) \
-		KEYSTATIC_GITHUB_CLIENT_SECRET=$(cat /run/secrets/KEYSTATIC_GITHUB_CLIENT_SECRET) \
-		KEYSTATIC_SECRET=$(cat /run/secrets/KEYSTATIC_SECRET) \
+RUN --mount=type=secret,id=GITHUB_TOKEN,uid=1000 \
 		GITHUB_TOKEN=$(cat /run/secrets/GITHUB_TOKEN) \
 		pnpm run build
 
@@ -87,11 +77,19 @@ COPY --from=build --chown=node:node /app/next.config.ts ./
 COPY --from=build --chown=node:node /app/public ./public
 COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
+# content and media are read from here, unless the cms is enabled.
+COPY --from=build --chown=node:node /app/content ./content
 
 # ensure folder is owned by node:node when mounted as volume
 RUN mkdir -p /app/.next/cache/images
 
 ENV NODE_ENV=production
+
+# by default, content is read-only, and only changes with a new image. to enable the cms, set
+# `CMS_MODE="github"`, and provide its credentials, at runtime.
+# @see `.env.local.example`
+ENV CMS_MODE=local
+ENV CMS_GITHUB_REPOSITORY=SSHOC/sshoc-marketplace-frontend
 
 EXPOSE 3000
 

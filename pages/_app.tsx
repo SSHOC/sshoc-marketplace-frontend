@@ -3,7 +3,7 @@ import "react-toastify/dist/ReactToastify.css";
 import "@/styles/index.css";
 
 import { isNonEmptyString } from "@acdh-oeaw/lib";
-import { ErrorBoundary, useError } from "@stefanprobst/next-error-boundary";
+import { ErrorBoundary } from "@stefanprobst/next-error-boundary";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { NextWebVitalsMetric } from "next/app";
 import Head from "next/head";
@@ -12,15 +12,13 @@ import { Fragment, type ReactNode } from "react";
 import { defaultLocale } from "@/config/i18n.config";
 import { googleSiteId } from "@/config/site.config";
 import metadata from "@/content/metadata/index.json";
-import { getErrorMessage } from "@/data/sshoc/utils/get-error-message";
 import { reportPageView } from "@/lib/core/analytics/analytics-service";
 import { AnalyticsScript } from "@/lib/core/analytics/AnalyticsScript";
+import { ErrorFallback } from "@/lib/core/app/ErrorFallback";
 import { ContextProviders } from "@/lib/core/app/Providers";
 import type { AppProps, GetLayout } from "@/lib/core/app/types";
 import { RootErrorBoundary } from "@/lib/core/error/RootErrorBoundary";
 import { PageLayout } from "@/lib/core/layouts/PageLayout";
-import { Centered } from "@/lib/core/ui/Centered/Centered";
-import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 import * as fonts from "@/lib/fonts";
 import { createSiteUrl } from "@/lib/utils/create-site-url";
 
@@ -77,20 +75,6 @@ export default function App(props: AppProps): ReactNode {
 				</ContextProviders>
 			</ErrorBoundary>
 		</Fragment>
-	);
-}
-
-function ErrorFallback() {
-	const { error } = useError();
-
-	return (
-		<FullPage>
-			<Centered>
-				<div role="alert">
-					<p>{getErrorMessage(error) ?? "Something went wrong."}</p>
-				</div>
-			</Centered>
-		</FullPage>
 	);
 }
 

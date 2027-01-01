@@ -7,10 +7,8 @@ interface FigureProps {
 	alignment?: FigureAlignment;
 	alt?: string;
 	children?: ReactNode;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
 	height?: number;
 	src: string;
-	/** Maybe added by `with-image-sizes` mdx plugin. */
 	width?: number;
 }
 

@@ -10,7 +10,7 @@ import { useSubmitContactForm } from "@/components/contact/useSubmitContactForm"
 import { createQueryClient } from "@/lib/core/query/create-query-client";
 import common from "@/messages/en/common.json";
 
-vi.mock("next/router", () => ({ useRouter: () => ({ isReady: false, push: vi.fn() }) }));
+vi.mock("next/compat/router", () => ({ useRouter: () => ({ isReady: false, push: vi.fn() }) }));
 
 const fetch = vi.fn<(request: Request) => Promise<Response>>();
 

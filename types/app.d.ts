@@ -41,13 +41,3 @@ type StringParams<T extends ParamsInput> = {
 		? string
 		: ReadonlyArray<string>;
 };
-
-declare module "*.mdx" {
-	import type { MDXContent } from "mdx/types";
-
-	const content: MDXContent;
-	const metadata: { title: string };
-
-	export default content;
-	export { metadata };
-}

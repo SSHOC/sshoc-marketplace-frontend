@@ -1,13 +1,14 @@
 import css from "@/components/common/TableOfContents.module.css";
 
-import type { TableOfContents as Toc } from "@acdh-oeaw/mdx-lib";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+
+import type { Heading } from "@/lib/cms/prepare-content";
 
 export interface TableOfContentsProps {
 	/** @default 2 */
 	maxDepth?: number;
-	tableOfContents: Toc;
+	tableOfContents: Array<Heading>;
 }
 
 export function TableOfContents(props: TableOfContentsProps): ReactNode {
@@ -25,7 +26,7 @@ export function TableOfContents(props: TableOfContentsProps): ReactNode {
 
 interface LevelProps {
 	depth: number;
-	entries: Toc | undefined;
+	entries: Array<Heading> | undefined;
 	maxDepth: number;
 }
 
@@ -38,10 +39,10 @@ function Level(props: LevelProps): ReactNode {
 
 	return (
 		<ol className={css["list"]} data-depth={depth > 1 ? "" : undefined} role="list">
-			{entries.map((entry, index) => {
+			{entries.map((entry) => {
 				return (
-					<li key={entry.id ?? index} className={css["list-item"]}>
-						<a href={"#" + String(entry.id)}>{entry.value}</a>
+					<li key={entry.id} className={css["list-item"]}>
+						<a href={`#${entry.id}`}>{entry.value}</a>
 						<Level entries={entry.children} depth={depth + 1} maxDepth={maxDepth} />
 					</li>
 				);

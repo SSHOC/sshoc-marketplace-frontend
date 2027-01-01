@@ -1,0 +1,1650 @@
+{
+	"title": "About the data population",
+	"toc": true,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Types of content"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are 5 main content types on the SSH Open Marketplace, which are considered to be representative for the large array of digital resources that can be found on this discovery platform."
+					}
+				]
+			},
+			{
+				"type": "grid",
+				"attrs": {
+					"layout": "one-four-columns",
+					"alignment": "stretch",
+					"items": [
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "categories-tool-or-service"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "heading",
+										"attrs": {
+											"level": 3
+										},
+										"content": [
+											{
+												"type": "text",
+												"text": "Tools & services"
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "This type of content refers to all sorts of digital services or products, such as software, applications, programs, websites, programming libraries and APIs, that make tasks easier to execute. Some of them can be accessed directly in web browsers whereas others have to be installed locally."
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Examples:",
+												"marks": [
+													{
+														"type": "italic"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (1) The "
+											},
+											{
+												"type": "text",
+												"text": "Gephi",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/tool-or-service/87wJWo"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " tool is a visualisation and exploration software for all kinds of graphs and networks. (2) The "
+											},
+											{
+												"type": "text",
+												"text": "DARIAH-DE Helpdesk (CLARIAH-DE, Text+)",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/tool-or-service/riBkMh"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a service whose team is familiar with the humanities and cultural science research processes and may likely help you along with questions falling not directly into the services/resources of the mentioned initiatives."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "categories-training-material"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "heading",
+										"attrs": {
+											"level": 3
+										},
+										"content": [
+											{
+												"type": "text",
+												"text": "Training materials"
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Tutorials, lessons or didactic resources explaining how to perform an action or highlighting the potential learning outcomes gained from using that material."
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Examples:",
+												"marks": [
+													{
+														"type": "italic"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (1) The lesson "
+											},
+											{
+												"type": "text",
+												"text": "Cleaning Data with OpenRefine",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/training-material/oaQM1D"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " which allows you to learn the principles and practice of data cleaning and how to use the OpenRefine tool. (2) The "
+											},
+											{
+												"type": "text",
+												"text": "SSHOC Webinar: CLARIN Hands-on Tutorial on Transcribing Interview Data",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/training-material/ITNpCC"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " which focuses on the role of automatic speech recognition – what are the opportunities, what are the pitfalls and to where can it be applied successfully."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "categories-workflow"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "heading",
+										"attrs": {
+											"level": 3
+										},
+										"content": [
+											{
+												"type": "text",
+												"text": "Workflows"
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Sequences of steps that one can perform on research data during their lifecycle. Workflows can be achieved by using diverse tools, resources  and methods, and the useful resources are connected to each step."
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Examples:",
+												"marks": [
+													{
+														"type": "italic"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (1) "
+											},
+											{
+												"type": "text",
+												"text": "Extract textual content from images",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/workflow/qYzKVU"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a workflow composed of 13 steps coming from the Standardization Survival Kit useful for extracting textual content from images. (2) "
+											},
+											{
+												"type": "text",
+												"text": "Intertextuality phenomena in European drama history",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/workflow/DMJlzG"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a workflow composed of 4 steps useful for analysing the relationships between the characters in a drama based on monologue/dialogue."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "categories-dataset"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "heading",
+										"attrs": {
+											"level": 3
+										},
+										"content": [
+											{
+												"type": "text",
+												"text": "Datasets"
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A dataset is an organised collection of data. It is generally associated with a unique body of work, typically covers one topic at a time and is treated as a single unit by a computer."
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Examples:",
+												"marks": [
+													{
+														"type": "italic"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (1) "
+											},
+											{
+												"type": "text",
+												"text": "Parlamint",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/dataset/9LlGMD"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " contains a collection of parliamentary datasets (corpora) in a number of languages and in a harmonized format that are processed linguistically, and indexed with popular concordancers.  (2) "
+											},
+											{
+												"type": "text",
+												"text": "CoFiF-Corpus for Finance",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/dataset/2AWjuo"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is the first corpus comprising company reports in French; the documents are collected from the 60 largest French companies listed in France’s main stock indices CAC40 and CAC Next 20."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "categories-publication"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "heading",
+										"attrs": {
+											"level": 3
+										},
+										"content": [
+											{
+												"type": "text",
+												"text": "Publications"
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Research results published in academic journals or non-peer-reviewed publication repositories such as Zenodo (our logic being that not all valuable academic production is necessarily in a traditional, peer-reviewed academic journal). The SSH Open Marketplace references "
+											},
+											{
+												"type": "text",
+												"text": "only",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " publications that can be connected to other resources (i.e. tools and services, training materials, workflows or datasets). As such, the SSH Open Marketplace is not an exhaustive collection of papers."
+											}
+										]
+									},
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Examples:",
+												"marks": [
+													{
+														"type": "italic"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (1) "
+											},
+											{
+												"type": "text",
+												"text": "PoetryLab. An Open Source Toolkit for the Analysis of Spanish Poetry Corpora",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/publication/aIYrN0"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a conference paper presented during the DH2020 Conference in which you can find an example of use of the SpaCy library (referenced as a tool in the SSH Open Marketplace). (2) "
+											},
+											{
+												"type": "text",
+												"text": "Music Encoding Initiative Guidelines",
+												"marks": [
+													{
+														"type": "italic"
+													},
+													{
+														"type": "link",
+														"attrs": {
+															"href": "/publication/8DmQJ6"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " are intended to serve as a reference tool for music encoders, and are linked to several workflows and related tools in the Marketplace."
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Inclusion criteria for adding resources: 4 questions to ask"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "In order to have high quality and high relevance content in the SSH Open Marketplace, we have established inclusion criteria for entry into the discovery platform. These apply both to individual items added manually by users, as well as to mass ingestions of entire sources (more on that below)."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Here is a list of four questions to ask before adding a resource on the SSH Open Marketplace and the ensuing inclusion criteria:"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "relevance",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the resource. The question to ask is : "
+									},
+									{
+										"type": "text",
+										"text": "will this resource be relevant to the SSH scientific community?",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " Thus, to be selected, any resource must fulfil at least two criteria: (1) scientific relevance and usefulness for SSH research and researchers and (2) pertinence to the digital methodologies used within the SSH landscape."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "technical status",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the resource. The question to ask is: "
+									},
+									{
+										"type": "text",
+										"text": "is the resource current, supported, and ideally open?",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The SSH Open Marketplace favours the uptake of Open Science workflows and open research practices. Software resources are preferably built upon open source solutions. Note: Given that the SSH Open Marketplace seeks to mirror actual research practices, commercial or non-current resources are also referenced where these are relevant for the scientific community."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "degree of compliance with Open Science",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " requirements of the resource. The question to ask is: "
+									},
+									{
+										"type": "text",
+										"text": "is the resource FAIR – Findable, Accessible, Interoperable and Re-usable - or contributing to the uptake of Open Science best practices?",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " The SSH Open Marketplace maximises the findability and re-use of data, and guides users towards tools, services or training materials that can help them in their FAIRification of workflows."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "uniqueness",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the resource The question to ask is: "
+									},
+									{
+										"type": "text",
+										"text": "is the resource already in the Marketplace?",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " If yes, there is no need to add it again, either as an individual item or with a source. Even though duplicate entries are dealt with within the Marketplace, ingesting identical (or worse almost identical) entries multiple times uses up valuable human resources that will be better put to use elsewhere considering the limited timeframe and personnel of the project"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "SSH Open Marketplace Core Principles"
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Contextualization",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is one of the "
+									},
+									{
+										"type": "text",
+										"text": "key pillars of the SSH Open Marketplace",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:about-pages/sshoc-eosc#three-pillars-for-the-development-and-functioning-of-the-ssh-open-marketplace"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". It is meant to provide a discovery portal for tools and services, while placing these tools and services in context via publications, training materials, datasets, and workflows. As such, these last four categories are indexed in the SSH Open Marketplace insofar as they can be placed in relation with tools and services, and if no relation to a tool or service exists, they should not be accepted."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Curation",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " is, alongside contextualization, a key pillar of the SSH Open Marketplace. We believe that accurate and up-to-date content is key to making the SSH Open Marketplace a rich and useful discovery portal. As such, data population and curation are at the heart of our work. Once (meta)data have been ingested in the Marketplace, we curate and enrich them thanks to a hybrid approach: automated checks are run on the ingested data, followed by manual review of the identified problems as well as of aspects that cannot be checked automatically. In this process, contributors and moderators are playing an essential role (See “How to contribute”)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Quality of the (meta)data",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": higher quality data will increase the quality of the Marketplace. This means that the more of the metadata fields in the Marketplace data model are covered by an item, the better (items with just a title and a link are inferior to ones containing a long description and maybe even a list of contributors) and the more good quality metadata in your item or source, the higher the overall quality of the item or source. "
+									},
+									{
+										"type": "text",
+										"text": "Note",
+										"marks": [
+											{
+												"type": "italic"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": currently, most publications lack metadata. This is a temporary situation, which is due to the fact that they were automatically ingested with the purpose to automatically identify relations with the other types of resources included in the SSH Open Marketplace."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Focus on primary sources:",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " in the Marketplace, we give priority to primary sources and exclude sources that only aggregate information that can be found elsewhere. Such “2nd hand metadata” introduces additional points of failure and using the primary source instead will likely result in higher quality metadata."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The "
+									},
+									{
+										"type": "text",
+										"text": "technical interface",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ": it is easier to import a source into the Marketplace if it offers a well-documented API. Considering the limited human resources of the team, sources which needed a lot of additional work before they could be fed into the ingestion pipeline are placed very low on the priority list."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "For more questions, please "
+					},
+					{
+						"type": "text",
+						"text": "contact us",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/contact"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Sources"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "During the development phase of the SSH Open Marketplace, we identified and prioritised "
+					},
+					{
+						"type": "text",
+						"text": "trusted sources",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " (i.e compliant with the Core Principles defined above) from which to gather information to populate the SSH Open Marketplace. Over the 3 years of the SSHOC project, 15 sources have been ingested for a total of over 5,000 individual items. The sources are listed below."
+					}
+				]
+			},
+			{
+				"type": "grid",
+				"attrs": {
+					"layout": "one-four-columns",
+					"alignment": "stretch",
+					"items": [
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-tapor-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "TAPoR",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://tapor.ca/home"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a long-standing gateway to tools used for text analysis and retrieval."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-programming-historian-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "Programming Historian",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://programminghistorian.org/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " publishes novice-friendly, peer-reviewed tutorials that help humanists learn a wide range of digital tools, techniques, and workflows to facilitate research and teaching."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-ssk-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "Standardisation Survival Kit",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "http://ssk.huma-num.fr/#/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " presents a collection of research use case scenarios illustrating best practices in Digital Humanities and Heritage research. The SSK website is now archived and all scenarios are directly hosted and visible from the SSH Open Marketplace."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-language-resource-switchboard-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "Language Resource Switchboard",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://switchboard.clarin.eu/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " helps you find tools that can process your data."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-dblp-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "dblp computer science bibliography",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://dblp.org/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " provides open bibliographic information on major computer science journals and proceedings. Only a subset of publications related to digital humanities is being ingested in the SSH Open Marketplace."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-eosc-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal catalogue & marketplace",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://marketplace.eosc-portal.eu/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is an integrated platform that allows easy access to plenty of services and resources for various research domains along with integrated data analytics tools. Only a subset of resources, relevant for Social Sciences and Humanities, is being ingested in the SSH Open Marketplace."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-hdata-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "Humanities Data",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://humanitiesdata.com/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " website collects and presents datasets and recipes stemming from Digital Humanities projects."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-cessda-training-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "CESSDA Training Working Group",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.cessda.eu/Training"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ", implementing one of the four strategic pillars of CESSDA, offers a wide variety of training in Research Data Management and data archiving to both researchers and data curators."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-clarin-resource-families-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "CLARIN Resource Families",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.clarin.eu/resource-families"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " are a number of curated collections of corpora and tools. They are manually put together by CLARIN with the aim to provide a user-friendly overview of existing resources within and without the CLARIN infrastructure."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-dariah-campus-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "DARIAH-Campus",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://campus.dariah.eu/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is both a discovery framework and a hosting platform for DARIAH and DARIAH-affiliated training and education materials."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-ikct-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "DARIAH member states contribute to the DARIAH distributed infrastructure with a diverse range of resources and services, and declare these in-kind contributions via the "
+											},
+											{
+												"type": "text",
+												"text": "DARIAH contribution tool",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://contrib.dariah.eu/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". A selected set of these contributions has been added to the SSH Open Marketplace."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-sshoc-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "SSHOC service catalogue",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.sshopencloud.eu/service-catalogue"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is the result of all SSHOC Work Packages to collect and consolidate the SSHOC services (or resources) offered. Based on the progressing implementation of the project, resources referenced in the catalogue are the most visible outputs of the SSHOC project."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-conversionhub-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "SSH Conversion Hub is an outcome of SSHOC WP3",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://doi.org/10.5281/zenodo.5561604"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". It allows users to search for tools that convert from one (meta-)data/file format to another one, e.g. from CSV (comma-separated values) to TEI (Text Encoding Initiative)."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "image",
+										"attrs": {
+											"image": "source-tdt-logo"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The "
+											},
+											{
+												"type": "text",
+												"text": "SSH Training Discovery Toolkit",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://training-toolkit.sshopencloud.eu"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " acts as an overview on relevant sources that hold (digital) material for trainers. For such sources, selected items are described in more detail than is useful for the SSH community and give a hint about what training material to expect from the source."
+											}
+										]
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "If you don’t see some of these sources in the Marketplace, it is because they are still in the process of being ingested. New sources are also regularly added (between 1 to 2 sources per year). As there are some criteria to comply with, please "
+					},
+					{
+						"type": "text",
+						"text": "check the Contribute section",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:contribute-pages/overview"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " if you would like to suggest new sources."
+					}
+				]
+			}
+		]
+	}
+}

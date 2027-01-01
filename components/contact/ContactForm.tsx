@@ -2,7 +2,6 @@ import css from "@/components/contact/ContactForm.module.css";
 
 import type { FormApi, SubmissionErrors } from "final-form";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
 import { type ReactNode, useMemo } from "react";
 import { useFormState } from "react-final-form";
 
@@ -14,6 +13,7 @@ import { FormButton } from "@/lib/core/form/FormButton";
 import { FormHiddenField } from "@/lib/core/form/FormHiddenField";
 import { FormTextArea } from "@/lib/core/form/FormTextArea";
 import { FormTextField } from "@/lib/core/form/FormTextField";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { useSearchParams } from "@/lib/core/navigation/useSearchParams";
 import type { MutationMetadata } from "@/lib/core/query/types";
 import { isEmail, isNonEmptyString } from "@/lib/utils";

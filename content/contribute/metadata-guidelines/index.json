@@ -1,0 +1,3833 @@
+{
+	"title": "Metadata guidelines",
+	"toc": true,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These guidelines include recommendations on metadata fields to be used while creating and/or reviewing an item entry in the SSH Open Marketplace."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The first subsection presents the fields that are mandatory and recommended depending on the type of items you want to create. A second section gives some explanations about the fields themselves - in case the title is not self-explanatory - how to fill in a field if you create an item and what you should check if you are a moderator."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Metadata status"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Mandatory",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " fields are clearly indicated in the edit forms and you won’t be able to submit an item if these fields are empty"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Recommended",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " fields are present by default in the forms, depending on the item types you want to create (i.e. if you want to create a publication, all the bibliographic metadata are included by default in the edit forms)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Optional",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " fields can be added via the edit forms."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "There are also "
+									},
+									{
+										"type": "text",
+										"text": "hidden",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " properties that are used by the moderation team in the process of curation, and these are only visible to moderators that have logged in."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "metadataTable",
+				"attrs": {
+					"columns": [
+						"Property Field",
+						"Tools & Services",
+						"Training Material",
+						"Publication",
+						"Datasets",
+						"Workflows",
+						"Steps (of a workflow)"
+					],
+					"groups": [
+						{
+							"label": "Generic Metadata",
+							"rows": [
+								{
+									"label": "label",
+									"cells": [
+										{
+											"text": "mandatory",
+											"span": 6
+										}
+									]
+								},
+								{
+									"label": "description",
+									"cells": [
+										{
+											"text": "mandatory",
+											"span": 6
+										}
+									]
+								},
+								{
+									"label": "actor",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "accessibleAt",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 4
+										}
+									]
+								},
+								{
+									"label": "externalID",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "media",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "thumbnail",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "relatedItems",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 6
+										}
+									]
+								}
+							]
+						},
+						{
+							"label": "Categorisation metadata",
+							"rows": [
+								{
+									"label": "activity",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 6
+										}
+									]
+								},
+								{
+									"label": "keyword",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 6
+										}
+									]
+								},
+								{
+									"label": "discipline",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "language",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "mode-of-use",
+									"cells": [
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "object-format",
+									"cells": []
+								},
+								{
+									"label": "extent",
+									"cells": []
+								},
+								{
+									"label": "IntendedAudience",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "standard",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "resource-category",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								}
+							]
+						},
+						{
+							"label": "Context metadata",
+							"rows": [
+								{
+									"label": "see-also",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "usermanual-url",
+									"cells": []
+								},
+								{
+									"label": "helpdesk-url",
+									"cells": [
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "service-level-url",
+									"cells": []
+								}
+							]
+						},
+						{
+							"label": "Access metadata",
+							"rows": [
+								{
+									"label": "license",
+									"cells": [
+										{
+											"text": "recommended",
+											"span": 5
+										}
+									]
+								},
+								{
+									"label": "termsofuse-url",
+									"cells": []
+								},
+								{
+									"label": "terms-of-use",
+									"cells": []
+								},
+								{
+									"label": "accesspolicy-url",
+									"cells": []
+								},
+								{
+									"label": "geographical-availabilities",
+									"cells": []
+								},
+								{
+									"label": "privacypolicy-url",
+									"cells": []
+								},
+								{
+									"label": "authentication",
+									"cells": []
+								}
+							]
+						},
+						{
+							"label": "Bibliographic metadata",
+							"rows": [
+								{
+									"label": "publication-type",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "publisher",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended",
+											"span": 2
+										}
+									]
+								},
+								{
+									"label": "publication-place",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "year",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended",
+											"span": 3
+										}
+									]
+								},
+								{
+									"label": "journal",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "conference",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "volume",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "issue",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "pages",
+									"cells": [
+										{
+											"text": ""
+										},
+										{
+											"text": ""
+										},
+										{
+											"text": "recommended"
+										}
+									]
+								}
+							]
+						},
+						{
+							"label": "Technical metadata",
+							"rows": [
+								{
+									"label": "life-cycle-status",
+									"cells": []
+								},
+								{
+									"label": "technology-readiness-level",
+									"cells": [
+										{
+											"text": "recommended"
+										}
+									]
+								},
+								{
+									"label": "version",
+									"cells": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Guidance for metadata fields"
+					}
+				]
+			},
+			{
+				"type": "table",
+				"content": [
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Property Field’s name"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "How to fill in? Some recommendations for contributors"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Quality checks: what and how moderators can validate content “Dashboard”"
+											},
+											{
+												"type": "footnote",
+												"attrs": {
+													"content": {
+														"type": "doc",
+														"content": [
+															{
+																"type": "paragraph",
+																"content": [
+																	{
+																		"type": "text",
+																		"text": "Problematic items are automatically flagged and prioritised for curation within the editorial dashboard “Manually”. Moderator has to assess coherence and relevance of the info"
+																	}
+																]
+															}
+														]
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Accessible at = “Go to…” button"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "URL of the resource. Landing page of the resource which could be the persistent identifier. Ideally, only one URL should be added as accessibleAt. For other URLs, see “externalID”."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Access Policy URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "URL pointing to information about the access policy that applies to the Resource. "
+											},
+											{
+												"type": "text",
+												"text": "Follows EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Related to "
+											},
+											{
+												"type": "text",
+												"text": "Authentication",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of access policy url with linked Marketplace entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Activity"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a term, drawn from the "
+											},
+											{
+												"type": "text",
+												"text": "controlled vocabulary TaDIRAH",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.dariah.eu/tadirah/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ", that describes the activities you can perform using the resource showcased in the SSH Open Marketplace Entry."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for consistency between activity selected and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Actors"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "An Actor is a person or an organisation who contributed in some way to the creation of the linked resource described in the SSH Open Marketplace. Name of an actor is mandatory: while creating an actor, you need at least to add a name."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will ensure the consistency of the actors database (=> dashboard): one actor should only be registered once."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph"
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Define role as one of: contributor, author, reviewer, director, programmer, editor, provider, contact, funder, helpdesk. By default, the Actor’s role is contributor. Add ExternalID for actors: ORCID, recommended. Add ROR IDs for research organisation."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "It is recommended that the Actor(s) be identified by an externalID (esp. ORCID). Anything that can help to identify the contributor is recommended"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Authentication"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Describe the conditions or restrictions for a user to access the resource: “yes” when an authentication is needed, “no” when the resource is accessible without authentication. Related to "
+											},
+											{
+												"type": "text",
+												"text": "Access Policy URL",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " which provides more details about access to the resource."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of authentication with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Conference"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "If the publication concerns a paper presented during a Conference, specify the name of the Conference"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of conference selected with linked Marketplace entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Description"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Check the original resource, and if possible, reuse the text description of the source. This description should be short (3 sentences recommended) and should aim at raising interest. Example: “Gephi is a Photoshop alternative for the humanities….”! Workflows specificities: longer descriptions may be needed for a workflow and its steps. ~1500 characters are recommended. Description field supports Markdown, although to include links we recommend using the "
+											},
+											{
+												"type": "text",
+												"text": "see also",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " property."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Ensure that description corresponds to and is up to date with the Marketplace entry described (=>manually) Every entry in the Marketplace should have a description between 25 and 1500 characters (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Discipline"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a term, drawn from the "
+											},
+											{
+												"type": "text",
+												"text": "controlled vocabulary Austrian Fields of Science and Technology Classification 2012",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.acdh.oeaw.ac.at/oefosdisciplines/Schema"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ", that describes the discipline covered by the resource showcased in the MP. If a given resource is pertinent to too many disciplines, use the top-level concepts (such as “social sciences” or “humanities”. If the resource is discipline-agnostic or too generic, then leave blank."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between discipline selected and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Extent"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "If an item covers other sub-items, use extent to describe the granularity. Example: you create an item for a training-material course that has 50 lessons (extent = 50 lessons)"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between extent indicated and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "external ID"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "External identifiers (or labeled URLs) can be added to any items. At the moment, Wikidata, Github and DOIs identifiers can be added to the Marketplace items. These external identifiers are also used for actors (see actors recommendations) and ORCID iD, Wikidata or DBLP identifiers can be added to an actor’s profile."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Geographical Availability"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Locations where the Resource is offered to be chosen among the list of controlled values coming from the "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Resource Geographical Availability",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-geographical-availability/eoscGeographicalAvailabilityScheme"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Helpdesk URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The URL to a webpage to ask more information from the Provider about this Resource. Link to the helpdesk where users with incidents and requests will be directed. It should allow private communication with providers (not a public forum). "
+											},
+											{
+												"type": "text",
+												"text": "Follows EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of helpdesk url with linked Marketplace entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Intended audience"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a term, drawn from a "
+											},
+											{
+												"type": "text",
+												"text": "controlled vocabulary",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/sshoc-audience/audienceScheme"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ", that describes the intended audience targeted by the resource showcased in the MP."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of audience selected with linked Marketplace entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Issue"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "A particular published issue of a journal, one or more of which will constitute a volume of the journal."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of issue selected with linked Marketplace entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Journal"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The journal or magazine the work was published in. Please use ExternalID to add a PID (persistent identifier) for the journal, such as an ISSN."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of journal selected with linked Marketplace entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Keyword"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select an existing keyword or create concepts/terms for categorizing items to be used only if the concept does not fit in the TADIRAH activities used in the activity field. The recommended number of tags per item is 5."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between keywords selected and the resource described. (=> manually) Need to check for duplicates of terms regularly (=> dashboard & vocabulary manager)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Label"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Name of the MP entry, ideally using the original name, spelling and case sensitivity. Multilinguality supported. No line break. Max length recommended 255 characters"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Go to website “accessibleAt” and compare label with the name of the tool on the website (=> manually) Is label already used by another MP entry (=> dashboard duplication & merging of entries)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Language"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Language(s) of content of a resource, or language in which an interface or a resource is available. Contributors will select a term, drawn from the "
+											},
+											{
+												"type": "text",
+												"text": "controlled vocabulary ISO 639-3",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.acdh.oeaw.ac.at/iso6393/Schema"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": "."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Regular checks for non-English content (=> dashboard) Moderator will check for consistency between language(s) selected and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "License"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a license, drawn from the controlled vocabulary SPDX License List. If no matching, leave empty and fill in the terms of use."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between the license selected and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Life Cycle Status"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Status of the Resource life-cycle. List of controlled values coming from the "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Resource Life Cycle Status",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-life-cycle-status/eoscLifeCycleStatusScheme"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of life-cycle-status with linked MP entry (=> manually)."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Media"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Media can be images or videos. Some recommendations: "
+											},
+											{
+												"type": "text",
+												"text": "Images",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ": 1. Look for freely available screenshots or visualisations of a tool (CC licence or similar). 2. If that doesn’t yield good results, look for material available on the original website. 3. Consider making own screenshots. 4. NOTE: You can add the URL of an image, if you choose to upload, image must be 1MB or smaller in size. Format supported: JPG, TIFF, PNG, GIF. "
+											},
+											{
+												"type": "text",
+												"text": "Videos",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ": 1. If on YouTube or Vimeo: just deliver the URL (title/caption of the video might be retrieved automatically). 2. If elsewhere: provide link to video and descriptive caption. "
+											},
+											{
+												"type": "text",
+												"text": "Media-caption",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ": every media should include a descriptive caption, i.e verbose information mentioning license and credits about the media used."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Automatic checks will determine presence or not of media (=> dashboard).Moderators will check for coherence of media with linked MP entry. (=> manually) More media-sources can be added by moderators using the API call: /api/media-sources. More information in the moderators guidelines."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Mode of use"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a mode of use type, drawn from an "
+											},
+											{
+												"type": "text",
+												"text": "open controlled vocabulary",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/invocation-type/invocationTypeScheme"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Examples: desktop; client (install locally); browser-based; mobile app; programming library; API; (REST-API). New concepts can be suggested to the vocabulary if needed."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of mode of use with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Object format"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "File format of the linked resource. Choose from the controlled vocabulary IANA Media Types."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of format selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Pages"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Page numbers, separated either by commas or double-hyphens."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of pages selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Privacy policy URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Link to the privacy policy applicable to the Resource. A Privacy Policy is a document that explains how and for what purposes the linked tool or service will utilize, disseminate, and stock user’s data. Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of privacy policy url with linked MP entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Publication type"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a publication type, drawn from the controlled vocabulary Bibliographic Ontology BIBO."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of publication type selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Publication Place"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The place of publication"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of publication-place selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Publisher"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "An entity responsible for making the resource available."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of publisher selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Related items"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Relations between SSH Open Marketplace items help to create context. If you know about a training material describing or citing a tool or service for example, use this to provide more context. To relate to items external to the Marketplace, use the "
+											},
+											{
+												"type": "text",
+												"text": "See also",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " property."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Relations between items are central to ensure contextualisation and quality of the Marketplace entries! Check the coherence of the relations suggested (=> manually) Automatic checks will determine presence or not and numbers of relations (=> dashboard)."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph"
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Relation type: relates-to/is-related-to: to mark a simple relation between items; documents/is-documented-by: use the document relation when a resource provides information on another; mentions/is-mentioned-in: when one resource refers to another. By default, the relation-type is “related-to”"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Resource category"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a resource category type, drawn from the "
+											},
+											{
+												"type": "text",
+												"text": "EOSC categories controlled vocabulary",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-resource-category/en/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". This helps refining the resource’s nature and function. Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile#Resource%20Category,%20Subcategory%20(and%20Supercategory)"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between categories added and the resource described. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "See also"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "This is a URL-based field. It references additional materials linked to the resource, but external to the SSH Open Marketplace. These are interesting resources we don’t want to add as entries in the MP, but that can be useful for the users. For relations between MP entries, see "
+											},
+											{
+												"type": "text",
+												"text": "related items",
+												"marks": [
+													{
+														"type": "code"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": "."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between references added and the resource described. (=> manually) Automatic checks with other URLs-based fields (=> dashboard) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Service Level URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Webpage with the information about the levels of performance of the Resource that a Provider is expected to deliver. For example, link to a Service Level Agreement (SLA) or Service Level Specification (SLS) applicable to the Resource. Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of service level url with linked MP entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Standard"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Contributors will select a standard used by the tool or service, drawn from a controlled vocabulary built within the "
+											},
+											{
+												"type": "text",
+												"text": "PARTHENOS project",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.parthenos-project.eu/portal/ssk-2"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". If there is no match in the list of concepts provided, contributors can suggest a new standard."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of the standard selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Technology Readiness Level"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The Technology Readiness Level of the Resource. List of controlled values from the "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Resource TRL",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-technology-readiness-level/eoscTechnologyReadinessLevelScheme"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of TRL level with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Terms Of Use"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "If the license is not known among the choices provided by the controlled vocabulary, Terms Of Use provides a free text field to describe the type of use (terms of use, copyright…)"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Field to check regularly and change into license if matches are identified. Need to check for duplicates of terms regularly (=> dashboard & vocabulary manager)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Terms of Use URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Webpage describing the rules, resource conditions and usage policy which one must agree to abide by in order to use the resource. Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of Terms of use url with linked MP entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Thumbnail"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Please try to provide a logo related to the MP Entry, if we are authorized to use it. If no logo is submitted, a generic icon is automatically provided. Recommendations in terms of quality: 200x200 pixel."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderator will check for consistency between image added and the resource described, and for quality of the image chosen. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Tool Family"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "This field can be used to further define the type of tool, or if the tool belongs to a suite of tools for example."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of the tool family indicated with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "User Manual URL"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Link to the Resource user manual, documentation, or other basic user instructional information about the Resource. Follows "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Portal Providers Documentation",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eosc-portal.eu/providers-documentation/eosc-provider-portal-resource-profile"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of user manual url with linked MP entry. (=> manually) Check that link is working (=> dashboard)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Version"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "This refers to the version of the tool or service that is referenced in the Marketplace. This refers to the names, often in the form of numbers (e.g. 1.2), that describe unique states of a tool or service. Recommendations in case of several versions: creating a new item or updating version field?"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Volume"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The volume of a journal or multivolume book."
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of volume selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Year"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The year of publication (or, if unpublished, the year of creation)"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Moderators will check for coherence of year selected with linked MP entry. (=> manually)"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Vocabularies"
+					}
+				]
+			},
+			{
+				"type": "table",
+				"content": [
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "property"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "vocabulary"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "type of vocabulary"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "geographical- availability"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "EOSC Geographical Availability List",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-geographical-availability/eoscGeographicalAvailabilityScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "life-cycle-status"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "EOSC Life Cycle Status List",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-life-cycle-status/eoscLifeCycleStatusScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "resource-category"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "EOSC Resource Category List",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/eosc-resource-category/eoscResourceCategoryScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "intended-audience"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "audience",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/sshoc-audience/audienceScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "mode-of-use"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Invocation types",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/invocation-type/invocationTypeScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "language"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "ISO 639-3 Language Codes",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.acdh.oeaw.ac.at/iso639_3/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "keyword"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Keywords from SSHOC MP",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/sshomp-keyword/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "open"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "object-format"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Media Types from IANA",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/media-type/mediaTypeScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "discipline"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "ÖFOS 2012. Austrian Fields of Science and Technology Classification 2012",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.acdh.oeaw.ac.at/oefos/de/page/Schema"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "license"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Software License from SPDX",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/browse/software-license/en/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "standard"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "SSK Standards List",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/vocabularies/standard/standardScheme"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "activity"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "TaDiRAH 2",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.dariah.eu/tadirah/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "publication-type"
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "The Bibliographic Ontology Concept Scheme",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://vocabs.sshopencloud.eu/browse/publication-type/en/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "closed"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

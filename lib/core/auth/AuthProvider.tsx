@@ -2,7 +2,6 @@ import { HttpError } from "@acdh-oeaw/api-client-sshoc";
 import { useMutation } from "@tanstack/react-query";
 import { jwtDecode } from "jwt-decode";
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 
@@ -15,6 +14,7 @@ import {
 	validateOAuthToken,
 } from "@/data/sshoc/api/auth";
 import type { PageComponent } from "@/lib/core/app/types";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { useSearchParams } from "@/lib/core/navigation/useSearchParams";
 import type { MutationMetadata } from "@/lib/core/query/types";
 import { assert, createSiteUrl, isNonEmptyString } from "@/lib/utils";
@@ -346,7 +346,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 		switch (searchParams.get(redirectSearchParamKey)) {
 			case redirectSearchParamValues.success: {
 				if (isValidIdToken(fragment)) {
-					router.replace({ pathname: window.location.pathname });
+					router.replace(window.location.pathname);
 					validateIdToken.mutate(fragment);
 				} else {
 					signOut();
@@ -356,7 +356,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 
 			case redirectSearchParamValues.registration: {
 				if (isValidIdToken(fragment)) {
-					router.replace({ pathname: window.location.pathname });
+					router.replace(window.location.pathname);
 					validateIdTokenAndRequestRegistrationToken.mutate(fragment);
 				} else {
 					signOut();
@@ -365,7 +365,7 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 			}
 
 			case redirectSearchParamValues.error: {
-				router.replace({ pathname: window.location.pathname });
+				router.replace(window.location.pathname);
 				signOut();
 				return;
 			}

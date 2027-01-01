@@ -1,0 +1,194 @@
+{
+	"title": "Communication kit",
+	"toc": false,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "All the materials you need to promote the SSH Open Marketplace."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Download the SSH Open Marketplace logos",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://github.com/SSHOC/sshoc-marketplace-frontend/tree/main/public/assets/images"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Download the flyer (printing and online dissemination)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.7503170"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Reuse some of the slides produced by the team to present the SSH Open Marketplace:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Laure Barbot, & Klaus Illmayer. (2022, July 28). The SSH Open Marketplace: an introduction. Zenodo. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.5281/zenodo.6924238",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.6924238"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Laure Barbot, & Edward J. Gray. (2022, March 22). Partager et contextualiser ses outils numériques. Tout savoir sur le SSH Open Marketplace. Zenodo. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.5281/zenodo.6375530",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.6375530"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Franciska de Jong. (2022, January 26). A thematic marketplace: The SSH Open Marketplace. Zenodo. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.5281/zenodo.5906660",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.5906660"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Fischer, Frank, Burghardt, Manuel, Luhmann, Jan, Barbot, Laure, Moranville, Yoann, & Zarei, Alireza. (2021, March 26). Die Werkbänke der Digital Humanities: Zur Rolle von Tools und Software für die Forschungsarbeit. vDHd2021: “Experimente”. Zenodo. "
+									},
+									{
+										"type": "text",
+										"text": "https://doi.org/10.5281/zenodo.4639228",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://doi.org/10.5281/zenodo.4639228"
+												}
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "All these materials are under permissive licences. If you want to promote the SSH Open Marketplace as part of your own work, do not hesitate to reuse some of these materials, and to let the team know about it, so that your work can also be referenced in this section."
+					}
+				]
+			}
+		]
+	}
+}

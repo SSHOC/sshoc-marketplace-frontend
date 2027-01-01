@@ -1,0 +1,1590 @@
+{
+	"title": "What is the SSH Open Marketplace?",
+	"toc": false,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Social Sciences and Humanities Open Marketplace, built as part of the "
+					},
+					{
+						"type": "text",
+						"text": "Social Sciences and Humanities Open Cloud project (SSHOC)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.sshopencloud.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", is a discovery portal which pools and contextualises resources for Social Sciences and Humanities research communities: "
+					},
+					{
+						"type": "text",
+						"text": "tools, services, training materials, datasets, publications and workflows",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The Marketplace highlights and showcases solutions and research practices for every step of the SSH research data life cycle."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace is:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a "
+									},
+									{
+										"type": "text",
+										"text": "discovery portal",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", to foster serendipity in digital methods"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "an "
+									},
+									{
+										"type": "text",
+										"text": "aggregator",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of useful and well curated resources"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a "
+									},
+									{
+										"type": "text",
+										"text": "catalogue",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", contextualising resources"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "an "
+									},
+									{
+										"type": "text",
+										"text": "entry point in the EOSC",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for the Social Sciences and Humanities researchers"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace is "
+					},
+					{
+						"type": "text",
+						"text": "not",
+						"marks": [
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ":"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a repository. Nothing is hosted in the SSH Open Marketplace. Workflow content type can be hosted, but this is an exception"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a data catalogue. The goal is not to collect all the SSH datasets, but selected datasets are indexed to support the contextualisation (dataset mentioned in a publication or used in a training material for example)."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "a commercial Marketplace. There is nothing to sell in the SSH Open Marketplace. Commercial software/services can be referenced."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What does the SSH Open Marketplace have to offer you?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Watch the “SSH Open Marketplace - explained the easy way” to understand what the service has to offer!"
+					}
+				]
+			},
+			{
+				"type": "video",
+				"attrs": {
+					"provider": "youtube",
+					"id": "4tyZ4vhrM9s"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "How to use it?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Using the SSH Open Marketplace, you can:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Search the resources, refining your query through faceted search."
+									}
+								]
+							},
+							{
+								"type": "image",
+								"attrs": {
+									"image": "screenshot-search-refine"
+								}
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Browse the content by activities or keywords"
+									}
+								]
+							},
+							{
+								"type": "image",
+								"attrs": {
+									"image": "screenshot-browse-activities"
+								}
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Obtain a detailed view of every item registered in the website, including a structured set of metadata describing the resource, and highlighting the related items to facilitate the discovery of relevant resources"
+									}
+								]
+							},
+							{
+								"type": "image",
+								"attrs": {
+									"image": "screenshot-details-related"
+								}
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Contribute to the Marketplace by suggesting new content or enriching existing items. See the "
+									},
+									{
+										"type": "text",
+										"text": "Contribute pages",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/overview"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " for all the details."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Re-use the SSH Open Marketplace content using the Application programming Interface (API). See the "
+									},
+									{
+										"type": "text",
+										"text": "API documentation section",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:about-pages/api-documentation"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ", if you want to know more."
+									}
+								]
+							},
+							{
+								"type": "heading",
+								"attrs": {
+									"level": 2
+								},
+								"content": [
+									{
+										"type": "text",
+										"text": "Communication and Training"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace Editorial Board is happy to invite you to a series of 8 hands-on workshops to strengthen FAIR and digital research skills.",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Click here to see the flyer for the events",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dariah.eu/wp-content/uploads/2026/04/SSHOMP_2026-Online-Training-Series_new.png"
+								}
+							},
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ".",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " | "
+					},
+					{
+						"type": "text",
+						"text": "Save the dates and register ",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "bold"
+							},
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://forms.gle/1NWtmCFiHLGVz14p7"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "!",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Social Sciences and Humanities Open Marketplace is a discovery portal which pools and contextualises resources for Social Sciences and Humanities research communities: tools, services, training materials, datasets, publications and workflows."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Marketplace highlights and showcases solutions and research practices for every step of the SSH research data life cycle."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Training Series Learning objectives",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Understand Open Science, FAIR and CARE principles in practice",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to explain the Open Science paradigm and the FAIR and CARE principles, and assess their implications for responsible research data management across the full data lifecycle in the arts and humanities, social sciences, language sciences, and GLAM-related research."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Navigate and critically use the SSH Open Marketplace",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to confidently navigate the SSH Open Marketplace to discover, evaluate, and select relevant tools, services, datasets, workflows, and training materials for their research needs."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Integrate digital resources into research workflows",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to incorporate SSH Open Marketplace resources into discipline-specific research workflows, enhancing transparency, reproducibility, and efficiency in arts and humanities, social sciences, language sciences, and GLAM-related research."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Contribute to and curate resources",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to contribute their own communities’ high-quality resources to the SSH Open Marketplace by applying editorial guidelines, metadata standards, and best practices for documentation, interoperability, and reuse, as well as reuse Marketplace resources to support reproducible and transparent research practices."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Apply domain-specific standards, resources and research practices",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to document, share, and reuse domain-specific research workflows, data, and tools within arts and humanities (DARIAH), social sciences (CESSDA), language sciences (CLARIN), cultural heritage contexts, thereby fostering interoperability, FAIR compliance, and sustainable knowledge exchange within national and European research infrastructures"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Leverage the SSH Open Marketplace for community-specific applications",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "hardBreak"
+									},
+									{
+										"type": "text",
+										"text": "Participants will be able to design and implement customized application scenarios by utilizing the SSH Open Marketplace to create, curate, and disseminate tailored resource lists or complex catalogs that meet the specific needs and standards of their respective research communities."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Overview of sessions and learning objectives per session",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "table",
+				"content": [
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Training session",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableHeader",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Learning objectives",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "20 February: FAIR, CARE & Open Science Principles",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Explain the core principles of Open Research and their relevance for SSH research practices. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Distinguish between FAIR and CARE principles and understand their complementary roles in data governance. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Identify key FAIR-compliant research infrastructures relevant to SSH research. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Assess the implications of Open Science requirements for data management planning and project design. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Apply FAIR and CARE principles to a concrete research use case or project scenario."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "20 March: Introduction to SSH Open Marketplace",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Describe the purpose, scope, and added value of the SSH Open Marketplace for SSH research. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Navigate the SSH Open Marketplace interface to locate resources (tools, services, datasets, training materials, and workflows). "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Use search and filtering functions to identify relevant resources for a specific research question. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand how the Marketplace connects community use-cases to European SSH research infrastructures. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Select appropriate resources from the Marketplace for early-stage or exploratory research tasks."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "17 April: Making the most of the SSH Open Marketplace",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Explore and differentiate advanced resource types such as workflows. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Integrate Marketplace resources into existing research workflows. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Evaluate the quality, relevance, and reuse potential of Marketplace entries using metadata and relations. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Enrich existing Marketplace records by adding metadata, links, and contextual information. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " (Re)use Marketplace resources to support reproducible and transparent research practices."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "22 May (NEW DATE): Contributing to the SSH Open Marketplace",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand the role of community contributions in sustaining the SSH Open Marketplace. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Add new tools, datasets, workflows, or training materials to the Marketplace. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Apply editorial guidelines and quality standards for resource curation. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Use metadata schemas and controlled vocabularies to improve interoperability and discoverability. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Critically review and improve existing Marketplace entries to enhance reuse and FAIRness. "
+											},
+											{
+												"type": "text",
+												"text": "6.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand programmatic access and re-use of marketplace material via API and WordPress plug-ins."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "19 June: Thematic Art and Humanities",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Identify DARIAH services and workflows relevant to arts and humanities research. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand how arts and humanities research workflows are represented in the SSH Open Marketplace. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Apply DARIAH tools and workflows (e.g. ATRIUM) to concrete research scenarios. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Integrate heterogeneous data types typical of arts and humanities research into FAIR-aligned workflows. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Share and document arts and humanities workflows for reuse within the SSH community."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "18 September: Thematic GLAM institutions",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand the specific characteristics and challenges of cultural heritage and GLAM data. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Identify relevant tools, standards, and services for GLAM data in the SSH Open Marketplace. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Apply FAIR principles to digitised and born-digital cultural heritage data. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Integrate GLAM datasets into interdisciplinary SSH research workflows. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Promote reuse and sustainability of cultural heritage data through documentation and sharing practices."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "16 October: Thematic language data",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Identify CLARIN services and standards for managing and analysing language data. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand FAIR and legal/ethical challenges specific to language data (e.g. sensitive or personal data). "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Use the SSH Open Marketplace to discover language resources, tools, and workflows. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Integrate CLARIN tools into linguistic research workflows. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Prepare and document language datasets for reuse within national and European infrastructures."
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "tableRow",
+						"content": [
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "20 November: Thematic Social sciences",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											}
+										]
+									}
+								]
+							},
+							{
+								"type": "tableCell",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "1.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Identify CESSDA services, standards, and tools relevant to social science research. "
+											},
+											{
+												"type": "text",
+												"text": "2.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Understand best practices for managing, documenting, and sharing social science data. "
+											},
+											{
+												"type": "text",
+												"text": "3.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Use the SSH Open Marketplace to locate CESSDA-related datasets and services. "
+											},
+											{
+												"type": "text",
+												"text": "4.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Apply FAIR and ethical principles to quantitative and qualitative social science data. "
+											},
+											{
+												"type": "text",
+												"text": "5.",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " Connect social science research workflows to European data services and infrastructures."
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Save the dates and register here!",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://docs.google.com/forms/d/e/1FAIpQLSdLzBGqd4G_XUWVYTEsFOfRnsdg4PSZTFxb7cTaeB_JBnjdSA/viewform"
+								}
+							},
+							{
+								"type": "bold"
+							}
+						]
+					}
+				]
+			}
+		]
+	}
+}

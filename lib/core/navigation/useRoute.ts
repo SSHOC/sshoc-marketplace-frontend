@@ -1,6 +1,6 @@
-import { useRouter } from "next/router";
 import { useMemo } from "react";
 
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { createSiteUrl } from "@/lib/utils";
 
 /**
