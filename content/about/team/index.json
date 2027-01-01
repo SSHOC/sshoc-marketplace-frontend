@@ -1,0 +1,1116 @@
+{
+	"title": "The team behind the Marketplace",
+	"toc": false,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace was created with funding from the "
+					},
+					{
+						"type": "text",
+						"text": "SSHOC project",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:about-pages/sshoc-eosc"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". After the end of the project, 3 ERICs and some of their national nodes decided to ensure the sustainability of the SSH Open Marketplace, under the umbrella of the SSH Open Cluster. They act as a "
+					},
+					{
+						"type": "text",
+						"text": "Governing Board",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " for the SSH Open Marketplace and define the Marketplace strategic policy with regards to scientific, technical and managerial matters."
+					}
+				]
+			},
+			{
+				"type": "grid",
+				"attrs": {
+					"layout": "three-columns",
+					"alignment": "stretch",
+					"items": [
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "figure",
+										"attrs": {
+											"image": "logo-dariah-eu",
+											"alignment": "stretch",
+											"caption": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "DARIAH",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://dariah.eu"
+																		}
+																	}
+																]
+															}
+														]
+													}
+												]
+											}
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "figure",
+										"attrs": {
+											"image": "logo-cessda",
+											"alignment": "stretch",
+											"caption": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "CESSDA",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://www.cessda.eu"
+																		}
+																	}
+																]
+															}
+														]
+													}
+												]
+											}
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "figure",
+										"attrs": {
+											"image": "logo-clarin",
+											"alignment": "stretch",
+											"caption": {
+												"type": "doc",
+												"content": [
+													{
+														"type": "paragraph",
+														"content": [
+															{
+																"type": "text",
+																"text": "CLARIN",
+																"marks": [
+																	{
+																		"type": "link",
+																		"attrs": {
+																			"href": "https://clarin.eu"
+																		}
+																	}
+																]
+															}
+														]
+													}
+												]
+											}
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Two institutions act as service providers on behalf of these ERICs:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "the "
+									},
+									{
+										"type": "text",
+										"text": "Austrian Centre for Digital Humanities and Cultural Heritage (ACDH-CH)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.oeaw.ac.at/acdh/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the Austrian Academy of Sciences providing hosting and maintenance for the service. Especially, Matej Ďurčo coordinates efforts from the ACDH-CH team where Stefan Probst acts as front-end developer and Dalibor Pančić takes care of the Marketplace deployment."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "and the P"
+									},
+									{
+										"type": "text",
+										"text": "oznan Supercomputing and Networking Center (PSNC)",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://www.psnc.pl/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " affiliated to the Institute of Bioorganic Chemistry of the Polish Academy of Sciences providing the data ingestion pipeline as well as maintenance for the service. Tomasz Parkoła and Aleksandra Nowak are particularly involved, respectively in the maintenance of the back-end code and as lead developer of the DACE ingestion pipeline "
+									},
+									{
+										"type": "text",
+										"text": "see ingest workflow",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:about-pages/implementation#data-ingestion-workflow"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Editorial team"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "An "
+					},
+					{
+						"type": "text",
+						"text": "Editorial Team",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " ensures the day-to-day maintenance and the data quality of the SSH Open Marketplace. The Editorial Team, liaising with the service providers and the end-users of the service (SSH researchers and support staff for researchers) ensures the technical running of operation, the effectiveness of the curation process and the editorial policy’s successful implementation."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Editorial Team is composed of the following members (8 members appointed by the Governing Board and volunteers who joined the team after a call launched mid-2022):"
+					}
+				]
+			},
+			{
+				"type": "grid",
+				"attrs": {
+					"layout": "one-four-columns",
+					"alignment": "stretch",
+					"items": [
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "barbot-laure"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Laure Barbot",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is officer for service development and integration at the Digital Research Infrastructure for the Arts and Humanities (DARIAH-EU). She coordinates the SSH Open Marketplace Editorial Team, and is involved in various EU projects connected to the SSH Open Cluster."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "battaner-moro-elena"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Elena Battaner Moro",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://orcid.org/0000-0002-5521-6445"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is Professor in Linguistics at the Universidad Rey Juan Carlos in Madrid, Spain. With a strong commitment to Open Science, Elena is also a member of the RDA and CLARIAH-ES (Spain). Joining the SSH Open Marketplace Editorial Team is an opportunity for her to consolidate the vocabularies and taxonomies related to the different subjects and activities of CESSDA, DARIAH and CLARIN, as well as the possibility to contribute to the training and information about research infrastructures."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "buddenbohm-stefan"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Stefan Buddenbohm",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.sub.uni-goettingen.de/kontakt/personen-a-z/personendetails/person/stefan-buddenbohm-1/"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " works as project manager in the Research and Development Department at the Göttingen State and University Library, in Germany. Already involved in the development of the SSH Open Marketplace via the SSHOC project, Stefan joins the Editorial Team with an interest to enhance the uptake and awareness of the SSH Open Marketplace in the German research community. Stefan builds the bridge to the German NFDI - the National Research Data Infrastructure - a joint effort of up to 30 disciplinary consortia. Currently he’s coordinating the task area Infrastructure/Operations of  Text+, the NFDI research data infrastructure for text- and language based research data."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Cesare Concordia",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " - Institute of Information Science and Technologies “Alessandro Faedo” (CNR-ISTI)"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Edward Gray",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " - Digital Research Infrastructure for the Arts and Humanities (DARIAH-EU)"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "grisot-cristina"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Cristina Grisot",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://cristinagrisot.com/"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a researcher in Language Sciences and Project Manager, and she currently works as national coordinator of the Swiss nodes of CLARIN and DARIAH at the University of Zurich and at the Swiss National Center for Data & Services for the Humanities DaSCH. As a member of the SSHOM EB, Cristina is interested in contributing to the (meta)data quality of humanities and language-related resources, creation of workflows, as well as dissemination and community building around the SSH Open Marketplace. ORCID "
+											},
+											{
+												"type": "text",
+												"text": "0000-0003-0684-4442",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://orcid.org/0000-0003-0684-4442"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". "
+											},
+											{
+												"type": "text",
+												"text": "LinkedIn",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.linkedin.com/in/cristinagrisot/"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Alexander König",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " - Common Language Resources and Technology Infrastructure (CLARIN ERIC)"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "kurzmeier-michael"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Michael Kurzmeier",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.mkrzmr.com/"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is Research Infrastructure Officer at the Austrian Centre for Digital Humanities and Cultural Heritage. Michael has been active in the development of research infrastructures through the "
+											},
+											{
+												"type": "text",
+												"text": "WARCnet",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://cc.au.dk/en/warcnet/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " research network as well as the "
+											},
+											{
+												"type": "text",
+												"text": "C21: Editing and Publishing in the Digital Age",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.c21editions.org/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " research project. At the ACDH-CH, Michael is part of the research unit "
+											},
+											{
+												"type": "text",
+												"text": "DH Research & Infrastructure",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.oeaw.ac.at/acdh/research/dh-research-infrastructure"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". He is currently working for the EU funded H2020 project "
+											},
+											{
+												"type": "text",
+												"text": "EOSC Future",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://eoscfuture.eu/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " building up the European Open Science Cloud. Michael chairs the Working Group on Digital Methods for WARCnet, contributing to methodological developments in digital tools for research. Notably, he has provided a comprehensive database of defaced websites for academic use and serves as the Chair for Community Engagement in Dariah."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "mcgillivray-barbara"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Barbara McGillivray",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is Lecturer Digital Humanities and Cultural Computation at the Department of Digital Humanities of King’s College London and Editor-in-chief of the "
+											},
+											{
+												"type": "text",
+												"text": "Journal of Open Humanities Data (JOHD)",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://openhumanitiesdata.metajnl.com/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ". Barbara is bringing her expertise in interdisciplinary research at the intersection between humanities and computational sciences, with a particular focus on language data to the SSH Open Marketplace. And great synergies between the Journal of Open Humanities Data and the SSH Open Marketplace will also be on the agenda! "
+											},
+											{
+												"type": "text",
+												"text": "ORCID profile",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://orcid.org/0000-0003-3426-8200"
+														}
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "boavida-clara"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Clara Parente Boavida",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://orcid.org/0000-0002-4837-6395"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " works at the Research Support Office at Iscte-Instituto Universitário de Lisboa, in Portugal, focusing particularly on open research issues, research data management, data stewardship, post award activities and bibliometric indicator studies. Clara joins the SSH Open Marketplace Editorial Board team to contribute to the enrichment of content and dissemination of the service and is also bringing her experience in reusing training materials provided by Research Infrastructures."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "wnuk-magdalena"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Magdalena Wnuk",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://orcid.org/0000-0003-4129-6664"
+														}
+													},
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is Open Science Specialist at The Institute of Literary Research of the Polish Academy of Sciences, Digital Humanities Centre. She is also coordinating the Polish national node for the OPERAS infrastructure.  By joining the SSH Open Marketplace Editorial Board, Magdalena would like to continue communicating the available tools among various audiences as well as contributing to metadata quality improvement in social sciences and humanities."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Irena Vipavc Brvar",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " - CESSDA & Slovenian Social Science Data Archives (ADP), University of Ljubljana"
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "joan-murphy-headshot"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Joan Murphy",
+												"marks": [
+													{
+														"type": "bold"
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is National Manager for DARIAH-IE, and co-chairs the RDA’s Collections as Data IG and DARIAH’s Community Engagement WG. An information professional with over 30 years’ experience in digital libraries and archives with a focus on interoperability, standards, and workflows across research domains, she has a particular interest in cultural heritage and FAIR & CARE research data. Alongside library and project management qualifications she holds two first-class masters degrees - an MSc in Information Management from TUD and an MA in Digital Arts and Humanities from UCC. She is passionate about metadata."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "alexander-steckel"
+										}
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": [
+									{
+										"type": "paragraph",
+										"content": [
+											{
+												"type": "text",
+												"text": "Alexander Steckel",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://www.sub.uni-goettingen.de/kontakt/personen-a-z/personendetails/person/alexander-steckel/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": " is a communications officer at the Research and Development Department at Göttingen State and University Library. Crossing the tools of the trade of RDM and outreach specialist, he is interested in providing well curated pathways for quality metadata in humanities’ and language resources and building communities of users around them. He hails the SSH Open Marketplace from a user’s perspective: Heading the website team for German NFDI consortium "
+											},
+											{
+												"type": "text",
+												"text": "Text+",
+												"marks": [
+													{
+														"type": "link",
+														"attrs": {
+															"href": "https://text-plus.org/en/"
+														}
+													}
+												]
+											},
+											{
+												"type": "text",
+												"text": ", he uses API harvested resources for their complete service and training materials portfolio."
+											}
+										]
+									}
+								]
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						},
+						{
+							"alignment": "stretch",
+							"content": {
+								"type": "doc",
+								"content": []
+							}
+						}
+					]
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Former members of the Editorial Board: Mari Kleemola (CESSDA/FSD), Taina Jääskeläinen (CESSDA/FSD), Martin Kirnbauer (ACDH-CH), Canan Arıkan-Caba, Maja Dolinar, Klaus Illmayer, Christian Schuster."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We remember "
+					},
+					{
+						"type": "text",
+						"text": "Cesare Concordia,",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " Editorial Board member and colleague."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Please use the "
+					},
+					{
+						"type": "text",
+						"text": "contact form",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/contact"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " if you want to get in touch."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Creation team"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The concept, design and development of the SSH Open Marketplace has been carried out as part of the SSHOC project by Work Package 7 team members: Frank Fischer, Yoann Moranville, Laure Barbot, Eliza Papaki, Erzsébet Tóth-Czifra, Carsten Thiel, Dieter van Uytvanck, Alexander König, Tomasz Parkoła, Michał Kozak, Szymon Wolarz, Justyna Wytrążek, Ola Nowak, Eliza Kalata, Matej Ďurčo, Stefan Probst, Klaus Illmayer, Seung-Bin Yim, Martin Kirnbauer, Stefan Buddenbohm, Joseph Dung, Alireza Zarei, Marieke Willems, Leonardo Marino, Tracey Biller, Filomena Minichiello, Stephanie Parker, Martin Kaltenböck, Sotiris Karampatakis, Nicolas Larrousse, Clara Petitfils, Suzanne Dumouchel, Edward Gray, Cesare Concordia, Chryssoula Bekiari and Athina Kritsotaki."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "… and by our community of testers, and especially: Agnieszka Szulińska, Maurizio Toscano, Kasia Karpinska, Vanessa Hannesschläger, Simon Saldner, Judith Wehmeyer, Ami Saji, Genevieve Michaud, Irena Vipavc, Veronika Heider, Jakob Lenardic, Melina Jander…"
+					}
+				]
+			}
+		]
+	}
+}

@@ -41,6 +41,12 @@
 	"see-more": "See more",
 	"select-file": "Select file",
 	"table-of-contents": "Table of contents",
+	"footnotes": "Footnotes",
+	"back-to-reference": "Back to reference {number}",
+	"preview": {
+		"message": "You are viewing a preview, which may include unpublished changes.",
+		"exit": "Exit preview"
+	},
 	"ui": {
 		"clear": "Clear",
 		"select": {

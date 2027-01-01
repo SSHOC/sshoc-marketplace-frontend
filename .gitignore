@@ -44,3 +44,6 @@ out/
 /playwright/.cache/
 /playwright-report/
 /test-results/
+
+# cms drafts, in local mode
+/.cms/

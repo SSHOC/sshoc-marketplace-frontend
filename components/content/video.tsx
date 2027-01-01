@@ -1,14 +1,13 @@
 import type { ReactNode } from "react";
 
 import type { VideoProvider } from "@/lib/content/options";
-import { createVideoUrl } from "@/lib/keystatic/create-video-url";
+import { createVideoUrl } from "@/lib/content/create-video-url";
 
 interface VideoProps {
 	children: ReactNode;
 	id: string;
 	provider: VideoProvider;
 	startTime?: number | null;
-	/** Added by `with-iframe-titles` mdx plugin. */
 	title?: string;
 }
 

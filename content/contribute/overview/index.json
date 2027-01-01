@@ -1,0 +1,323 @@
+{
+	"title": "Help grow the SSH Open Marketplace",
+	"toc": false,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace is the result of collective and collaborative efforts and you are very welcome to contribute. You will find on these pages all you need to know to get involved."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Anyone can improve the SSH Open Marketplace content. There are two main ways you can help us make the Marketplace better for researchers just like you. In doing so, you will "
+					},
+					{
+						"type": "text",
+						"text": "become a contributor",
+						"marks": [
+							{
+								"type": "bold"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to the SSH Open Marketplace."
+					}
+				]
+			},
+			{
+				"type": "orderedList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You would like to improve an item you’ve found on the SSH Open Marketplace, to add a relation between two (or more) items, just get in and follow our recommendations to "
+									},
+									{
+										"type": "text",
+										"text": "edit and enrich existing items",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/enrich-an-individual-item"
+												}
+											},
+											{
+												"type": "bold"
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "You have noticed that your favorite tool or training material is not referenced in the SSH Open Marketplace and you would like to add it, follow our guidelines to "
+									},
+									{
+										"type": "text",
+										"text": "create an individual item",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/create-an-individual-item"
+												}
+											},
+											{
+												"type": "bold"
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "There are also other ways you can get involved! Here are a few examples."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Help us to improve the service, or just let us know what you think or how we can help: "
+									},
+									{
+										"type": "text",
+										"text": "report an issue",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "/contact"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " or "
+									},
+									{
+										"type": "text",
+										"text": "contact us",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "/contact"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": ". We are always happy to get in touch with curious visitors or new comers!"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "The Marketplace comes with a good coverage of resources relevant to academics, scholars and students from the Social Sciences and Humanities but research is dynamic and you may point us to new and upcoming collections of items, by "
+									},
+									{
+										"type": "text",
+										"text": "suggesting a new source",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/overview"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to the Editorial Board."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Like the SSH Open Marketplace? Speak about it around you and help us to promote this discovery service for Social Sciences and Humanities. Here are some useful materials. Let us know when and where you have acted "
+									},
+									{
+										"type": "text",
+										"text": "as an ambassador",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " of the Marketplace and contact us if you need additional information!"
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Moderators and administrators are members of the "
+									},
+									{
+										"type": "text",
+										"text": "Editorial Team",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:about-pages/team"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and have some missions to ensure the SSH Open Marketplace quality. The "
+									},
+									{
+										"type": "text",
+										"text": "moderator guidelines",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/moderator-guidelines"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " and the "
+									},
+									{
+										"type": "text",
+										"text": "administrator guidelines",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "entry:contribute-pages/administrator-guidelines"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " are the public documentation providing an overview of these missions. Are you interested in joining the editorial team? Get in touch with us!"
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Do not hesitate to reach out to the "
+					},
+					{
+						"type": "text",
+						"text": "SSH Open Marketplace Editorial Team",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "entry:about-pages/team"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " via our "
+					},
+					{
+						"type": "text",
+						"text": "Contact Form",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/contact"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			}
+		]
+	}
+}

@@ -2,12 +2,12 @@ import { createUrlSearchParams } from "@acdh-oeaw/lib";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 import { RouterProvider } from "react-aria-components";
 
 import { useCurrentUser } from "@/data/sshoc/hooks/auth";
 import { usePathname } from "@/lib/core/navigation/usePathname";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { AuthButton } from "@/lib/core/page/AuthButton";
 import { MobileNavigationMenu, PageNavigation } from "@/lib/core/page/PageNavigation";
 import Logo from "@/public/assets/images/logo-with-text.svg";

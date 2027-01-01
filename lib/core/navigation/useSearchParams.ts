@@ -1,6 +1,5 @@
-import { useRouter } from "next/router";
-
 import { useRoute } from "@/lib/core/navigation/useRoute";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 
 export function useSearchParams(): URLSearchParams | null {
 	const router = useRouter();

@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+
+import metadata from "@/content/metadata/index.json";
+import { createSiteUrl } from "@/lib/utils/create-site-url";
+
+interface PageMetadataParams {
+	noindex?: boolean;
+	pathname: string;
+	title: string;
+}
+
+/** Same as the `PageMetadata` component, which only works in the pages router. */
+export function createPageMetadata(params: PageMetadataParams): Metadata {
+	const { noindex = false, pathname } = params;
+
+	const title = [params.title, metadata.title].join(" | ");
+	const url = noindex ? undefined : String(createSiteUrl({ pathname }));
+
+	return {
+		title,
+		openGraph: { ...openGraph, title, url },
+		...(noindex ? { robots: { index: false } } : { alternates: { canonical: url } }),
+	};
+}
+
+/** Next.js does not merge nested fields with those of the layout. */
+export const openGraph = {
+	title: metadata.title,
+	description: metadata.description,
+	siteName: metadata.title,
+	locale: "en",
+	type: "website",
+	images: [{ url: String(createSiteUrl({ pathname: "/opengraph-image.png" })), type: "image/png" }],
+} satisfies Metadata["openGraph"];

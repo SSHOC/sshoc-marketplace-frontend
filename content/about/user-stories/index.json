@@ -1,0 +1,943 @@
+{
+	"title": "SSH Open Marketplace Stories",
+	"toc": true,
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace (SSHOMP) provides a valuable service to both researchers and infrastructure operators. It can be used in a variety of contexts, just as its users have different training backgrounds, requirements and approaches to incorporating SSHOMP into their work. On this page we present real use cases and the faces behind them."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These use cases shall inspire you to think of own scenarios applying the SSHOMP reaching beyond its use as a resource sharing platform. Please get in touch with us if you have an use case in mind for the SSHOMP contributing to your research work or to your community. Let’s discuss how we could make it work."
+					}
+				]
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Lukas Weimer and the Use Case of the Association for Research Infrastructures in the Humanities and Cultural Studies: Managing own Tools and Resources using the Marketplace API"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Who?"
+					}
+				]
+			},
+			{
+				"type": "avatar",
+				"attrs": {
+					"image": "weimer"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lukas Weimer is a German philologist with a strong background in the humanities. His journey into digital methods began during his studies at the University of Würzburg, where he worked as a student assistant at the "
+					},
+					{
+						"type": "text",
+						"text": "Chair of Computer Philology",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.caidas.uni-wuerzburg.de/research-groups/computer-philology/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", a hub for Digital Humanities. Despite his initial lack of formal training in digital methods, Lukas embraced the field, learning on the job and eventually completing his PhD. Today, he contributes to research infrastructure development through his role at the Göttingen State and University Library, focusing on projects like "
+					},
+					{
+						"type": "text",
+						"text": "DARIAH-DE",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://de.dariah.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", "
+					},
+					{
+						"type": "text",
+						"text": "Text+",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://text-plus.org/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", and "
+					},
+					{
+						"type": "text",
+						"text": "Base4NFDI",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://base4nfdi.de/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". His experience in the field is complemented by his perspective as a researcher and infrastructure provider."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The case"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lukas utilizes the SSH Open Marketplace as part of his work with the "
+					},
+					{
+						"type": "text",
+						"text": "Association for Research Infrastructures in the Humanities and Cultural Studies",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://forschungsinfrastrukturen.de/doku.php/start"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The Marketplace serves as a centralized platform for listing and managing tools, services, and resources contributed by the association’s members. By leveraging the Marketplace’s API, the association can automate the "
+					},
+					{
+						"type": "text",
+						"text": "integration of its resources into its website",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "http://forschungsinfrastrukturen.de/doku.php/angebotskatalog"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", eliminating the need for manual updates. This functionality not only saves time but also ensures accuracy and accessibility."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Marketplace’s curation process, overseen by its editorial board, guarantees the quality and reliability of listed resources. Its distributed model allows each institution to manage and update its own entries, making it a flexible and efficient solution. For researchers, the Marketplace offers a wealth of tools and services, enabling them to find resources tailored to their needs. Lukas highlights the dual benefit: it simplifies administrative processes while supporting researchers in addressing diverse academic questions."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "weimer2",
+					"alignment": "stretch"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Outlook"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Lukas sees the SSH Open Marketplace as a valuable tool for both infrastructure providers and researchers. However, he identifies areas for improvement that could enhance its usability and impact:"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Adding clear indicators for when an entry was last updated to improve transparency."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Implementing a feedback loop to notify contributors about the status of their entries (e.g., approval or rejection)."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "These enhancements could further streamline workflows and improve user satisfaction. Lukas emphasizes the Marketplace’s potential to unify diverse institutions and their offerings, fostering collaboration and maximizing outreach. With continuous improvements, the SSH Open Marketplace can solidify its role as an indispensable resource for the research community."
+					}
+				]
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Paola Marongiu and the Use Case of creating a new CLARIN Resource Family for Lexical Semantic Change Research: Creating structured Workflows using the Marketplace"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Who?"
+					}
+				]
+			},
+			{
+				"type": "avatar",
+				"attrs": {
+					"image": "marongiu"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Paola Marongiu is a researcher with a background in computational linguistics, particularly in historical languages, specifically Latin. She began engaging with digital methods during her MA, which focused on converting the "
+					},
+					{
+						"type": "text",
+						"text": "Index Thomisticus Treebank",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://itreebank.marginalia.it/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " to Universal Dependencies. She deepened her expertise in her PhD, where she joined the "
+					},
+					{
+						"type": "text",
+						"text": "WoPoss",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://woposs.unine.ch/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " project activities, mainly focussing on the linguistic annotation of a selection of modal markers in a diachronic corpus of Latin literary and documentary texts. Her research experience includes corpus building, automatic annotation tools, and data analysis with Python and R. She has also worked with word embeddings to study semantic shift in Latin and is currently involved in a project on Justinian’s Digest at the "
+					},
+					{
+						"type": "text",
+						"text": "Institute of Computational Linguistics of the Italian Research Council",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.ilc.cnr.it/en/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", where she is developing a bilingual glossary of legal Latin terms."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The case"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Paola discovered the SSH Open Marketplace through her involvement in the "
+					},
+					{
+						"type": "text",
+						"text": "CLARIN",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.clarin.eu/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "-funded project "
+					},
+					{
+						"type": "text",
+						"text": "‘A new CLARIN Resource Family for lexical semantic change research’",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://zenodo.org/records/8156200"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", where she worked as a research assistant. The project aimed to create a new resource family within the CLARIN infrastructure, and during the initial survey of available resources, she discovered the SSH Open Marketplace workflows. Recognizing their potential, they adapted their project model to align with these workflows. She has primarily used the SSH Open Marketplace to create structured workflows for lexical semantic change research, linking CLARIN resources to specific steps that lexicographers and researchers can follow. Notable workflows she developed include "
+					},
+					{
+						"type": "text",
+						"text": "‘Semantic change analysis for lexicological studies’",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/workflow/yStoh2"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " and "
+					},
+					{
+						"type": "text",
+						"text": "‘Semantic change analysis for Ancient Greek lexicological studies’",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/workflow/UVbKn2"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". These workflows help guide users through the process of retrieving semantic shifts using computational tools."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Paola sees the SSH Open Marketplace as an essential resource for researchers, particularly those new to digital and computational methods. She values its extensive collection of workflows, training materials, datasets, publications, and tools, which provide step-by-step guidance for various research tasks. She highlights the platform’s search functionality as particularly beneficial for finding relevant resources efficiently. She envisions the SSH Open Marketplace continuing to serve as a bridge between different infrastructures and disciplines, fostering accessibility and collaboration in digital humanities research. She believes its structured workflows will be instrumental in helping scholars navigate complex research tasks more effectively."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "marongiu2",
+					"alignment": "stretch"
+				}
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Paola’s profiles"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "https://www.researchgate.net/profile/Paola-Marongiu-2",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.researchgate.net/profile/Paola-Marongiu-2"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "https://orcid.org/0000-0002-5060-3307",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://orcid.org/0000-0002-5060-3307"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "https://x.com/paolamarongiu",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://x.com/paolamarongiu"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Alex Steckel and the Use Case of Text+: Marketplace as Curation Platform and harvestable Aggregator"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Who?"
+					}
+				]
+			},
+			{
+				"type": "avatar",
+				"attrs": {
+					"image": "steckel"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alex Steckel is a professional dedicated to bridging the gap between researchers and digital infrastructure. While not a Digital Humanities (DH) researcher himself, he plays a crucial role in making DH tools more accessible to researchers. His work focuses on facilitating the integration of digital services into academic workflows, particularly in the context of the "
+					},
+					{
+						"type": "text",
+						"text": "German NFDI (National Research Data Infrastructure)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.nfdi.de/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " consortium "
+					},
+					{
+						"type": "text",
+						"text": "Text+",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://text-plus.org/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". His expertise lies in understanding the conceptual framework of digital research tools and ensuring that researchers can easily find and utilize the resources they need."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alex first encountered the SSH Open Marketplace through a colleague, who introduced it as a European platform for cataloging relevant tools and services. As someone involved in research infrastructure, he quickly recognized its potential. Within his work at Text+, the SSH Open Marketplace has become an essential tool for presenting and distributing services. Rather than building a standalone service directory, his team leverages the SSH Open Marketplace API to harvest and "
+					},
+					{
+						"type": "text",
+						"text": "display relevant entries on their own website",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://text-plus.org/daten-dienste/dienste/"
+								}
+							},
+							{
+								"type": "italic"
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ", effectively integrating the Marketplace as a backend service."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The case"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace provides a crucial function for Alex and his team at Text+. Instead of creating a separate catalog from scratch, which would require significant resources, they rely on the Marketplace’s existing structure and API to curate relevant tools for their research community. This integration has allowed them to efficiently list their services while ensuring greater visibility across Europe. The Marketplace acts as a central hub where researchers can discover, access, and benefit from a wide range of digital tools, making their research processes more efficient and streamlined. The ease of integration has significantly reduced their workload, requiring only about 20% of the effort compared to building an independent solution."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Alex is highly satisfied with the SSH Open Marketplace and appreciates its role in simplifying the dissemination of research tools. However, he sees room for improvement. Enhancing metadata features, such as displaying the last update timestamps, could improve transparency and reliability. Additionally, incorporating a rating or ranking system would help users assess the quality and relevance of listed tools. These improvements would further refine the user experience and make the Marketplace an even more valuable resource for the research community."
+					}
+				]
+			},
+			{
+				"type": "figure",
+				"attrs": {
+					"image": "steckel2",
+					"alignment": "stretch"
+				}
+			},
+			{
+				"type": "horizontalRule"
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Olivier Marlet and the use case of MASAplus: Resource Sharing in the Field of Archaeology"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Who?"
+					}
+				]
+			},
+			{
+				"type": "avatar",
+				"attrs": {
+					"image": "marlet"
+				}
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Olivier Marlet is part of the Consortium-HN MASAplus, which is involved in archaeological data management and the promotion of best digital practices for sharing and reusing archaeological data. MASAplus operates within the context of Open Science and advocates for Linked Open Data in the archaeological community. MASAplus brings together various experts in digital archaeology, with a background in archiving, document management, vocabulary, spatialization, publication, and promoting data openness. They have experience in developing and supporting the tools and workflows that make up the MASAplus digital ecosystem."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "The case"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Olivier describes their involvement with SSH Open Marketplace (SSHOMP) as a key platform for sharing resources and workflows related to their work in digital archaeology. They first learned about SSHOMP through the IR* Huma-Num Research Infrastructure, which finances the Consortium-HN program, following the recommendations of the SSK (Standardization Survival Kit) from the European Parthenos program, the project from which the idea to implement workflows in the SSHOMP began. The main purpose of using SSHOMP is to make available archaeological tools, datasets, and workflows that the consortium uses, ensuring they are structured and easy to find for others in the archaeological community."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Uses of SSHOMP:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Resource Sharing: The consortium uses SSHOMP to share existing tools like Pactols vocabulary, Opentheso, and the CIDOC ontology."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Workflow Structuring: SSHOMP is used to structure and share workflows, ensuring that these processes are documented in a way that anyone in the archaeological community can understand and reuse."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Discovery and Search: The platform is also used to discover other resources or similar workflows, helping the team to learn from others and refine their own methods. They particularly focus on exploring semantic web tools, ontology development, and other archaeological-specific technologies."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Impact:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Visibility and International Reach: SSHOMP offers a way for the tools and workflows created by MASAplus to gain international visibility. The existence of this platform has allowed the consortium to expand its reach and make its resources known to a larger audience."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "Integration of Resources: The interviewee highlights that SSHOMP makes it easy to integrate different resources with persistent identifiers (such as ARK or DOI), allowing these resources to be tracked, shared, and reused across various platforms."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Outlook"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Looking ahead, the interviewee envisions a continued collaboration with SSHOMP as part of their broader digital strategy. They express an interest in further developing the semantic models for describing their data and metadata in a more standardized manner, while ensuring that their workflows are cataloged in SSHOMP."
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Future Plans:"
+									}
+								]
+							},
+							{
+								"type": "bulletList",
+								"content": [
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "The team plans to set up a platform of semantic models (ontologies) to describe both their data and the metadata surrounding how the data is collected, analyzed, and processed. They see SSHOMP as a crucial catalog for the workflows and resources mobilized in this context."
+													}
+												]
+											}
+										]
+									},
+									{
+										"type": "listItem",
+										"content": [
+											{
+												"type": "paragraph",
+												"content": [
+													{
+														"type": "text",
+														"text": "They would like to see persistent identifiers for resources and workflows in SSHOMP to support long-term accessibility and ease of integration across other research tools."
+													}
+												]
+											}
+										]
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The broader goal is for the Consortium-HN MASAplus digital ecosystem to grow and continue to contribute significantly to the field of archaeological data management and Open Science. The SSHOMP platform will remain central to this vision, supporting the global accessibility and sharing of their research outputs."
+					}
+				]
+			}
+		]
+	}
+}

@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 interface EmbedProps {
 	children?: ReactNode;
 	src: string;
-	/** Maybe added by `with-iframe-titles` mdx plugin. */
 	title?: string;
 }
 

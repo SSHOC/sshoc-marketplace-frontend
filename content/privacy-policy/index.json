@@ -1,0 +1,609 @@
+{
+	"title": "Privacy Policy and Legal Notice",
+	"content": {
+		"type": "doc",
+		"content": [
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Privacy Policy"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This privacy statement describes how the SSH Open Marketplace collects and uses data while browsing this website or using our API. We are committed to ensuring that your personal details are protected when you use our website, or API. If you have any questions about how we use your personal information or comply with data protection legislation, please "
+					},
+					{
+						"type": "text",
+						"text": "contact us",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "/contact"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "What information do we collect?"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Analytics",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – We use "
+									},
+									{
+										"type": "text",
+										"text": "Matomo Analytics",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://matomo.org/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " to measure the use of the SSH Open Marketplace. It collects data about your activities which do not personally or directly identify you when you visit our website. This information may include content you view, the date and time you viewed the content, or your location information associated with your IP address. The SSH Open Marketplace uses this information to improve the structure and content of our website."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "Contact and login details",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – We collect contact information for the user accounts, name and email address of the logged users. This information is either provided directly by the user, or after their acknowledgment via their Identity Provider (IdP) used in the Authentication and Authorization Infrastructure (AAI)."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "How do we use this information?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The analytics information retrieved helps in improving the website, or getting usage data at a very generic level. The login information is used to manage access to the admin site."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Will the SSH Open Marketplace share your personal details with anyone else?"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We will not sell, distribute or lease your personal information to third parties unless disclosure is required by law. If you feel that this site is not following its stated privacy policy, please contact us. We will be sure to address your concerns."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Legal notice"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The SSH Open Marketplace runs on Austrian servers at the Austrian Academy of Sciences."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 3
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Legal disclosure according to §§ 24, 25 Austrian media law and § 5 E-Commerce law"
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Media owner, publisher, responsible for content and editorial office, service provider"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Austrian Academy of Sciences",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oeaw.ac.at/en/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Corporate body organized under public law (BGBl 569/1921 idF BGBl I 130/2003) "
+					},
+					{
+						"type": "text",
+						"text": "Austrian Centre for Digital Humanities and Cultural Heritage (ACDH-CH)",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://acdh.oeaw.ac.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": " "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Dr. Ignaz Seipel-Platz 2, 1010 Vienna, Austria "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "E-Mail: "
+					},
+					{
+						"type": "text",
+						"text": "acdh@oeaw.ac.at",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "mailto:acdh@oeaw.ac.at"
+								}
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Nature and purpose of the business"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Austrian Academy of Sciences (OEAW) has the legal duty to support the sciences and humanities in every respect. As a learned society, the OEAW fosters discourse and cooperation between science and society, politics and economy."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Austrian Centre for Digital Humanities and Cultural Heritage (ACDH-CH) is an OEAW institute founded with the goal to support digital methods in arts and humanities disciplines. The ACDH-CH supports digital research in manifold ways."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The ACDH-CH is a consortium member of "
+					},
+					{
+						"type": "text",
+						"text": "CLARIAH-AT",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://clariah.at/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". In SSHOC, ACDH-CH is a member of the SSHOC partner "
+					},
+					{
+						"type": "text",
+						"text": "DARIAH-EU",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.dariah.eu/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Signing power"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "President: Univ.-Prof. Dr. phil. Heinz Faßmann "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Vice President: Univ.-Prof. DI Dr. techn. Ulrike Diebold "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Class President: Univ.-Prof. Dr. iur. Christiane Wendehorst LL.M. (CANTAB.) "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Class President: Prof. Dr. Wolfgang Baumjohann "
+					},
+					{
+						"type": "hardBreak"
+					},
+					{
+						"type": "text",
+						"text": "Supervisory body: Academy council. For more information, please visit "
+					},
+					{
+						"type": "text",
+						"text": "https://www.oeaw.ac.at/en/oeaw/bodies/academy-council/",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oeaw.ac.at/en/oeaw/bodies/academy-council/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Main aim"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "This website provides an open marketplace as it is defined by the "
+					},
+					{
+						"type": "text",
+						"text": "SSHOC grant agreement",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://cordis.europa.eu/project/id/823782/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": "."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 4
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Disclaimer"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "The Austrian Academy of Sciences does not take responsibility for the nature, accuracy, entirety or quality of the provided information. In the case of links to websites of other media owners, whose content the OEAW is neither directly nor indirectly responsible for, the OEAW does not assume liability for their content and excludes any liability in this case."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Copyright notice"
+					}
+				]
+			},
+			{
+				"type": "bulletList",
+				"content": [
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "License for source code",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – The license for the source code of the SSH Open Marketplace is Apache License 2.0. More information about this license can be found "
+									},
+									{
+										"type": "text",
+										"text": "here",
+										"marks": [
+											{
+												"type": "link",
+												"attrs": {
+													"href": "https://choosealicense.com/licenses/apache-2.0/"
+												}
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": "."
+									}
+								]
+							}
+						]
+					},
+					{
+						"type": "listItem",
+						"content": [
+							{
+								"type": "paragraph",
+								"content": [
+									{
+										"type": "text",
+										"text": "License for content",
+										"marks": [
+											{
+												"type": "bold"
+											}
+										]
+									},
+									{
+										"type": "text",
+										"text": " – This website collects its content from various sources with different reuse policies. Most of the time, catalogues where metadata were collected presented clear licences and you can always find information on sources on every item of our catalogue."
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Contributors and Moderators of the SSH Open Marketplace enrich the metadata, add new information and links to it."
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "We are currently looking for the best licensing framework to support our model: we aim to ensure wide distribution and reuse of our data, and to avoid attribution stacking or license stacking, but we do consider attribution to be an essential information to be provided by data aggregators. This section of our website will be updated accordingly."
+					}
+				]
+			},
+			{
+				"type": "heading",
+				"attrs": {
+					"level": 2
+				},
+				"content": [
+					{
+						"type": "text",
+						"text": "Data privacy notice"
+					}
+				]
+			},
+			{
+				"type": "paragraph",
+				"content": [
+					{
+						"type": "text",
+						"text": "Please find the OEAW’s detailed data privacy statement "
+					},
+					{
+						"type": "text",
+						"text": "here",
+						"marks": [
+							{
+								"type": "link",
+								"attrs": {
+									"href": "https://www.oeaw.ac.at/en/oeaw/data-protection/"
+								}
+							}
+						]
+					},
+					{
+						"type": "text",
+						"text": ". The contact data published in the context of the imprint duty may not be used to send promotional or informational material not explicitly requested. We explicitly disagree with this usage."
+					}
+				]
+			}
+		]
+	}
+}

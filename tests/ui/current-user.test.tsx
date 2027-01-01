@@ -18,7 +18,7 @@ const router = vi.hoisted(() => ({
 	events: { on: vi.fn(), off: vi.fn() },
 }));
 
-vi.mock("next/router", () => ({ useRouter: () => router }));
+vi.mock("next/compat/router", () => ({ useRouter: () => router }));
 
 const fetch = vi.fn<(request: Request) => Promise<Response>>();
 

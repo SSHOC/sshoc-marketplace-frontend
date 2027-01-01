@@ -172,7 +172,7 @@ interface ApiParamSelectProps {
 		id: string;
 		label: string;
 	}>;
-	placeholder: string;
+	placeholder?: string;
 }
 
 export function ApiParamSelect(props: Readonly<ApiParamSelectProps>): ReactNode {
@@ -207,7 +207,7 @@ export function ApiParamSelect(props: Readonly<ApiParamSelectProps>): ReactNode 
 interface ApiParamTextFieldProps {
 	id: string;
 	label: string;
-	placeholder: string;
+	placeholder?: string;
 }
 
 export function ApiParamTextField(props: Readonly<ApiParamTextFieldProps>): ReactNode {

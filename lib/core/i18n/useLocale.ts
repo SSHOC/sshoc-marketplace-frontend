@@ -1,6 +1,6 @@
-import { useRouter } from "next/router";
+import { useRouter } from "next/compat/router";
 
-import type { Locale, Locales } from "@/config/i18n.config";
+import { defaultLocale, type Locale, type Locales, locales } from "@/config/i18n.config";
 
 export interface UseLocaleResult {
 	locale: Locale;
@@ -8,8 +8,13 @@ export interface UseLocaleResult {
 	defaultLocale: Locale;
 }
 
+/** The app router does not support the `i18n` option in the next.js config. */
 export function useLocale(): UseLocaleResult {
-	const { locale, locales, defaultLocale } = useRouter();
+	const router = useRouter();
 
-	return { locale, locales, defaultLocale } as UseLocaleResult;
+	return {
+		locale: (router?.locale as Locale | undefined) ?? defaultLocale,
+		locales: [...locales],
+		defaultLocale,
+	};
 }
