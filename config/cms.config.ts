@@ -306,6 +306,15 @@ function createNavigationField(label: string, collection: string) {
 }
 
 export const config = defineConfig({
+	/**
+	 * Every upload creates two commits, which should not start a deployment. Uploaded files are deployed
+	 * together with the next published change.
+	 */
+	commitMessage({ action, label }) {
+		const message = `content: ${action} ${label}`;
+
+		return action === "upload" ? `${message} [skip ci]` : message;
+	},
 	collections: {
 		"about-pages": collection({
 			label: "About pages",
