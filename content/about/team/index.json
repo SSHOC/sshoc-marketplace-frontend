@@ -470,7 +470,14 @@
 							"alignment": "stretch",
 							"content": {
 								"type": "doc",
-								"content": []
+								"content": [
+									{
+										"type": "avatar",
+										"attrs": {
+											"image": "gray-edward"
+										}
+									}
+								]
 							}
 						},
 						{
@@ -483,7 +490,7 @@
 										"content": [
 											{
 												"type": "text",
-												"text": "Edward Gray",
+												"text": "Edward Pinot Gray",
 												"marks": [
 													{
 														"type": "bold"
@@ -492,7 +499,7 @@
 											},
 											{
 												"type": "text",
-												"text": " - Digital Research Infrastructure for the Arts and Humanities (DARIAH-EU)"
+												"text": " - Edward J. Pinot Gray is the Officer for National Coordination at DARIAH ERIC, the European Research Infrastructure for the Digital Arts and Humanities and Research Infrastructure Coordinator at the IR* Huma-Num (CNRS). Trained as an early modern historian, he is now a specialist in the creation, organization, and implementation strategy of research infrastructures. While a doctorant invité at the École nationale des chartes in Paris, he earned a master’s degree in Technologies numériques appliquées à l’histoire (TNAH), where he is also chargé de cours."
 											}
 										]
 									}
