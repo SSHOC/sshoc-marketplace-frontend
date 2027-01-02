@@ -4,6 +4,11 @@ import metadata from "@/content/metadata/index.json";
 import { createSiteUrl } from "@/lib/utils/create-site-url";
 
 interface PageMetadataParams {
+	/**
+	 * Set to `false` when the canonical url depends on the query string of a statically generated
+	 * page, and is sent as a response header instead.
+	 */
+	canonical?: boolean;
 	/** Defaults to the description of the site. */
 	description?: string;
 	noindex?: boolean;
@@ -13,17 +18,18 @@ interface PageMetadataParams {
 
 /** Same as the `PageMetadata` component, which only works in the pages router. */
 export function createPageMetadata(params: PageMetadataParams): Metadata {
-	const { noindex = false, pathname } = params;
+	const { canonical = true, noindex = false, pathname } = params;
 
 	const description = params.description || metadata.description;
 	const title = [params.title, metadata.title].join(" | ");
-	const url = noindex ? undefined : String(createSiteUrl({ pathname }));
+	const url = noindex || !canonical ? undefined : String(createSiteUrl({ pathname }));
 
 	return {
 		title,
 		description,
 		openGraph: { ...openGraph, title, description, url },
-		...(noindex ? { robots: { index: false } } : { alternates: { canonical: url } }),
+		...(noindex ? { robots: { index: false } } : {}),
+		...(url != null ? { alternates: { canonical: url } } : {}),
 	};
 }
 
