@@ -1,22 +1,22 @@
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
 
+import type { SearchFilters } from "@/components/account/useContributedItemsSearchFilters";
 import { useRouter } from "@/lib/core/navigation/useRouter";
 import { sanitizeSearchParams } from "@/lib/utils";
-import type { ContributedItemsPage } from "@/pages/account/contributed-items";
 
 export interface UseContributedItemsSearchResult {
-	getSearchContributedItemsLink: (query: ContributedItemsPage.SearchParamsInput) => {
+	getSearchContributedItemsLink: (query: SearchFilters) => {
 		href: string;
 		shallow: boolean;
 		scroll: boolean;
 	};
-	searchContributedItems: (query: ContributedItemsPage.SearchParamsInput) => Promise<boolean>;
+	searchContributedItems: (query: SearchFilters) => Promise<boolean>;
 }
 
 export function useContributedItemsSearch(): UseContributedItemsSearchResult {
 	const router = useRouter();
 
-	function getSearchContributedItemsLink(query: ContributedItemsPage.SearchParamsInput) {
+	function getSearchContributedItemsLink(query: SearchFilters) {
 		/** Filter out empty values to avoid `key=` query parameters. */
 		return {
 			href: `/account/contributed-items?${createUrlSearchParams(sanitizeSearchParams(query))}`,
@@ -25,7 +25,7 @@ export function useContributedItemsSearch(): UseContributedItemsSearchResult {
 		};
 	}
 
-	function searchContributedItems(query: ContributedItemsPage.SearchParamsInput) {
+	function searchContributedItems(query: SearchFilters) {
 		return router.push(getSearchContributedItemsLink(query).href, undefined, {
 			shallow: true,
 			scroll: true,
