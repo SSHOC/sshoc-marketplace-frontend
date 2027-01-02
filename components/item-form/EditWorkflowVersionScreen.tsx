@@ -1,13 +1,8 @@
+"use client";
+
 import type { FormApi, SubmissionErrors } from "final-form";
-import type {
-	GetStaticPathsContext,
-	GetStaticPathsResult,
-	GetStaticPropsContext,
-	GetStaticPropsResult,
-} from "next";
-import { type Messages, useTranslations } from "next-intl";
-import { useRouter } from "next/router";
-import { Fragment, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { FundingNotice } from "@/components/common/FundingNotice";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
@@ -22,80 +17,33 @@ import { useWorkflowFormFields } from "@/components/item-form/useWorkflowFormFie
 import { useWorkflowFormPage } from "@/components/item-form/useWorkflowFormPage";
 import { useWorkflowWithStepsValidationSchema } from "@/components/item-form/useWorkflowValidationSchema";
 import { WorkflowForm } from "@/components/item-form/WorkflowForm";
-import { PageMetadata } from "@/components/metadata/page-metadata";
 import type { Workflow, WorkflowInput } from "@/data/sshoc/api/workflow";
 import { useWorkflow, useWorkflowVersion } from "@/data/sshoc/hooks/workflow";
-import type { PageComponent } from "@/lib/core/app/types";
 import { FORM_ERROR } from "@/lib/core/form/Form";
-import { getLocale } from "@/lib/core/i18n/getLocale";
-import { getLocales } from "@/lib/core/i18n/getLocales";
-import { load } from "@/lib/core/i18n/load";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { useSearchParams } from "@/lib/core/navigation/useSearchParams";
 import { PageMainContent } from "@/lib/core/page/PageMainContent";
 import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 import { ProgressSpinner } from "@/lib/core/ui/ProgressSpinner/ProgressSpinner";
 
-export type UpdateWorkflowFormValues = ItemFormValues<WorkflowInput>;
+type UpdateWorkflowFormValues = ItemFormValues<WorkflowInput>;
 
-export namespace EditWorkflowVersionPage {
-	export interface PathParamsInput extends ParamsInput {
-		persistentId: Workflow["persistentId"];
-		versionId: Workflow["id"];
-	}
-	export type PathParams = StringParams<PathParamsInput>;
-	export type SearchParamsInput = Record<string, never>;
-	export interface Props {
-		messages: Messages;
-		params: PathParams;
-	}
+interface EditWorkflowVersionScreenProps {
+	persistentId: Workflow["persistentId"];
+	versionId: Workflow["id"];
 }
 
-export async function getStaticPaths(
-	context: GetStaticPathsContext,
-): Promise<GetStaticPathsResult<EditWorkflowVersionPage.PathParams>> {
-	const locales = getLocales(context);
-	const paths = locales.flatMap((locale) => {
-		const persistentIds: Array<Workflow["persistentId"]> = [];
-		return persistentIds.flatMap((persistentId) => {
-			const versionIds: Array<Workflow["id"]> = [];
-			return versionIds.map((versionId) => {
-				const params = { persistentId, versionId: String(versionId) };
-				return { locale, params };
-			});
-		});
-	});
-
-	return {
-		paths,
-		fallback: "blocking",
-	};
-}
-
-export async function getStaticProps(
-	context: GetStaticPropsContext<EditWorkflowVersionPage.PathParams>,
-): Promise<GetStaticPropsResult<EditWorkflowVersionPage.Props>> {
-	const locale = getLocale(context);
-	const params = context.params as EditWorkflowVersionPage.PathParams;
-	const messages = await load(locale, ["common", "authenticated"]);
-
-	return {
-		props: {
-			messages,
-			params,
-		},
-	};
-}
-
-export default function EditWorkflowVersionPage(props: EditWorkflowVersionPage.Props): ReactNode {
+export function EditWorkflowVersionScreen(
+	props: Readonly<EditWorkflowVersionScreenProps>,
+): ReactNode {
 	const t = useTranslations();
 	const router = useRouter();
 
-	const { persistentId, versionId: _versionId } = props.params;
-	const versionId = Number(_versionId);
+	const { persistentId, versionId } = props;
 	const searchParams = useSearchParams();
 	const isDraftVersion = searchParams != null && searchParams.get("draft") != null;
-	const _dataset = !isDraftVersion
+	const _workflow = !isDraftVersion
 		? // eslint-disable-next-line react-hooks/rules-of-hooks
 			useWorkflowVersion({ persistentId, versionId }, undefined, {
 				enabled: router.isReady,
@@ -110,7 +58,7 @@ export default function EditWorkflowVersionPage(props: EditWorkflowVersionPage.P
 				refetchOnReconnect: false,
 				refetchOnWindowFocus: false,
 			});
-	const workflow = _dataset.data;
+	const workflow = _workflow.data;
 
 	const { page, setPage } = useWorkflowFormPage();
 
@@ -169,53 +117,39 @@ export default function EditWorkflowVersionPage(props: EditWorkflowVersionPage.P
 		router.push(`/account`);
 	}
 
-	if (router.isFallback || workflow == null) {
+	if (workflow == null) {
 		return (
-			<Fragment>
-				<PageMetadata title={title} />
-				<PageMainContent>
-					<FullPage>
-						<Centered>
-							<ProgressSpinner />
-						</Centered>
-					</FullPage>
-				</PageMainContent>
-			</Fragment>
+			<PageMainContent>
+				<FullPage>
+					<Centered>
+						<ProgressSpinner />
+					</Centered>
+				</FullPage>
+			</PageMainContent>
 		);
 	}
 
 	return (
-		<Fragment>
-			<PageMetadata noindex title={title} />
-			<PageMainContent>
-				<ItemFormScreenLayout>
-					<BackgroundImage />
-					<ScreenHeader>
-						<ScreenTitle>{title}</ScreenTitle>
-					</ScreenHeader>
-					<Content>
-						<WorkflowForm
-							formFields={formFields}
-							name="update-item-version"
-							initialValues={workflow}
-							onCancel={onCancel}
-							onSubmit={onSubmit}
-							validate={validate}
-							page={page}
-							setPage={setPage}
-						/>
-					</Content>
-					<FundingNotice />
-				</ItemFormScreenLayout>
-			</PageMainContent>
-		</Fragment>
+		<PageMainContent>
+			<ItemFormScreenLayout>
+				<BackgroundImage />
+				<ScreenHeader>
+					<ScreenTitle>{title}</ScreenTitle>
+				</ScreenHeader>
+				<Content>
+					<WorkflowForm
+						formFields={formFields}
+						name="update-item-version"
+						initialValues={workflow}
+						onCancel={onCancel}
+						onSubmit={onSubmit}
+						validate={validate}
+						page={page}
+						setPage={setPage}
+					/>
+				</Content>
+				<FundingNotice />
+			</ItemFormScreenLayout>
+		</PageMainContent>
 	);
 }
-
-const Page: PageComponent<EditWorkflowVersionPage.Props> = EditWorkflowVersionPage;
-
-Page.getLayout = undefined;
-
-Page.isPageAccessible = function isPageAccessible(user) {
-	return ["administrator", "moderator", "contributor"].includes(user.role);
-};

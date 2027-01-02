@@ -1,0 +1,135 @@
+"use client";
+
+import { createUrlSearchParams } from "@acdh-oeaw/lib";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
+
+import { Alert } from "@/components/common/Alert";
+import { FundingNotice } from "@/components/common/FundingNotice";
+import { ItemSearchBar } from "@/components/common/ItemSearchBar";
+import { ScreenHeader } from "@/components/common/ScreenHeader";
+import { BackgroundImage } from "@/components/item/BackgroundImage";
+import { ItemAccessibleAtLinks } from "@/components/item/ItemAccessibleAtLinks";
+import { ItemActors } from "@/components/item/ItemActors";
+import { ItemDescription } from "@/components/item/ItemDescription";
+import { ItemDetails } from "@/components/item/ItemDetails";
+import { ItemExternalIds } from "@/components/item/ItemExternalIds";
+import { ItemHeader } from "@/components/item/ItemHeader";
+import { ItemInfo } from "@/components/item/ItemInfo";
+import { ItemMedia } from "@/components/item/ItemMedia";
+import { ItemMetadata } from "@/components/item/ItemMetadata";
+import { ItemProperties } from "@/components/item/ItemProperties";
+import { ItemRelatedItems } from "@/components/item/ItemRelatedItems";
+import { ItemSource } from "@/components/item/ItemSource";
+import { ItemTitle } from "@/components/item/ItemTitle";
+import { WorkflowContentContributors } from "@/components/item/WorkflowContentContributors";
+import { WorkflowStepsList } from "@/components/item/WorkflowStepsList";
+import { WorkflowVersionControls } from "@/components/item/WorkflowVersionControls";
+import { WorkflowVersionScreenLayout } from "@/components/item/WorkflowVersionScreenLayout";
+import type { Workflow } from "@/data/sshoc/api/workflow";
+import { useWorkflow, useWorkflowVersion } from "@/data/sshoc/hooks/workflow";
+import { useRouter } from "@/lib/core/navigation/useRouter";
+import { useSearchParams } from "@/lib/core/navigation/useSearchParams";
+import { PageMainContent } from "@/lib/core/page/PageMainContent";
+import { Breadcrumbs } from "@/lib/core/ui/Breadcrumbs/Breadcrumbs";
+import { Centered } from "@/lib/core/ui/Centered/Centered";
+import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
+import { ProgressSpinner } from "@/lib/core/ui/ProgressSpinner/ProgressSpinner";
+
+interface WorkflowVersionScreenProps {
+	persistentId: Workflow["persistentId"];
+	versionId: Workflow["id"];
+}
+
+export function WorkflowVersionScreen(props: Readonly<WorkflowVersionScreenProps>): ReactNode {
+	const router = useRouter();
+	const { persistentId, versionId } = props;
+	const searchParams = useSearchParams();
+	const isDraftVersion = searchParams != null && searchParams.get("draft") != null;
+	const _workflow = !isDraftVersion
+		? // eslint-disable-next-line react-hooks/rules-of-hooks
+			useWorkflowVersion({ persistentId, versionId }, undefined, { enabled: router.isReady })
+		: // eslint-disable-next-line react-hooks/rules-of-hooks
+			useWorkflow({ persistentId, draft: true }, undefined, { enabled: router.isReady });
+	const workflow = _workflow.data;
+
+	const t = useTranslations();
+
+	const category = workflow?.category ?? "workflow";
+	const categoryLabel = t(`common.item-categories.${category}.one`);
+	const label = workflow?.label ?? categoryLabel;
+
+	if (workflow == null) {
+		return (
+			<PageMainContent>
+				<FullPage>
+					<Centered>
+						<ProgressSpinner />
+					</Centered>
+				</FullPage>
+			</PageMainContent>
+		);
+	}
+
+	const breadcrumbs = [
+		{ href: "/", label: t("common.pages.home") },
+		{
+			href: `/search?${createUrlSearchParams({ categories: [workflow.category], order: ["label"] })}`,
+			label: t(`common.item-categories.${category}.other`),
+		},
+		{
+			href: `/workflow/${persistentId}/versions/${versionId}`,
+			label,
+		},
+	];
+
+	return (
+		<PageMainContent>
+			<WorkflowVersionScreenLayout>
+				<BackgroundImage />
+				<Alert color="notice">
+					{t("authenticated.item-status-alert", {
+						category: categoryLabel,
+						status: t(`common.item-status.${workflow.status}`),
+					})}
+				</Alert>
+				<ScreenHeader>
+					<ItemSearchBar />
+					<Breadcrumbs links={breadcrumbs} />
+					<ItemTitle category={workflow.category} thumbnail={workflow.thumbnail}>
+						{workflow.label}
+					</ItemTitle>
+				</ScreenHeader>
+				<ItemHeader>
+					<WorkflowVersionControls
+						persistentId={workflow.persistentId}
+						status={workflow.status}
+						versionId={workflow.id}
+					/>
+					<ItemDescription description={workflow.description} />
+				</ItemHeader>
+				<ItemInfo>
+					<ItemAccessibleAtLinks category={workflow.category} links={workflow.accessibleAt} />
+					<ItemMetadata>
+						<ItemProperties properties={workflow.properties} />
+						<ItemActors actors={workflow.contributors} />
+						<ItemSource source={workflow.source} id={workflow.sourceItemId} />
+						<ItemExternalIds ids={workflow.externalIds} />
+						{/* <Suspense fallback={<LoadingIndicator />}> */}
+						<WorkflowContentContributors
+							persistentId={workflow.persistentId}
+							versionId={workflow.id}
+						/>
+						{/* </Suspense> */}
+					</ItemMetadata>
+				</ItemInfo>
+				<ItemDetails>
+					<ItemMedia media={workflow.media} />
+					<ItemRelatedItems items={workflow.relatedItems} />
+				</ItemDetails>
+				<WorkflowStepsList steps={workflow.composedOf} />
+				<FundingNotice />
+			</WorkflowVersionScreenLayout>
+		</PageMainContent>
+	);
+}
