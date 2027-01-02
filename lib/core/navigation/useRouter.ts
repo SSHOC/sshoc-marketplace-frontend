@@ -16,9 +16,9 @@ export type Router = Pick<NextRouter, "asPath" | "events" | "isReady" | "pathnam
 export const AppRouterContext = createContext<Router | null>(null);
 
 /**
- * Item pages use the pages router, except for datasets, which use the app router, like all other
- * pages. Components which are used on both, e.g. in the page header, must use this hook instead of
- * the one from `next/router`.
+ * Workflow and review pages use the pages router, all other pages the app router. Components which
+ * are used on both, e.g. in the page header, must use this hook instead of the one from
+ * `next/router`.
  */
 export function useRouter(): Router {
 	const pagesRouter = usePagesRouter();
