@@ -1,7 +1,6 @@
 import css from "@/components/item/ItemControls.module.css";
 
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
 import { Fragment, type ReactNode } from "react";
 
 import { LinkButton } from "@/components/common/LinkButton";
@@ -17,6 +16,7 @@ import { useDeleteWorkflow, useWorkflow } from "@/data/sshoc/hooks/workflow";
 import { isNotFoundError } from "@/data/sshoc/utils/isNotFoundError";
 import { AccessControl } from "@/lib/core/auth/AccessControl";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import type { MutationMetadata, QueryMetadata } from "@/lib/core/query/types";
 import { Button } from "@/lib/core/ui/Button/Button";
 

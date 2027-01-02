@@ -1,7 +1,6 @@
 import css from "@/components/item/ItemVersionControls.module.css";
 
 import { useTranslations } from "next-intl";
-import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 
 import { LinkButton } from "@/components/common/LinkButton";
@@ -13,6 +12,7 @@ import { useDeleteTrainingMaterialVersion } from "@/data/sshoc/hooks/training-ma
 import { useDeleteWorkflowVersion } from "@/data/sshoc/hooks/workflow";
 import { AccessControl } from "@/lib/core/auth/AccessControl";
 import { itemRoutes } from "@/lib/core/navigation/item-routes";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import type { MutationMetadata } from "@/lib/core/query/types";
 import { Button } from "@/lib/core/ui/Button/Button";
 

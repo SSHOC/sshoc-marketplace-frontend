@@ -1,6 +1,5 @@
 import type { FormApi, SubmissionErrors } from "final-form";
 import { FORM_ERROR } from "final-form";
-import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 
 import type { ItemFormValues } from "@/components/item-form/ItemForm";
@@ -15,6 +14,7 @@ import { WorkflowForm } from "@/components/item-form/WorkflowForm";
 import type { WorkflowInput } from "@/data/sshoc/api/workflow";
 import type { WorkflowStepInput } from "@/data/sshoc/api/workflow-step";
 import { getApiErrorMessage } from "@/data/sshoc/utils/get-api-error-message";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 
 export type CreateWorkflowFormValues = ItemFormValues<
 	WorkflowInput & {
