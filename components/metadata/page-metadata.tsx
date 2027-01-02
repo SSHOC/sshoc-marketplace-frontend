@@ -9,21 +9,16 @@ interface PageMetadataProps {
 	title: string;
 	description?: string;
 	noindex?: boolean;
-	/**
-	 * Set to `false` when the canonical url depends on the query string of a statically generated
-	 * page, and is sent as a response header instead.
-	 */
-	canonical?: boolean;
 }
 
 export function PageMetadata(props: Readonly<PageMetadataProps>): ReactNode {
-	const { title, description, noindex, canonical = true } = props;
+	const { title, description, noindex } = props;
 
 	const router = useRouter();
 
 	const pageTitle = [title, metadata.title].join(" | ");
 
-	/** Drop query string and hash: pages where they select content opt out with `canonical={false}`. */
+	/** Drop query string and hash. */
 	const pathname = router.asPath.split(/[?#]/)[0];
 	const canonicalUrl = String(createSiteUrl({ pathname }));
 
@@ -41,12 +36,12 @@ export function PageMetadata(props: Readonly<PageMetadataProps>): ReactNode {
 
 			{noindex ? (
 				<meta name="robots" content="noindex" />
-			) : canonical ? (
+			) : (
 				<Fragment>
 					<link key="canonical" rel="canonical" href={canonicalUrl} />
 					<meta key="og:url" property="og:url" content={canonicalUrl} />
 				</Fragment>
-			) : null}
+			)}
 		</Head>
 	);
 }

@@ -73,6 +73,11 @@ export function useSession(args: UseSessionArgs): UseSessionResult {
 			if (isPageAccessible == null || isPageAccessible === true) {
 				setSession({ status: "signedOut", token: null });
 			} else {
+				/**
+				 * Delete the token before navigating: the home page uses the app router, so this is a full
+				 * page load when coming from the pages router, and the promise never resolves.
+				 */
+				tokenStore.delete();
 				router.push("/").then(() => {
 					setSession({ status: "signedOut", token: null });
 				});

@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
 import { AppRouterContext, type Router } from "@/lib/core/navigation/useRouter";
 
@@ -9,25 +9,35 @@ interface AppRouterProviderProps {
 	children: ReactNode;
 }
 
+/**
+ * Query params are not known when prerendering, and reading them there would exclude everything
+ * below the closest suspense boundary from the html.
+ */
+const useClientSearchParams = typeof window === "undefined" ? () => null : useSearchParams;
+
 /** Provides the app router with the interface of the pages router, for components used with both. */
 export function AppRouterProvider(props: Readonly<AppRouterProviderProps>): ReactNode {
 	const { children } = props;
 
 	const router = useRouter();
 	const pathname = usePathname() ?? "/";
-	/** Like in the pages router, query params are only known after hydration. */
-	const [search, setSearch] = useState<string | null>(null);
+	const search = String(useClientSearchParams() ?? "");
+	/**
+	 * Like in the pages router, query params are only provided after hydration. Afterwards, they
+	 * always match the current page, so a page never renders with those of the previous one.
+	 */
+	const isReady = useIsHydrated();
 	const [events] = useState(createEvents);
 
 	useEffect(() => {
 		events.emit("routeChangeComplete", pathname);
-	}, [events, pathname]);
+	}, [events, pathname, search]);
 
 	const value = useMemo((): Router => {
 		return {
-			asPath: search != null && search !== "" ? `${pathname}?${search}` : pathname,
+			asPath: isReady && search !== "" ? `${pathname}?${search}` : pathname,
 			events,
-			isReady: search != null,
+			isReady,
 			pathname,
 			push(url, _as, options) {
 				router.push(url, { scroll: options?.scroll ?? true });
@@ -40,33 +50,21 @@ export function AppRouterProvider(props: Readonly<AppRouterProviderProps>): Reac
 				return Promise.resolve(true);
 			},
 		};
-	}, [events, pathname, router, search]);
+	}, [events, isReady, pathname, router, search]);
 
-	return (
-		<AppRouterContext.Provider value={value}>
-			{/* Reading query params in a separate component keeps everything else prerendered. */}
-			<Suspense fallback={null}>
-				<SearchParamsObserver onChange={setSearch} />
-			</Suspense>
-			{children}
-		</AppRouterContext.Provider>
+	return <AppRouterContext.Provider value={value}>{children}</AppRouterContext.Provider>;
+}
+
+function subscribe() {
+	return () => {};
+}
+
+function useIsHydrated(): boolean {
+	return useSyncExternalStore(
+		subscribe,
+		() => true,
+		() => false,
 	);
-}
-
-interface SearchParamsObserverProps {
-	onChange: (search: string) => void;
-}
-
-function SearchParamsObserver(props: Readonly<SearchParamsObserverProps>): ReactNode {
-	const { onChange } = props;
-
-	const search = String(useSearchParams());
-
-	useEffect(() => {
-		onChange(search);
-	}, [onChange, search]);
-
-	return null;
 }
 
 function createEvents(): Router["events"] {
