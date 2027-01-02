@@ -1,22 +1,22 @@
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
 
+import type { SearchFilters } from "@/components/account/useModerateItemsSearchFilters";
 import { useRouter } from "@/lib/core/navigation/useRouter";
 import { sanitizeSearchParams } from "@/lib/utils";
-import type { ModerateItemsPage } from "@/pages/account/moderate-items";
 
 export interface UseModerateItemsSearchResult {
-	getSearchModerateItemsLink: (query: ModerateItemsPage.SearchParamsInput) => {
+	getSearchModerateItemsLink: (query: SearchFilters) => {
 		href: string;
 		shallow: boolean;
 		scroll: boolean;
 	};
-	searchModerateItems: (query: ModerateItemsPage.SearchParamsInput) => Promise<boolean>;
+	searchModerateItems: (query: SearchFilters) => Promise<boolean>;
 }
 
 export function useModerateItemsSearch(): UseModerateItemsSearchResult {
 	const router = useRouter();
 
-	function getSearchModerateItemsLink(query: ModerateItemsPage.SearchParamsInput) {
+	function getSearchModerateItemsLink(query: SearchFilters) {
 		/** Filter out empty values to avoid `key=` query parameters. */
 		return {
 			href: `/account/moderate-items?${createUrlSearchParams(sanitizeSearchParams(query))}`,
@@ -25,7 +25,7 @@ export function useModerateItemsSearch(): UseModerateItemsSearchResult {
 		};
 	}
 
-	function searchModerateItems(query: ModerateItemsPage.SearchParamsInput) {
+	function searchModerateItems(query: SearchFilters) {
 		return router.push(getSearchModerateItemsLink(query).href, undefined, {
 			shallow: true,
 			scroll: true,

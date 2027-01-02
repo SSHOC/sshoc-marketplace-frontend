@@ -73,7 +73,6 @@ it("renders the page for users with a matching role", async () => {
 });
 
 it("shows an error to users without a matching role", async () => {
-	vi.spyOn(console, "error").mockImplementation(() => {});
 	signInAs("contributor");
 	setup();
 	expect(

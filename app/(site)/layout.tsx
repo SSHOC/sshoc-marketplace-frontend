@@ -41,7 +41,7 @@ interface SiteLayoutProps {
 }
 
 /**
- * Item, account and auth pages still use the pages router, see `pages/_app.tsx`.
+ * Item pages still use the pages router, see `pages/_app.tsx`.
  */
 export default async function SiteLayout(props: Readonly<SiteLayoutProps>): Promise<ReactNode> {
 	const { children } = props;

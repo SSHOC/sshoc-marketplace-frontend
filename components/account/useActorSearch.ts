@@ -1,22 +1,22 @@
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
 
+import type { SearchFilters } from "@/components/account/useActorSearchFilters";
 import { useRouter } from "@/lib/core/navigation/useRouter";
 import { sanitizeSearchParams } from "@/lib/utils";
-import type { ActorsPage } from "@/pages/account/actors";
 
 export interface UseActorSearchResult {
-	getSearchActorsLink: (query: ActorsPage.SearchParamsInput) => {
+	getSearchActorsLink: (query: SearchFilters) => {
 		href: string;
 		shallow: boolean;
 		scroll: boolean;
 	};
-	searchActors: (query: ActorsPage.SearchParamsInput) => Promise<boolean>;
+	searchActors: (query: SearchFilters) => Promise<boolean>;
 }
 
 export function useActorSearch(): UseActorSearchResult {
 	const router = useRouter();
 
-	function getSearchActorsLink(query: ActorsPage.SearchParamsInput) {
+	function getSearchActorsLink(query: SearchFilters) {
 		/** Filter out empty values to avoid `key=` query parameters. */
 		return {
 			href: `/account/actors?${createUrlSearchParams(sanitizeSearchParams(query))}`,
@@ -25,7 +25,7 @@ export function useActorSearch(): UseActorSearchResult {
 		};
 	}
 
-	function searchActors(query: ActorsPage.SearchParamsInput) {
+	function searchActors(query: SearchFilters) {
 		return router.push(getSearchActorsLink(query).href, undefined, { shallow: true, scroll: true });
 	}
 

@@ -3,10 +3,10 @@
 import { useTranslations } from "next-intl";
 import { Fragment, type ReactNode, useEffect } from "react";
 
+import { ErrorMessage } from "@/components/common/ErrorMessage";
 import type { UserRole } from "@/data/sshoc/api/user";
 import { useCurrentUser } from "@/data/sshoc/hooks/auth";
 import { useAuth } from "@/lib/core/auth/useAuth";
-import { AuthorizationError } from "@/lib/core/error/AuthorizationError";
 import { useRouter } from "@/lib/core/navigation/useRouter";
 import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
@@ -49,7 +49,15 @@ export function ProtectedPage(props: Readonly<ProtectedPageProps>): ReactNode {
 	}
 
 	if (currentUser.data == null || !roles.includes(currentUser.data.role)) {
-		throw new AuthorizationError(t("common.default-authorization-error-message"));
+		/**
+		 * Not thrown to the error boundary: the app router keeps previous pages rendered, but hidden,
+		 * so an error could replace another page, when signing in as a different user.
+		 */
+		return (
+			<FullPage>
+				<ErrorMessage message={t("common.default-authorization-error-message")} statusCode={403} />
+			</FullPage>
+		);
 	}
 
 	// eslint-disable-next-line react/jsx-no-useless-fragment

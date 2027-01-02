@@ -392,19 +392,12 @@ export function AuthProvider(props: AuthProviderProps): ReactNode {
 		signOut,
 	]);
 
+	/** Cancel the registration when leaving the page. */
 	useEffect(() => {
-		function registrationCanceled() {
-			if (session.status === "awaitingRegistrationFormData") {
-				signOut();
-			}
+		if (session.status === "awaitingRegistrationFormData" && router.pathname !== "/auth/sign-up") {
+			signOut();
 		}
-
-		router.events.on("routeChangeStart", registrationCanceled);
-
-		return () => {
-			return router.events.off("routeChangeStart", registrationCanceled);
-		};
-	}, [session, signOut, router]);
+	}, [session.status, signOut, router.pathname]);
 
 	useEffect(() => {
 		function onLocalStorageChange(event: StorageEvent) {
