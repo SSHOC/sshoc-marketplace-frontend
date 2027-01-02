@@ -1,14 +1,8 @@
-import { HttpError } from "@acdh-oeaw/api-client-sshoc";
+"use client";
+
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
-import { dehydrate, QueryClient, useQueryClient } from "@tanstack/react-query";
-import type {
-	GetStaticPathsContext,
-	GetStaticPathsResult,
-	GetStaticPropsContext,
-	GetStaticPropsResult,
-} from "next";
-import { type Messages, useTranslations } from "next-intl";
-import { useRouter } from "next/router";
+import { useTranslations } from "next-intl";
+import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 
 import { FundingNotice } from "@/components/common/FundingNotice";
@@ -36,118 +30,31 @@ import { ItemRelatedItems } from "@/components/item/ItemRelatedItems";
 import { ItemScreenLayout } from "@/components/item/ItemScreenLayout";
 import { ItemSource } from "@/components/item/ItemSource";
 import { ItemTitle } from "@/components/item/ItemTitle";
-import { PageMetadata } from "@/components/metadata/page-metadata";
 import type { Dataset } from "@/data/sshoc/api/dataset";
-import { getDataset } from "@/data/sshoc/api/dataset";
-import { keys, useDataset } from "@/data/sshoc/hooks/dataset";
+import { useDataset } from "@/data/sshoc/hooks/dataset";
 import { isNotFoundError } from "@/data/sshoc/utils/isNotFoundError";
-import type { PageComponent, SharedPageProps } from "@/lib/core/app/types";
-import { getLocale } from "@/lib/core/i18n/getLocale";
-import { getLocales } from "@/lib/core/i18n/getLocales";
-import { load } from "@/lib/core/i18n/load";
 import { PageMainContent } from "@/lib/core/page/PageMainContent";
 import { Breadcrumbs } from "@/lib/core/ui/Breadcrumbs/Breadcrumbs";
-import { Centered } from "@/lib/core/ui/Centered/Centered";
-import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
-import { ProgressSpinner } from "@/lib/core/ui/ProgressSpinner/ProgressSpinner";
 
-export namespace DatasetPage {
-	export interface PathParamsInput extends ParamsInput {
-		persistentId: Dataset["persistentId"];
-	}
-	export type PathParams = StringParams<PathParamsInput>;
-	export type SearchParamsInput = Record<string, never>;
-	export interface Props {
-		messages: Messages;
-		params: PathParams;
-		initialQueryState: SharedPageProps["initialQueryState"];
-	}
+interface DatasetScreenProps {
+	/** Fetched on the server, without authentication. */
+	initialData: Dataset;
+	persistentId: Dataset["persistentId"];
 }
 
-export async function getStaticPaths(
-	context: GetStaticPathsContext,
-): Promise<GetStaticPathsResult<DatasetPage.PathParams>> {
-	const locales = getLocales(context);
-	const paths = locales.flatMap((locale) => {
-		const persistentIds: Array<Dataset["persistentId"]> = [];
-		return persistentIds.map((persistentId) => {
-			const params = { persistentId };
-			return { locale, params };
-		});
-	});
+export function DatasetScreen(props: Readonly<DatasetScreenProps>): ReactNode {
+	const { initialData, persistentId } = props;
+	const _dataset = useDataset({ persistentId });
+	/**
+	 * Not passed to the query, which would then read the current time. This is not possible when
+	 * prerendering the page.
+	 */
+	const dataset = _dataset.data ?? initialData;
 
-	return {
-		paths,
-		fallback: "blocking",
-	};
-}
-
-export async function getStaticProps(
-	context: GetStaticPropsContext<DatasetPage.PathParams>,
-): Promise<GetStaticPropsResult<DatasetPage.Props>> {
-	const locale = getLocale(context);
-	const params = context.params as DatasetPage.PathParams;
-	const messages = await load(locale, ["authenticated", "common"]);
-
-	try {
-		const persistentId = params.persistentId;
-		const queryClient = new QueryClient();
-		await queryClient.prefetchQuery({
-			queryKey: keys.detail({ persistentId }),
-			queryFn: () => {
-				return getDataset({ persistentId });
-			},
-		});
-
-		return {
-			props: {
-				messages,
-				params,
-				initialQueryState: dehydrate(queryClient),
-			},
-		};
-	} catch (error) {
-		if (isNotFoundError(error)) {
-			return {
-				notFound: true,
-			};
-		}
-
-		throw error;
-	}
-}
-
-export default function DatasetPage(props: DatasetPage.Props): ReactNode {
-	const { persistentId } = props.params;
-	const queryClient = useQueryClient();
-	const _dataset = useDataset({ persistentId }, undefined, {
-		/** Pre-populate cache with data fetched server-side without authentication in `getStaticProps`. */
-		initialData: queryClient.getQueryData(keys.detail({ persistentId })),
-	});
-	const dataset = _dataset.data;
-
-	const router = useRouter();
 	const t = useTranslations();
-	const category = dataset?.category ?? "dataset";
-	const label = dataset?.label ?? t(`common.item-categories.${category}.one`);
 
-	if (HttpError.is(_dataset.error) && _dataset.error.response.status === 404) {
-		router.push("/404");
-	}
-
-	if (router.isFallback || dataset == null) {
-		return (
-			<Fragment>
-				<PageMetadata title={label} />
-				<PageMainContent>
-					<FullPage>
-						<Centered>
-							<ProgressSpinner />
-						</Centered>
-					</FullPage>
-				</PageMainContent>
-			</Fragment>
-		);
+	if (isNotFoundError(_dataset.error)) {
+		notFound();
 	}
 
 	const breadcrumbs = [
@@ -158,14 +65,12 @@ export default function DatasetPage(props: DatasetPage.Props): ReactNode {
 		},
 		{
 			href: `/dataset/${persistentId}`,
-			label,
+			label: dataset.label,
 		},
 	];
 
 	return (
 		<Fragment>
-			{/* TODO: strip markdown from description (synchronously) */}
-			<PageMetadata title={dataset.label} description={dataset.description} />
 			<DatasetSchemaOrgMetadata dataset={dataset} />
 			<PageMainContent>
 				<ItemScreenLayout>
@@ -210,7 +115,3 @@ export default function DatasetPage(props: DatasetPage.Props): ReactNode {
 		</Fragment>
 	);
 }
-
-const Page: PageComponent<DatasetPage.Props> = DatasetPage;
-
-Page.getLayout = undefined;

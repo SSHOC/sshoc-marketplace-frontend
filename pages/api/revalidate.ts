@@ -40,7 +40,8 @@ export default async function handler(
 	}
 
 	try {
-		await response.revalidate(pathname, { unstable_onlyGenerated: true });
+		/** Also generates pages which have not been visited yet. The app router cannot skip these. */
+		await response.revalidate(pathname);
 		response.status(200).end();
 		return;
 	} catch (error) {

@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 
+import { subscribeToRevalidation } from "@/lib/core/app/revalidate";
 import { AppRouterContext, type Router } from "@/lib/core/navigation/useRouter";
 
 interface AppRouterProviderProps {
@@ -32,6 +33,13 @@ export function AppRouterProvider(props: Readonly<AppRouterProviderProps>): Reac
 	useEffect(() => {
 		events.emit("routeChangeComplete", pathname);
 	}, [events, pathname, search]);
+
+	/** Pages visited before are also kept in the browser, including their metadata. */
+	useEffect(() => {
+		return subscribeToRevalidation(() => {
+			router.refresh();
+		});
+	}, [router]);
 
 	const value = useMemo((): Router => {
 		return {
