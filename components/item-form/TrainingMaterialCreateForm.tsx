@@ -1,6 +1,5 @@
 import type { FormApi, SubmissionErrors } from "final-form";
 import { FORM_ERROR } from "final-form";
-import { useRouter } from "next/router";
 import type { ReactNode } from "react";
 
 import type { ItemFormValues } from "@/components/item-form/ItemForm";
@@ -13,6 +12,7 @@ import { useTrainingMaterialFormRecommendedFields } from "@/components/item-form
 import { useTrainingMaterialValidationSchema } from "@/components/item-form/useTrainingMaterialValidationSchema";
 import type { TrainingMaterialInput } from "@/data/sshoc/api/training-material";
 import { getApiErrorMessage } from "@/data/sshoc/utils/get-api-error-message";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 
 export type CreateTrainingMaterialFormValues = ItemFormValues<TrainingMaterialInput>;
 

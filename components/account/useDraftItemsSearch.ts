@@ -1,6 +1,6 @@
 import { createUrlSearchParams } from "@acdh-oeaw/lib";
-import { useRouter } from "next/router";
 
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { sanitizeSearchParams } from "@/lib/utils";
 import type { DraftItemsPage } from "@/pages/account/draft-items";
 
