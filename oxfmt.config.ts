@@ -19,5 +19,5 @@ export default defineConfig({
 		functions: ["cn", "styles"],
 		stylesheet: "./styles/index.css",
 	},
-	ignorePatterns: ["pnpm-lock.yaml", "pnpm-workspace.yaml", "**/*.mdx", "content/", "public/"],
+	ignorePatterns: ["pnpm-lock.yaml", "pnpm-workspace.yaml", "content/", "public/"],
 });

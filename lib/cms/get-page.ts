@@ -14,16 +14,49 @@ type PageSingleton = "contact-page" | "privacy-policy-page" | "terms-of-use-page
 /** Serialisable, so it can be passed to client components. */
 export interface PageData {
 	content: PreparedContent;
-	lastUpdatedTimestamp: IsoDateString;
+	/** Not available when the request to GitHub failed. */
+	lastUpdatedTimestamp: IsoDateString | null;
 	title: string;
 	/** Whether to show the table of contents. */
 	toc: boolean;
 }
 
+type PageContent = Omit<PageData, "lastUpdatedTimestamp">;
+
 export async function getCollectionPage(
 	collection: PageCollection,
 	id: string,
 ): Promise<PageData | null> {
+	const page = await getCollectionPageContent(collection, id);
+
+	return addLastUpdatedTimestamp(page, `${config.collections[collection].path}/${id}`);
+}
+
+export async function getSingletonPage(singleton: PageSingleton): Promise<PageData | null> {
+	const page = await getSingletonPageContent(singleton);
+
+	return addLastUpdatedTimestamp(page, config.singletons[singleton].path);
+}
+
+/**
+ * Must not be called in the cached functions below: the timestamp would be kept as long as the
+ * content, instead of using its own, shorter cache lifetime.
+ */
+async function addLastUpdatedTimestamp(
+	page: PageContent | null,
+	path: string,
+): Promise<PageData | null> {
+	if (page == null) {
+		return null;
+	}
+
+	return { ...page, lastUpdatedTimestamp: await getLastUpdatedTimestamp(`${path}/index.json`) };
+}
+
+async function getCollectionPageContent(
+	collection: PageCollection,
+	id: string,
+): Promise<PageContent | null> {
 	"use cache";
 
 	cacheLife("max");
@@ -35,12 +68,10 @@ export async function getCollectionPage(
 		return null;
 	}
 
-	const { fields, path } = config.collections[collection];
-
-	return createPageData(reader, fields, `${path}/${id}`, entry.data);
+	return createPageContent(reader, config.collections[collection].fields, entry.data);
 }
 
-export async function getSingletonPage(singleton: PageSingleton): Promise<PageData | null> {
+async function getSingletonPageContent(singleton: PageSingleton): Promise<PageContent | null> {
 	"use cache";
 
 	cacheLife("max");
@@ -52,25 +83,16 @@ export async function getSingletonPage(singleton: PageSingleton): Promise<PageDa
 		return null;
 	}
 
-	const { fields, path } = config.singletons[singleton];
-
-	return createPageData(reader, fields, path, { ...data, toc: false });
+	return createPageContent(reader, config.singletons[singleton].fields, { ...data, toc: false });
 }
 
-async function createPageData(
+async function createPageContent(
 	reader: Awaited<ReturnType<typeof getContent>>,
 	fields: Fields,
-	path: string,
 	data: { content: RichTextDocument; title: string; toc: boolean },
-): Promise<PageData> {
-	const [content, lastUpdated] = await Promise.all([
-		prepareContent(cms, reader, fields, data.content),
-		getLastUpdatedTimestamp(`${path}/index.json`),
-	]);
-
+): Promise<PageContent> {
 	return {
-		content,
-		lastUpdatedTimestamp: lastUpdated.toISOString(),
+		content: await prepareContent(cms, reader, fields, data.content),
 		title: data.title,
 		toc: data.toc,
 	};
