@@ -1,13 +1,8 @@
+"use client";
+
 import type { FormApi, SubmissionErrors } from "final-form";
-import type {
-	GetStaticPathsContext,
-	GetStaticPathsResult,
-	GetStaticPropsContext,
-	GetStaticPropsResult,
-} from "next";
-import { type Messages, useTranslations } from "next-intl";
-import { useRouter } from "next/router";
-import { Fragment, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { FundingNotice } from "@/components/common/FundingNotice";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
@@ -21,79 +16,30 @@ import { useCreateOrUpdateDataset } from "@/components/item-form/useCreateOrUpda
 import { useDatasetFormFields } from "@/components/item-form/useDatasetFormFields";
 import { useDatasetValidationSchema } from "@/components/item-form/useDatasetValidationSchema";
 import { useUpdateItemMeta } from "@/components/item-form/useUpdateItemMeta";
-import { PageMetadata } from "@/components/metadata/page-metadata";
 import type { Dataset, DatasetInput } from "@/data/sshoc/api/dataset";
 import { useDataset, useDatasetVersion } from "@/data/sshoc/hooks/dataset";
-import type { PageComponent } from "@/lib/core/app/types";
 import { FORM_ERROR } from "@/lib/core/form/Form";
-import { getLocale } from "@/lib/core/i18n/getLocale";
-import { getLocales } from "@/lib/core/i18n/getLocales";
-import { load } from "@/lib/core/i18n/load";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { useSearchParams } from "@/lib/core/navigation/useSearchParams";
 import { PageMainContent } from "@/lib/core/page/PageMainContent";
 import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 import { ProgressSpinner } from "@/lib/core/ui/ProgressSpinner/ProgressSpinner";
 
-export type UpdateDatasetFormValues = ItemFormValues<DatasetInput>;
+type UpdateDatasetFormValues = ItemFormValues<DatasetInput>;
 
-export namespace EditDatasetVersionPage {
-	export interface PathParamsInput extends ParamsInput {
-		persistentId: Dataset["persistentId"];
-		versionId: Dataset["id"];
-	}
-	export type PathParams = StringParams<PathParamsInput>;
-	export interface SearchParamsInput {
-		draft?: boolean;
-	}
-	export interface Props {
-		messages: Messages;
-		params: PathParams;
-	}
+interface EditDatasetVersionScreenProps {
+	persistentId: Dataset["persistentId"];
+	versionId: Dataset["id"];
 }
 
-export async function getStaticPaths(
-	context: GetStaticPathsContext,
-): Promise<GetStaticPathsResult<EditDatasetVersionPage.PathParams>> {
-	const locales = getLocales(context);
-	const paths = locales.flatMap((locale) => {
-		const persistentIds: Array<Dataset["persistentId"]> = [];
-		return persistentIds.flatMap((persistentId) => {
-			const versionIds: Array<Dataset["id"]> = [];
-			return versionIds.map((versionId) => {
-				const params = { persistentId, versionId: String(versionId) };
-				return { locale, params };
-			});
-		});
-	});
-
-	return {
-		paths,
-		fallback: "blocking",
-	};
-}
-
-export async function getStaticProps(
-	context: GetStaticPropsContext<EditDatasetVersionPage.PathParams>,
-): Promise<GetStaticPropsResult<EditDatasetVersionPage.Props>> {
-	const locale = getLocale(context);
-	const params = context.params as EditDatasetVersionPage.PathParams;
-	const messages = await load(locale, ["common", "authenticated"]);
-
-	return {
-		props: {
-			messages,
-			params,
-		},
-	};
-}
-
-export default function EditDatasetVersionPage(props: EditDatasetVersionPage.Props): ReactNode {
+export function EditDatasetVersionScreen(
+	props: Readonly<EditDatasetVersionScreenProps>,
+): ReactNode {
 	const t = useTranslations();
 	const router = useRouter();
 
-	const { persistentId, versionId: _versionId } = props.params;
-	const versionId = Number(_versionId);
+	const { persistentId, versionId } = props;
 	const searchParams = useSearchParams();
 	const isDraftVersion = searchParams != null && searchParams.get("draft") != null;
 	const _dataset = !isDraftVersion
@@ -161,51 +107,37 @@ export default function EditDatasetVersionPage(props: EditDatasetVersionPage.Pro
 		router.push(`/account`);
 	}
 
-	if (router.isFallback || dataset == null) {
+	if (dataset == null) {
 		return (
-			<Fragment>
-				<PageMetadata title={title} />
-				<PageMainContent>
-					<FullPage>
-						<Centered>
-							<ProgressSpinner />
-						</Centered>
-					</FullPage>
-				</PageMainContent>
-			</Fragment>
+			<PageMainContent>
+				<FullPage>
+					<Centered>
+						<ProgressSpinner />
+					</Centered>
+				</FullPage>
+			</PageMainContent>
 		);
 	}
 
 	return (
-		<Fragment>
-			<PageMetadata noindex title={title} />
-			<PageMainContent>
-				<ItemFormScreenLayout>
-					<BackgroundImage />
-					<ScreenHeader>
-						<ScreenTitle>{title}</ScreenTitle>
-					</ScreenHeader>
-					<Content>
-						<ItemForm<UpdateDatasetFormValues>
-							formFields={formFields}
-							name="update-item-version"
-							initialValues={dataset}
-							onCancel={onCancel}
-							onSubmit={onSubmit}
-							validate={validate}
-						/>
-					</Content>
-					<FundingNotice />
-				</ItemFormScreenLayout>
-			</PageMainContent>
-		</Fragment>
+		<PageMainContent>
+			<ItemFormScreenLayout>
+				<BackgroundImage />
+				<ScreenHeader>
+					<ScreenTitle>{title}</ScreenTitle>
+				</ScreenHeader>
+				<Content>
+					<ItemForm<UpdateDatasetFormValues>
+						formFields={formFields}
+						name="update-item-version"
+						initialValues={dataset}
+						onCancel={onCancel}
+						onSubmit={onSubmit}
+						validate={validate}
+					/>
+				</Content>
+				<FundingNotice />
+			</ItemFormScreenLayout>
+		</PageMainContent>
 	);
 }
-
-const Page: PageComponent<EditDatasetVersionPage.Props> = EditDatasetVersionPage;
-
-Page.getLayout = undefined;
-
-Page.isPageAccessible = function isPageAccessible(user) {
-	return ["administrator", "moderator", "contributor"].includes(user.role);
-};

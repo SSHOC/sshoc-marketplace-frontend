@@ -22,4 +22,19 @@ export async function revalidate(data: Revalidate.Body): Promise<Revalidate.Resp
 		timeout: false,
 	});
 	if (error != null) throw error;
+
+	listeners.forEach((listener) => {
+		listener();
+	});
+}
+
+const listeners = new Set<() => void>();
+
+/** Calls the listener after a page has been updated on the server. Returns a cleanup function. */
+export function subscribeToRevalidation(listener: () => void): () => void {
+	listeners.add(listener);
+
+	return () => {
+		listeners.delete(listener);
+	};
 }
