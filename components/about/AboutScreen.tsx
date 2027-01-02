@@ -49,7 +49,9 @@ export function AboutScreen(props: Readonly<AboutScreenProps>): ReactNode {
 					<Prose>
 						<Content content={page.content} />
 					</Prose>
-					<LastUpdatedTimestamp dateTime={page.lastUpdatedTimestamp} />
+					{page.lastUpdatedTimestamp != null ? (
+						<LastUpdatedTimestamp dateTime={page.lastUpdatedTimestamp} />
+					) : null}
 				</ContentLayout>
 				<FundingNotice />
 			</AboutScreenLayout>

@@ -64,21 +64,41 @@ jobs:
       - name: Lint
         run: pnpm run lint:check
 
-      - name: Check content
-        run: pnpm run content:check
-
       - name: Typecheck
         run: pnpm run types:check
 
       - name: Test
         run: pnpm run test
 
+  # not part of the validate job, which is skipped for content-only changes.
+  content:
+    name: Check content
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      # installs pnpm and node.js (from `devEngines`) in `package.json`.
+      - name: Install pnpm and node.js
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --no-runtime
+
+      - name: Check content
+        run: pnpm run content:check
+
   # e2e tests (`pnpm run test:e2e`) need a local marketplace api, and are not run in ci.
 
   build-deploy:
     name: Build and deploy
-    needs: [validate]
-    # content-only changes skip validation, but still need to be deployed.
+    needs: [validate, content]
+    # content-only changes skip the validate job, but still need to be deployed.
     # @see https://github.com/orgs/community/discussions/45058
     if: ${{ github.event_name == 'push' && !failure() && !cancelled() }}
     strategy:

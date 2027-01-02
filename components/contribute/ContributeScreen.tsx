@@ -49,7 +49,9 @@ export function ContributeScreen(props: Readonly<ContributeScreenProps>): ReactN
 					<Prose>
 						<Content content={page.content} />
 					</Prose>
-					<LastUpdatedTimestamp dateTime={page.lastUpdatedTimestamp} />
+					{page.lastUpdatedTimestamp != null ? (
+						<LastUpdatedTimestamp dateTime={page.lastUpdatedTimestamp} />
+					) : null}
 				</ContentLayout>
 				<FundingNotice />
 			</ContributeScreenLayout>

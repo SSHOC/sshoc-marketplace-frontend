@@ -74,3 +74,6 @@ playwright.config.ts
 
 # misc
 .editorconfig
+
+# cms drafts, in local mode
+/.cms/

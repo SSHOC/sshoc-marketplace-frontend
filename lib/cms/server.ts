@@ -12,6 +12,7 @@ import {
 	createAppTokenProvider,
 	createGitHubClient,
 	createGitHubStorage,
+	type TokenProvider,
 } from "@acdh-oeaw/cms/storage/github";
 import { createGitHubWebhook } from "@acdh-oeaw/cms/webhooks/github";
 
@@ -44,14 +45,10 @@ function createLocalCms() {
 	});
 }
 
-function createRemoteCms() {
+function createRemoteCms(auth: TokenProvider) {
 	const client = createGitHubClient({
 		repository: getRequired("CMS_GITHUB_REPOSITORY"),
-		auth: createAppTokenProvider({
-			appId: getRequired("CMS_GITHUB_APP_ID"),
-			installationId: getRequired("CMS_GITHUB_APP_INSTALLATION_ID"),
-			privateKey: getRequired("CMS_GITHUB_APP_PRIVATE_KEY"),
-		}),
+		auth,
 	});
 	const storage = createGitHubStorage({ client });
 	const webhookSecret = env.CMS_GITHUB_WEBHOOK_SECRET;
@@ -89,6 +86,17 @@ const isBuild = env.NEXT_PHASE === "phase-production-build";
  */
 export const isCmsEnabled = env.CMS_MODE === "github" || env.NODE_ENV === "development";
 
+/** Access tokens of the github app, only available at runtime, and with `CMS_MODE="github"`. */
+export const gitHubTokenProvider = createSingleton("github-token-provider", () => {
+	return env.CMS_MODE === "github" && !isBuild
+		? createAppTokenProvider({
+				appId: getRequired("CMS_GITHUB_APP_ID"),
+				installationId: getRequired("CMS_GITHUB_APP_INSTALLATION_ID"),
+				privateKey: getRequired("CMS_GITHUB_APP_PRIVATE_KEY"),
+			})
+		: null;
+});
+
 export const cms = createSingleton("cms", () => {
-	return env.CMS_MODE === "github" && !isBuild ? createRemoteCms() : createLocalCms();
+	return gitHubTokenProvider != null ? createRemoteCms(gitHubTokenProvider) : createLocalCms();
 });
