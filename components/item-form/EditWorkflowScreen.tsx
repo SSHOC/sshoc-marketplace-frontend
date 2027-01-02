@@ -1,13 +1,8 @@
+"use client";
+
 import type { FormApi, SubmissionErrors } from "final-form";
-import type {
-	GetStaticPathsContext,
-	GetStaticPathsResult,
-	GetStaticPropsContext,
-	GetStaticPropsResult,
-} from "next";
-import { type Messages, useTranslations } from "next-intl";
-import { useRouter } from "next/router";
-import { Fragment, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import { FundingNotice } from "@/components/common/FundingNotice";
 import { ScreenHeader } from "@/components/common/ScreenHeader";
@@ -23,71 +18,26 @@ import { useWorkflowFormFields } from "@/components/item-form/useWorkflowFormFie
 import { useWorkflowFormPage } from "@/components/item-form/useWorkflowFormPage";
 import { useWorkflowWithStepsValidationSchema } from "@/components/item-form/useWorkflowValidationSchema";
 import { WorkflowForm } from "@/components/item-form/WorkflowForm";
-import { PageMetadata } from "@/components/metadata/page-metadata";
 import type { Workflow, WorkflowInput } from "@/data/sshoc/api/workflow";
 import { useWorkflow } from "@/data/sshoc/hooks/workflow";
-import type { PageComponent } from "@/lib/core/app/types";
 import { FORM_ERROR } from "@/lib/core/form/Form";
-import { getLocale } from "@/lib/core/i18n/getLocale";
-import { getLocales } from "@/lib/core/i18n/getLocales";
-import { load } from "@/lib/core/i18n/load";
+import { useRouter } from "@/lib/core/navigation/useRouter";
 import { PageMainContent } from "@/lib/core/page/PageMainContent";
 import { Centered } from "@/lib/core/ui/Centered/Centered";
 import { FullPage } from "@/lib/core/ui/FullPage/FullPage";
 import { ProgressSpinner } from "@/lib/core/ui/ProgressSpinner/ProgressSpinner";
 
-export type UpdateWorkflowFormValues = ItemFormValues<WorkflowInput>;
+type UpdateWorkflowFormValues = ItemFormValues<WorkflowInput>;
 
-export namespace EditWorkflowPage {
-	export interface PathParamsInput extends ParamsInput {
-		persistentId: Workflow["persistentId"];
-	}
-	export type PathParams = StringParams<PathParamsInput>;
-	export type SearchParamsInput = Record<string, never>;
-	export interface Props {
-		messages: Messages;
-		params: PathParams;
-	}
+interface EditWorkflowScreenProps {
+	persistentId: Workflow["persistentId"];
 }
 
-export async function getStaticPaths(
-	context: GetStaticPathsContext,
-): Promise<GetStaticPathsResult<EditWorkflowPage.PathParams>> {
-	const locales = getLocales(context);
-	const paths = locales.flatMap((locale) => {
-		const persistentIds: Array<Workflow["persistentId"]> = [];
-		return persistentIds.map((persistentId) => {
-			const params = { persistentId };
-			return { locale, params };
-		});
-	});
-
-	return {
-		paths,
-		fallback: "blocking",
-	};
-}
-
-export async function getStaticProps(
-	context: GetStaticPropsContext<EditWorkflowPage.PathParams>,
-): Promise<GetStaticPropsResult<EditWorkflowPage.Props>> {
-	const locale = getLocale(context);
-	const params = context.params as EditWorkflowPage.PathParams;
-	const messages = await load(locale, ["common", "authenticated"]);
-
-	return {
-		props: {
-			messages,
-			params,
-		},
-	};
-}
-
-export default function EditWorkflowPage(props: EditWorkflowPage.Props): ReactNode {
+export function EditWorkflowScreen(props: Readonly<EditWorkflowScreenProps>): ReactNode {
 	const t = useTranslations();
 	const router = useRouter();
 
-	const { persistentId } = props.params;
+	const { persistentId } = props;
 	const _workflow = useWorkflow({ persistentId }, undefined, {
 		refetchOnMount: false,
 		refetchOnReconnect: false,
@@ -152,54 +102,40 @@ export default function EditWorkflowPage(props: EditWorkflowPage.Props): ReactNo
 		router.push(`/account`);
 	}
 
-	if (router.isFallback || workflow == null) {
+	if (workflow == null) {
 		return (
-			<Fragment>
-				<PageMetadata title={title} />
-				<PageMainContent>
-					<FullPage>
-						<Centered>
-							<ProgressSpinner />
-						</Centered>
-					</FullPage>
-				</PageMainContent>
-			</Fragment>
+			<PageMainContent>
+				<FullPage>
+					<Centered>
+						<ProgressSpinner />
+					</Centered>
+				</FullPage>
+			</PageMainContent>
 		);
 	}
 
 	return (
-		<Fragment>
-			<PageMetadata noindex title={title} />
-			<PageMainContent>
-				<ItemFormScreenLayout>
-					<BackgroundImage />
-					<ScreenHeader>
-						<ScreenTitle>{title}</ScreenTitle>
-					</ScreenHeader>
-					<Content>
-						<FormHelpText />
-						<WorkflowForm
-							formFields={formFields}
-							initialValues={workflow}
-							name="update-workflow"
-							onCancel={onCancel}
-							onSubmit={onSubmit}
-							validate={validate}
-							page={page}
-							setPage={setPage}
-						/>
-					</Content>
-					<FundingNotice />
-				</ItemFormScreenLayout>
-			</PageMainContent>
-		</Fragment>
+		<PageMainContent>
+			<ItemFormScreenLayout>
+				<BackgroundImage />
+				<ScreenHeader>
+					<ScreenTitle>{title}</ScreenTitle>
+				</ScreenHeader>
+				<Content>
+					<FormHelpText />
+					<WorkflowForm
+						formFields={formFields}
+						name="update-workflow"
+						initialValues={workflow}
+						onCancel={onCancel}
+						onSubmit={onSubmit}
+						validate={validate}
+						page={page}
+						setPage={setPage}
+					/>
+				</Content>
+				<FundingNotice />
+			</ItemFormScreenLayout>
+		</PageMainContent>
 	);
 }
-
-const Page: PageComponent<EditWorkflowPage.Props> = EditWorkflowPage;
-
-Page.getLayout = undefined;
-
-Page.isPageAccessible = function isPageAccessible(user) {
-	return ["administrator", "moderator", "contributor"].includes(user.role);
-};

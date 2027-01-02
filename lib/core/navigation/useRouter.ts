@@ -16,7 +16,7 @@ export type Router = Pick<NextRouter, "asPath" | "events" | "isReady" | "pathnam
 export const AppRouterContext = createContext<Router | null>(null);
 
 /**
- * Workflow and review pages use the pages router, all other pages the app router. Components which
+ * The review pages use the pages router, all other pages the app router. Components which
  * are used on both, e.g. in the page header, must use this hook instead of the one from
  * `next/router`.
  */
